@@ -9,18 +9,18 @@
  * Domain Path: /languages
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  *
  * @package ARNLinkix
  */
- 
+
 if (!defined('ABSPATH')) exit;
 
 $linkix_same_plugin = defined('LINKIX_FILE') && realpath((string) LINKIX_FILE) === realpath(__FILE__);
 
 if ((class_exists('Linkix_Admin', false) || class_exists('Linkix_Activator', false)) && !$linkix_same_plugin) return;
-if (!defined('LINKIX_VERSION')) define('LINKIX_VERSION', '1.0.0');
+if (!defined('LINKIX_VERSION')) define('LINKIX_VERSION', '1.0.1');
 if (!defined('LINKIX_FILE')) define('LINKIX_FILE', __FILE__);
 if (!defined('LINKIX_PATH')) define('LINKIX_PATH', plugin_dir_path(__FILE__));
 if (!defined('LINKIX_URL')) define('LINKIX_URL', plugin_dir_url(__FILE__));
