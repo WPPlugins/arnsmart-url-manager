@@ -1,0 +1,363 @@
+/* ============================================
+   ROOT DEĞİŞKENLERİ (Tema Renk & Boyut Tanımları)
+   ============================================ */
+:root {
+    /* Renkler */
+    --lx-primary: #6c63ff;
+    --lx-button: #6c63ff;
+    --lx-text: #ffffff;
+    --lx-surface-line: rgba(255, 255, 255, .12);
+    --lx-muted: rgba(255, 255, 255, .72);
+    --lx-background: #0b1024;
+
+    /* Font */
+    --lx-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* Boyutlar */
+    --lx-title-size: 40px;
+    --lx-description-size: 15px;
+    --lx-intro-size: 15px;
+    --lx-logo-width: 104px;
+}
+
+/* ============================================
+   GENEL SAYFA DÜZENİ
+   ============================================ */
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--lx-font);
+    background: var(--lx-background);
+    color: var(--lx-text);
+}
+
+/* ============================================
+   BİO SAYFASI ANA KAPLAYICI
+   ============================================ */
+.lx-bio-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Arka plan blur efektleri (süsleme) */
+.lx-bio-page:before,
+.lx-bio-page:after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 999px;
+    filter: blur(70px);
+    opacity: .18;
+    pointer-events: none;
+}
+
+.lx-bio-page:before {
+    background: var(--lx-primary);
+    top: -120px;
+    left: -110px;
+}
+
+.lx-bio-page:after {
+    background: #ffffff;
+    bottom: -140px;
+    right: -120px;
+}
+
+/* İçerik kabı */
+.lx-bio-shell {
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================
+   ANA KART (CAM EFFECT)
+   ============================================ */
+.lx-bio-card {
+    position: relative;
+    border-radius: 30px;
+    padding: 28px 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .06));
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--lx-surface-line);
+    box-shadow: 0 5px 10px rgba(8, 12, 28, .28);
+    text-align: center;
+}
+
+/* ============================================
+   LOGO / MEDYA ALANI
+   ============================================ */
+.lx-bio-media {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 18px;
+}
+
+.lx-bio-media img {
+    width: var(--lx-logo-width);
+    height: var(--lx-logo-width);
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, .22);
+    box-shadow: 0 5px 10px rgba(8, 12, 28, .28);
+}
+
+/* ============================================
+   METİN STİLLERİ
+   ============================================ */
+.lx-bio-title {
+    margin: 0 0 10px;
+    font-size: var(--lx-title-size);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.lx-bio-desc {
+    margin: 0 0 12px;
+    font-size: var(--lx-description-size);
+    line-height: 1.55;
+    color: var(--lx-muted);
+}
+
+.lx-bio-intro {
+    margin: 0 0 24px;
+    font-size: var(--lx-intro-size);
+    line-height: 1.6;
+    color: var(--lx-text);
+    white-space: pre-line;
+}
+
+/* ============================================
+   BUTONLAR (Ana Aksiyonlar)
+   ============================================ */
+.lx-bio-buttons {
+    display: grid;
+    gap: 12px;
+}
+
+.lx-bio-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: .01em;
+    background: var(--lx-button);
+    color: #fff;
+    transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.lx-bio-button:hover {
+    transform: translateY(-1px);
+}
+
+.lx-bio-button:active {
+    transform: translateY(0);
+    opacity: .94;
+}
+
+/* ============================================
+   SOSYAL MEDYA BUTONLARI
+   ============================================ */
+.lx-bio-socials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.lx-bio-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    padding: 12px 14px;
+    border-radius: 16px;
+    text-decoration: none;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .1);
+    color: var(--lx-text);
+    font-weight: 700;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.lx-bio-social:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(255, 255, 255, .18);
+}
+
+.lx-bio-social__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* ============================================
+   ALT NOT / FOOTER
+   ============================================ */
+.lx-bio-note {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .62;
+    margin-top: 18px;
+}
+
+/* ============================================
+   ANİMASYON / EFFECT SINIFLARI
+   ============================================ */
+
+/* Fade efekti */
+.lx-bio-effect-fade .lx-bio-card {
+    animation: lxFade .55s ease both;
+}
+
+/* Sağdan kayma + fade */
+.lx-bio-effect-side-fade .lx-bio-card {
+    animation: lxSideFade .6s ease both;
+}
+
+/* Yukarıdan kayma + fade */
+.lx-bio-effect-up-fade .lx-bio-card {
+    animation: lxUpFade .6s ease both;
+}
+
+/* Parlama efekti */
+.lx-bio-effect-glow .lx-bio-card {
+    box-shadow: 0 24px 80px rgba(8, 12, 28, .28),
+                0 0 0 1px rgba(255, 255, 255, .06),
+                0 0 44px color-mix(in srgb, var(--lx-primary) 44%, transparent);
+}
+
+/* Kalp uçuşan efekt (arka plan süs) */
+.lx-bio-effect-heart .lx-heart {
+    position: absolute;
+    color: rgba(255, 255, 255, .2);
+    font-size: 18px;
+    animation: lxFloat 8s linear infinite;
+    pointer-events: none;
+}
+
+.lx-bio-effect-heart .lx-heart:nth-child(1) {
+    left: 10%;
+    bottom: -20px;
+    animation-delay: 0s;
+}
+
+.lx-bio-effect-heart .lx-heart:nth-child(2) {
+    left: 28%;
+    bottom: -40px;
+    animation-delay: 1.8s;
+}
+
+.lx-bio-effect-heart .lx-heart:nth-child(3) {
+    left: 54%;
+    bottom: -10px;
+    animation-delay: 3.2s;
+}
+
+.lx-bio-effect-heart .lx-heart:nth-child(4) {
+    left: 76%;
+    bottom: -30px;
+    animation-delay: 4.7s;
+}
+
+.lx-bio-effect-heart .lx-heart:nth-child(5) {
+    left: 88%;
+    bottom: -20px;
+    animation-delay: 6.1s;
+}
+
+/* ============================================
+   KEYFRAME ANİMASYONLARI
+   ============================================ */
+@keyframes lxFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes lxSideFade {
+    from {
+        opacity: 0;
+        transform: translateX(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes lxUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lxFloat {
+    0% {
+        transform: translateY(0) scale(.9);
+        opacity: 0;
+    }
+    20% {
+        opacity: .9;
+    }
+    100% {
+        transform: translateY(-115vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   MOBİL UYUM (Responsive)
+   ============================================ */
+@media (max-width: 640px) {
+    .lx-bio-page {
+        padding: 18px 12px;
+    }
+
+    .lx-bio-card {
+        padding: 24px 18px;
+        border-radius: 24px;
+    }
+
+    .lx-bio-socials {
+        grid-template-columns: 1fr; /* 2 sütun -> 1 sütun */
+    }
+
+    .lx-bio-button {
+        min-height: 52px;
+    }
+}

@@ -1,0 +1,184 @@
+<?php
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+class Linkix_Admin_Redirects_Page {
+    public static function render() {
+        self::handle_post();
+
+        $edit_id = absint( class_exists('Linkix_Security') ? Linkix_Security::safe_get('redirect_id', 0) : 0 );
+        $editing = $edit_id > 0 ? Linkix_Redirects_Repository::get($edit_id) : null;
+        $rows = Linkix_Redirects_Repository::recent(100);
+        $summary = Linkix_Redirects_Repository::summary();
+
+        Linkix_Admin_Layout::page_header(
+            __('Redirects', 'arnsmart-url-manager'),
+            __('Manage manual redirects from one place.', 'arnsmart-url-manager')
+        );
+
+        self::render_notice();
+
+        echo '<div class="linkix-grid">';
+        echo '<div class="linkix-panel">';
+        echo '<h2>' . esc_html($editing ? __('Edit Redirect', 'arnsmart-url-manager') : __('Add Redirect', 'arnsmart-url-manager')) . '</h2>';
+        echo '<form method="post" class="linkix-redirect-form">';
+        wp_nonce_field('linkix_redirect_save', 'linkix_redirect_nonce');
+        echo '<input type="hidden" name="linkix_redirect_action" value="save" />';
+        echo '<input type="hidden" name="redirect_id" value="' . esc_attr((string) ($editing->id ?? 0)) . '" />';
+
+        echo '<p><label for="linkix_source_path"><strong>' . esc_html__('Source Path', 'arnsmart-url-manager') . '</strong></label><br />';
+        echo '<input type="text" class="regular-text" id="linkix_source_path" name="source_path" placeholder="/old-page" value="' . esc_attr((string) ($editing->source_path ?? '')) . '" required /></p>';
+
+        echo '<p><label for="linkix_target_url"><strong>' . esc_html__('Target URL', 'arnsmart-url-manager') . '</strong></label><br />';
+        echo '<input type="url" class="regular-text" id="linkix_target_url" name="target_url" placeholder="https://example.com/new-page" value="' . esc_attr((string) ($editing->target_url ?? '')) . '" required /></p>';
+
+        $current_code = (string) ($editing->redirect_code ?? '301');
+        echo '<p><label for="linkix_redirect_code"><strong>' . esc_html__('Redirect Type', 'arnsmart-url-manager') . '</strong></label><br />';
+        echo '<select id="linkix_redirect_code" name="redirect_code">';
+        echo '<option value="301"' . selected($current_code, '301', false) . '>' . esc_html__('301 Permanent', 'arnsmart-url-manager') . '</option>';
+        echo '<option value="302"' . selected($current_code, '302', false) . '>' . esc_html__('302 Temporary', 'arnsmart-url-manager') . '</option>';
+        echo '</select></p>';
+
+        echo '<p>';
+        echo '<button class="button button-primary" type="submit">' . esc_html($editing ? __('Update Redirect', 'arnsmart-url-manager') : __('Save Redirect', 'arnsmart-url-manager')) . '</button> ';
+        if ($editing) {
+            echo '<a class="button" href="' . esc_url(admin_url('admin.php?page=linkix-redirects')) . '">' . esc_html__('Add New', 'arnsmart-url-manager') . '</a>';
+        }
+        echo '</p>';
+        echo '</form>';
+        echo '</div>';
+
+        echo '<div class="linkix-panel">';
+        echo '<h2>' . esc_html__('Redirect Overview', 'arnsmart-url-manager') . '</h2>';
+        echo '<ul class="linkix-list">';
+        /* translators: %d: total number of redirects. */
+        echo '<li>' . esc_html(sprintf(__('Total redirects: %d', 'arnsmart-url-manager'), (int) $summary['total'])) . '</li>';
+        /* translators: %d: number of manually created redirects. */
+        echo '<li>' . esc_html(sprintf(__('Manual redirects: %d', 'arnsmart-url-manager'), (int) $summary['manual'])) . '</li>';
+        /* translators: %d: total number of redirect hits. */
+        echo '<li>' . esc_html(sprintf(__('Total hits: %d', 'arnsmart-url-manager'), (int) $summary['hits'])) . '</li>';
+        echo '</ul>';
+        echo '</div>';
+        echo '</div>';
+
+        echo '<div class="linkix-panel linkix-panel--spaced">';
+        echo '<h2>' . esc_html__('Redirect Records', 'arnsmart-url-manager') . '</h2>';
+        if (!$rows) {
+            echo '<p>' . esc_html__('No redirect records found yet.', 'arnsmart-url-manager') . '</p>';
+        } else {
+            echo '<div class="table-responsive"><table class="widefat striped"><thead><tr>';
+            $headers = [
+                __('Source', 'arnsmart-url-manager'),
+                __('Target', 'arnsmart-url-manager'),
+                __('Type', 'arnsmart-url-manager'),
+                __('Origin', 'arnsmart-url-manager'),
+                __('Hits', 'arnsmart-url-manager'),
+                __('Created', 'arnsmart-url-manager'),
+                __('Actions', 'arnsmart-url-manager'),
+            ];
+            foreach ($headers as $header) {
+                echo '<th>' . esc_html($header) . '</th>';
+            }
+            echo '</tr></thead><tbody>';
+            foreach ($rows as $row) {
+                $code = isset($row->redirect_code) ? (string) $row->redirect_code : '301';
+                $origin = isset($row->origin_type) && (string) $row->origin_type === 'auto' ? __('Auto', 'arnsmart-url-manager') : __('Manual', 'arnsmart-url-manager');
+                echo '<tr>';
+                echo '<td><code>' . esc_html((string) $row->source_path) . '</code></td>';
+                echo '<td><a href="' . esc_url((string) $row->target_url) . '" target="_blank" rel="noopener noreferrer">' . esc_html((string) $row->target_url) . '</a></td>';
+                echo '<td>' . esc_html($code) . '</td>';
+                echo '<td>' . esc_html($origin) . '</td>';
+                echo '<td>' . esc_html((string) ((int) $row->hits)) . '</td>';
+                echo '<td>' . esc_html((string) $row->created_at) . '</td>';
+                echo '<td>';
+                echo '<a class="button button-secondary" href="' . esc_url(admin_url('admin.php?page=linkix-redirects&redirect_id=' . (int) $row->id)) . '">' . esc_html__('Edit', 'arnsmart-url-manager') . '</a> ';
+                echo '<form method="post" class="linkix-form-inline">';
+                echo '<input type="hidden" name="linkix_confirm_delete" value="' . esc_attr(wp_create_nonce('linkix_confirm_delete')) . '" />';
+                wp_nonce_field('linkix_redirect_save', 'linkix_redirect_nonce');
+                echo '<input type="hidden" name="linkix_redirect_action" value="delete" />';
+                echo '<input type="hidden" name="redirect_id" value="' . esc_attr((string) $row->id) . '" />';
+                echo '<button class="button button-link-delete" type="submit">' . esc_html__('Delete', 'arnsmart-url-manager') . '</button>';
+                echo '</form>';
+                echo '</td>';
+                echo '</tr>';
+            }
+            echo '</tbody></table></div>';
+        }
+        echo '</div>';
+
+        Linkix_Admin_Layout::page_footer();
+    }
+
+    private static function handle_post() {
+        if ( 'POST' !== strtoupper( (string) Linkix_Security::server_value( 'REQUEST_METHOD', '' ) ) ) {
+            return;
+        }
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+        $action = class_exists('Linkix_Admin_Request') ? Linkix_Admin_Request::key('linkix_redirect_action', '') : '';
+        if ($action === '') {
+            return;
+        }
+        check_admin_referer('linkix_redirect_save', 'linkix_redirect_nonce');
+
+        if ($action === 'delete') {
+            $id = class_exists('Linkix_Admin_Request') ? absint( Linkix_Admin_Request::post('redirect_id', 0) ) : 0;
+            if ($id > 0) {
+                Linkix_Redirects_Repository::delete($id);
+                self::set_notice('success', __('Redirect deleted.', 'arnsmart-url-manager'));
+            }
+            wp_safe_redirect(admin_url('admin.php?page=linkix-redirects'));
+            exit;
+        }
+
+        if ($action === 'save') {
+            $id = class_exists('Linkix_Admin_Request') ? absint( Linkix_Admin_Request::post('redirect_id', 0) ) : 0;
+            $source_path = class_exists('Linkix_Admin_Request') ? Linkix_Admin_Request::text('source_path', '') : '';
+            $target_url = esc_url_raw( class_exists('Linkix_Admin_Request') ? Linkix_Admin_Request::text('target_url', '') : '' );
+            $redirect_code = class_exists('Linkix_Admin_Request') ? Linkix_Admin_Request::text('redirect_code', '301') : '301';
+
+            $normalized_path = strtolower(trim((string) $source_path, '/'));
+            if ($normalized_path === '' || !in_array($redirect_code, ['301', '302'], true) || $target_url === '' || !wp_http_validate_url($target_url)) {
+                self::set_notice('error', __('Please provide a valid source path, target URL, and redirect type.', 'arnsmart-url-manager'));
+                return;
+            }
+
+            $result = Linkix_Redirects_Repository::save([
+                'id' => $id,
+                'source_path' => $normalized_path,
+                'target_url' => $target_url,
+                'redirect_code' => $redirect_code,
+                'status' => 'active',
+                'origin_type' => 'manual',
+            ]);
+
+            if (is_wp_error($result)) {
+                self::set_notice('error', $result->get_error_message());
+                return;
+            }
+
+            self::set_notice('success', $id > 0 ? __('Redirect updated.', 'arnsmart-url-manager') : __('Redirect saved.', 'arnsmart-url-manager'));
+            wp_safe_redirect(admin_url('admin.php?page=linkix-redirects'));
+            exit;
+        }
+    }
+
+    private static function set_notice($type, $message) {
+        set_transient('linkix_redirect_notice', [
+            'type' => sanitize_key($type),
+            'message' => sanitize_text_field($message),
+        ], 60);
+    }
+
+    private static function render_notice() {
+        $notice = get_transient('linkix_redirect_notice');
+        if (!is_array($notice) || empty($notice['message'])) {
+            return;
+        }
+        delete_transient('linkix_redirect_notice');
+        $class = !empty($notice['type']) && $notice['type'] === 'error' ? 'notice notice-error' : 'notice notice-success';
+        echo '<div class="' . esc_attr($class) . ' is-dismissible"><p>' . esc_html((string) $notice['message']) . '</p></div>';
+    }
+}

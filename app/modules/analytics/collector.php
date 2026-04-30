@@ -1,0 +1,69 @@
+<?php
+if (!defined('ABSPATH')) exit;
+
+class Linkix_Analytics_Collector {
+    public static function init() {
+        add_action('template_redirect', [__CLASS__, 'maybe_log_unresolved'], 99);
+        add_action('linkix_analytics_cleanup', ['Linkix_Analytics_Retention', 'run']);
+    }
+
+    public static function enabled_for($event_type) {
+        $settings = Linkix_Analytics_Module::settings();
+        if (empty($settings['enabled'])) return false;
+        $map = [
+            'shortlink_hit' => 'collect_shortlink_hits',
+            'redirect_hit' => 'collect_redirect_hits',
+            'blocked_conflict' => 'collect_blocked_conflicts',
+            'unresolved_request' => 'collect_unresolved_requests',
+        ];
+        return !empty($settings[$map[$event_type] ?? 'enabled']);
+    }
+
+    public static function log_event($event_type, array $args = []) {
+        if (!self::enabled_for($event_type)) return;
+        $settings = Linkix_Analytics_Module::settings();
+        $referrer = !empty($settings['collect_referrer_data']) ? (string) ($args['referrer'] ?? (Linkix_Security::safe_referrer())) : '';
+        $user_agent = !empty($settings['collect_device_data']) ? (string) (Linkix_Security::safe_user_agent()) : '';
+        $ip = sanitize_text_field((string) Linkix_Security::server_value('REMOTE_ADDR', ''));
+        $ip_hash = $ip !== '' ? hash('sha256', wp_salt('auth') . '|' . $ip) : '';
+        $group_type = (string) ($args['group_type'] ?? 'path');
+        $group_key = (string) ($args['group_key'] ?? ($args['path'] ?? ($args['request_uri'] ?? '')));
+        if ($group_key === '') $group_key = $event_type;
+        $created = current_time('mysql');
+        $request_uri = Linkix_Security::safe_request_uri($args['request_uri'] ?? null);
+        $target_url = !empty($args['target_url']) ? Linkix_Security::validate_redirect_url((string) $args['target_url']) : '';
+        $event = [
+            'event_type' => $event_type,
+            'object_type' => !empty($args['object_type']) ? (string) $args['object_type'] : null,
+            'object_id' => !empty($args['object_id']) ? (int) $args['object_id'] : null,
+            'group_type' => $group_type,
+            'group_key' => substr($group_key, 0, 191),
+            'path' => substr((string) ($args['path'] ?? ''), 0, 255),
+            'target_url' => $target_url,
+            'request_uri' => $request_uri,
+            'referrer' => $referrer,
+            'referrer_host' => $referrer ? strtolower((string) wp_parse_url($referrer, PHP_URL_HOST)) : '',
+            'source_type' => Linkix_Analytics_Source_Classifier::classify($referrer),
+            'device_type' => Linkix_Analytics_Device_Detector::detect($user_agent),
+            'ip_hash' => $ip_hash,
+            'user_agent' => $user_agent,
+            'created_at' => $created,
+            'is_unique' => !empty($ip_hash),
+        ];
+        if (!empty($settings['raw_logging_enabled'])) {
+            Linkix_Analytics_Repository::insert_event($event);
+        }
+        Linkix_Analytics_Repository::update_stat($event);
+    }
+
+    public static function maybe_log_unresolved() {
+        if (is_admin() || wp_doing_ajax() || wp_doing_cron()) return;
+        if (defined('REST_REQUEST') && REST_REQUEST) return;
+        if (!is_404()) return;
+        self::log_event('unresolved_request', [
+            'group_type' => 'path',
+            'group_key' => trim((string) wp_parse_url((string) (Linkix_Security::safe_request_uri()), PHP_URL_PATH), '/'),
+            'path' => trim((string) wp_parse_url((string) (Linkix_Security::safe_request_uri()), PHP_URL_PATH), '/'),
+        ]);
+    }
+}

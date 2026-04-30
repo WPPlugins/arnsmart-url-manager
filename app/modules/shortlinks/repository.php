@@ -1,0 +1,192 @@
+<?php
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+class Linkix_Shortlinks_Repository {
+    public static function table() {
+        global $wpdb;
+        return $wpdb->prefix . 'linkix_shortlinks';
+    }
+
+    public static function get_by_object($object_id, $object_type = 'post', $status = 'active') {
+        global $wpdb;
+
+        $table = self::table();
+
+        if (null !== $status) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            return $wpdb->get_row(
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+                $wpdb->prepare(
+                    "SELECT * FROM {$table} WHERE object_id=%d AND object_type=%s AND status=%s ORDER BY id DESC LIMIT 1",
+                    (int) $object_id,
+                    (string) $object_type,
+                    (string) $status
+                )
+            );
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        return $wpdb->get_row(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $wpdb->prepare(
+                "SELECT * FROM {$table} WHERE object_id=%d AND object_type=%s ORDER BY id DESC LIMIT 1",
+                (int) $object_id,
+                (string) $object_type
+            )
+        );
+    }
+
+    public static function get_latest_by_object($object_id, $object_type = 'post') {
+        return self::get_by_object($object_id, $object_type, null);
+    }
+
+    public static function get_by_slug($slug) {
+        global $wpdb;
+        $table = self::table();
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        return $wpdb->get_row(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $wpdb->prepare("SELECT * FROM {$table} WHERE slug=%s LIMIT 1", (string) $slug)
+        );
+    }
+
+    public static function get($id) {
+        global $wpdb;
+        $table = self::table();
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        return $wpdb->get_row(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $wpdb->prepare("SELECT * FROM {$table} WHERE id=%d LIMIT 1", (int) $id)
+        );
+    }
+
+    public static function create($data) {
+        global $wpdb;
+
+        $now = current_time('mysql');
+        $wpdb->insert(
+            self::table(),
+            [
+                'object_id'  => !empty($data['object_id']) ? (int) $data['object_id'] : null,
+                'object_type'=> !empty($data['object_type']) ? (string) $data['object_type'] : null,
+                'slug'       => (string) $data['slug'],
+                'target_url' => (string) ($data['target_url'] ?? ''),
+                'status'     => !empty($data['status']) ? (string) $data['status'] : 'active',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            ['%d', '%s', '%s', '%s', '%s', '%s', '%s']
+        );
+
+        return self::get_by_slug($data['slug']);
+    }
+
+    public static function increment_click($id) {
+        global $wpdb;
+        $table = self::table();
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $wpdb->query(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $wpdb->prepare("UPDATE {$table} SET click_count = click_count + 1 WHERE id=%d", (int) $id)
+        );
+    }
+
+    public static function disable($id) {
+        global $wpdb;
+        return (bool) $wpdb->update(self::table(), ['status' => 'disabled', 'updated_at' => current_time('mysql')], ['id' => (int) $id], ['%s', '%s'], ['%d']);
+    }
+
+    public static function update_target($id, $target_url) {
+        global $wpdb;
+        return (bool) $wpdb->update(self::table(), ['target_url' => (string) $target_url, 'updated_at' => current_time('mysql')], ['id' => (int) $id], ['%s', '%s'], ['%d']);
+    }
+
+    public static function sync_active_target_for_object($object_id, $object_type, $target_url) {
+        $row = self::get_by_object($object_id, $object_type);
+        if (!$row) {
+            return false;
+        }
+
+        return self::update_target($row->id, $target_url);
+    }
+
+    public static function regenerate_for_object($object_id, $object_type, $target_url) {
+        $existing = self::get_by_object($object_id, $object_type);
+        if ($existing) {
+            self::disable($existing->id);
+        }
+
+        $slug = Linkix_Shortlinks_Generator::generate_unique_slug();
+
+        return self::create([
+            'object_id'  => $object_id,
+            'object_type'=> $object_type,
+            'slug'       => $slug,
+            'target_url' => $target_url,
+            'status'     => 'active',
+        ]);
+    }
+
+    public static function update_row($id, array $data) {
+        global $wpdb;
+
+        $payload = [];
+        $format  = [];
+
+        foreach (['slug', 'target_url', 'status', 'object_type'] as $key) {
+            if (array_key_exists($key, $data)) {
+                $payload[$key] = (string) $data[$key];
+                $format[]      = '%s';
+            }
+        }
+
+        if (array_key_exists('object_id', $data)) {
+            $payload['object_id'] = null === $data['object_id'] ? null : (int) $data['object_id'];
+            $format[]             = '%d';
+        }
+
+        if (empty($payload)) {
+            return false;
+        }
+
+        $payload['updated_at'] = current_time('mysql');
+        $format[]              = '%s';
+
+        return (bool) $wpdb->update(self::table(), $payload, ['id' => (int) $id], $format, ['%d']);
+    }
+
+    public static function delete($id) {
+        global $wpdb;
+        return (bool) $wpdb->delete(self::table(), ['id' => (int) $id], ['%d']);
+    }
+
+    public static function delete_by_object($object_id, $object_type) {
+        global $wpdb;
+        return (bool) $wpdb->delete(self::table(), ['object_id' => (int) $object_id, 'object_type' => (string) $object_type], ['%d', '%s']);
+    }
+
+    public static function count_all() {
+        global $wpdb;
+        $table = self::table();
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        return (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table}");
+    }
+
+    public static function recent($limit = 50) {
+        global $wpdb;
+        $table = self::table();
+        $limit = max(1, min(200, (int) $limit));
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        return $wpdb->get_results(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $wpdb->prepare("SELECT * FROM {$table} ORDER BY id DESC LIMIT %d", $limit)
+        ) ?: [];
+    }
+}
