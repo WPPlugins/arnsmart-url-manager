@@ -2182,3 +2182,36 @@ body.linkix_page_linkix-shortlinks .linkix-shortlinks-grid {
     gap: 24px;
     align-content: start;
 }
+
+
+/* Bulk selection controls for Short Links cards */
+.linkix-short-card__select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.linkix-short-card__select input[type="checkbox"],
+.linkix-qr-bulk-bar .linkix-check-all {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #7c3aed;
+    cursor: pointer;
+}
+
+.linkix-short-card__select input[type="checkbox"]:checked {
+    outline: 2px solid rgba(124, 58, 237, .18);
+    outline-offset: 2px;
+}
+
+.linkix-short-card__head-inner {
+    align-items: center;
+}

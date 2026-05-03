@@ -36,5 +36,7 @@ class Linkix_Admin {
      */
     public static function init() {
         Linkix_Admin_Assets::init();
+        Linkix_Admin_Shortlinks_Page::init();
+        Linkix_Admin_Redirects_Page::init();
     }
 }

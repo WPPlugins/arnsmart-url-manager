@@ -9,6 +9,12 @@ class Linkix_Bio_Pages_Resolver {
     }
 
     public static function add_rewrite() {
+        global $wp_rewrite;
+
+        if (!is_object($wp_rewrite)) {
+            return;
+        }
+
         $prefix = preg_quote(trim((string)Linkix_Bio_Pages_Service::settings()['route_prefix'], '/'), '#');
         add_rewrite_rule('^' . $prefix . '/([^/]+)/?$', 'index.php?linkix_bio_slug=$matches[1]', 'top');
     }

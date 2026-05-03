@@ -36,9 +36,7 @@ class Linkix_Bootstrap {
     public static function boot() {
         Linkix_I18n::load();
 
-        if (get_option('linkix_db_version') !== LINKIX_VERSION) {
-            Linkix_Schema::install();
-        }
+        Linkix_Schema::maybe_install();
 
         if (Linkix_Module_Manager::is_enabled('shortlinks')) {
             Linkix_Shortlinks_Resolver::init();
@@ -53,6 +51,16 @@ class Linkix_Bootstrap {
             Linkix_Bio_Pages_Resolver::init();
         }
 
+        add_action('init', [__CLASS__, 'maybe_refresh_rewrite_rules'], 99);
+
         Linkix_Admin::init();
+    }
+
+    public static function maybe_refresh_rewrite_rules(): void {
+        if (is_admin() && !wp_doing_ajax() && get_option('linkix_rewrite_version') !== LINKIX_VERSION) {
+            Linkix_Activator::register_rewrites();
+            update_option('linkix_rewrite_version', LINKIX_VERSION, false);
+            flush_rewrite_rules(false);
+        }
     }
 }

@@ -26,6 +26,99 @@ class Linkix_Admin_Settings_Page {
         }
     }
 
+
+    private static function save_settings(array $post): string {
+        $tab_order = ['settings-general', 'settings-qr', 'settings-routing', 'settings-analytics', 'settings-language', 'settings-maintenance'];
+        $requested_tab = sanitize_key((string) ($post['linkix_active_tab'] ?? 'settings-general'));
+        $active_tab = in_array($requested_tab, $tab_order, true) ? $requested_tab : 'settings-general';
+
+        if (class_exists('Linkix_Activator') && method_exists('Linkix_Activator', 'maybe_install_current_site')) {
+            Linkix_Activator::maybe_install_current_site();
+        }
+
+        $settings = get_option('linkix_settings', []);
+        $settings['prefix'] = sanitize_title(wp_unslash($post['prefix'] ?? 's')) ?: 's';
+        $settings['qr_enabled'] = empty($post['qr_enabled']) ? 0 : 1;
+        $settings['qr_auto_generate'] = empty($post['qr_auto_generate']) ? 0 : 1;
+        $settings['qr_default_size'] = 512;
+        $settings['qr_default_format'] = 'png';
+        $settings['qr_foreground_color'] = sanitize_hex_color((string) wp_unslash($post['qr_foreground_color'] ?? '#6c63ff')) ?: '#6c63ff';
+        $settings['qr_background_color'] = !empty($post['qr_background_transparent']) ? 'transparent' : (sanitize_hex_color((string) wp_unslash($post['qr_background_color'] ?? '#ffffff')) ?: '#ffffff');
+        $settings['linkix_active_tab'] = $active_tab;
+        update_option('linkix_settings', $settings);
+
+        if (class_exists('Linkix_Module_Manager')) {
+            Linkix_Module_Manager::save_from_request($post);
+        }
+
+        $qr_payload = [
+            'enabled'          => empty($post['qr_enabled']) ? 0 : 1,
+            'auto_generate'    => empty($post['qr_auto_generate']) ? 0 : 1,
+            'default_size'     => 512,
+            'default_format'   => 'png',
+            'foreground_color' => sanitize_hex_color((string) wp_unslash($post['qr_foreground_color'] ?? '#111111')) ?: '#111111',
+            'background_color' => !empty($post['qr_background_transparent']) ? 'transparent' : (sanitize_hex_color((string) wp_unslash($post['qr_background_color'] ?? '#ffffff')) ?: '#ffffff'),
+        ];
+        if (class_exists('Linkix_Shortlinks_Qr_Engine')) {
+            Linkix_Shortlinks_Qr_Engine::update_settings($qr_payload);
+        } else {
+            update_option('linkix_qr_settings', $qr_payload, false);
+        }
+
+        if (class_exists('Linkix_Bio_Pages_Service')) {
+            Linkix_Bio_Pages_Service::update_settings($post);
+        }
+
+        if (class_exists('Linkix_Analytics_Module')) {
+            Linkix_Analytics_Module::update_settings([
+                'enabled' => empty($post['analytics_enabled']) ? 0 : 1,
+                'collect_shortlink_hits' => empty($post['collect_shortlink_hits']) ? 0 : 1,
+                'collect_redirect_hits' => empty($post['collect_redirect_hits']) ? 0 : 1,
+                'collect_blocked_conflicts' => empty($post['collect_blocked_conflicts']) ? 0 : 1,
+                'collect_unresolved_requests' => empty($post['collect_unresolved_requests']) ? 0 : 1,
+                'collect_referrer_data' => empty($post['collect_referrer_data']) ? 0 : 1,
+                'collect_device_data' => empty($post['collect_device_data']) ? 0 : 1,
+                'raw_logging_enabled' => empty($post['raw_logging_enabled']) ? 0 : 1,
+                'retention_days' => max(7, min(3650, absint($post['retention_days'] ?? 90))),
+            ]);
+        }
+
+        update_option('linkix_cleanup_on_uninstall', empty($post['linkix_cleanup_on_uninstall']) ? 0 : 1, false);
+        update_option('linkix_cleanup_delete_qr_files', empty($post['linkix_cleanup_delete_qr_files']) ? 0 : 1, false);
+
+        if (class_exists('Linkix_Shortlinks_Resolver')) Linkix_Shortlinks_Resolver::add_rewrite();
+        if (class_exists('Linkix_Bio_Pages_Resolver')) Linkix_Bio_Pages_Resolver::add_rewrite();
+        flush_rewrite_rules(false);
+
+        return $active_tab;
+    }
+
+
+    public static function maybe_handle_save(): void {
+        $method = isset($_SERVER['REQUEST_METHOD']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REQUEST_METHOD'])) : '';
+        if (strtoupper($method) !== 'POST') {
+            return;
+        }
+        $post = self::post_data();
+        $action = isset($post['action']) ? sanitize_key((string) $post['action']) : '';
+        if ($action !== 'linkix_save_settings' && empty($post['linkix_save_settings'])) {
+            return;
+        }
+        self::handle_save();
+    }
+
+    public static function handle_save(): void {
+        $post = self::post_data();
+        self::require_save_request($post);
+        $active_tab = self::save_settings($post);
+        wp_safe_redirect(add_query_arg([
+            'page' => 'linkix-settings',
+            'settings-updated' => '1',
+            'linkix_active_tab' => $active_tab,
+        ], admin_url('admin.php')));
+        exit;
+    }
+
     public static function render() {
         if (!current_user_can('manage_options')) return;
 
@@ -36,59 +129,7 @@ class Linkix_Admin_Settings_Page {
         $requested_tab = sanitize_key((string) ($post['linkix_active_tab'] ?? $get['linkix_active_tab'] ?? 'settings-general'));
         $active_tab = in_array($requested_tab, $tab_order, true) ? $requested_tab : 'settings-general';
 
-        if (self::has_post_action($post)) {
-            self::require_save_request($post);
-            $settings = get_option('linkix_settings', []);
-            $settings['prefix'] = sanitize_title(wp_unslash($post['prefix'] ?? 's')) ?: 's';
-            $settings['qr_enabled'] = empty($post['qr_enabled']) ? 0 : 1;
-            $settings['qr_auto_generate'] = empty($post['qr_auto_generate']) ? 0 : 1;
-            $settings['qr_default_size'] = 512;
-            $settings['qr_default_format'] = 'png';
-            $settings['qr_foreground_color'] = sanitize_hex_color((string) wp_unslash($post['qr_foreground_color'] ?? '#6c63ff')) ?: '#6c63ff';
-            $settings['qr_background_color'] = !empty($post['qr_background_transparent']) ? 'transparent' : (sanitize_hex_color((string) wp_unslash($post['qr_background_color'] ?? '#ffffff')) ?: '#ffffff');
-            $settings['linkix_active_tab'] = $active_tab;
-            update_option('linkix_settings', $settings);
-
-            if (class_exists('Linkix_Module_Manager')) {
-                Linkix_Module_Manager::save_from_request($post);
-            }
-            $qr_payload = [
-                'enabled'          => empty($post['qr_enabled']) ? 0 : 1,
-                'auto_generate'    => empty($post['qr_auto_generate']) ? 0 : 1,
-                'default_size'     => 512,
-                'default_format'   => 'png',
-                'foreground_color' => sanitize_hex_color((string) wp_unslash($post['qr_foreground_color'] ?? '#111111')) ?: '#111111',
-                'background_color' => !empty($post['qr_background_transparent']) ? 'transparent' : (sanitize_hex_color((string) wp_unslash($post['qr_background_color'] ?? '#ffffff')) ?: '#ffffff'),
-            ];
-            if (class_exists('Linkix_Shortlinks_Qr_Engine')) {
-                Linkix_Shortlinks_Qr_Engine::update_settings($qr_payload);
-            } else {
-                update_option('linkix_qr_settings', $qr_payload, false);
-            }
-
-            Linkix_Bio_Pages_Service::update_settings($post);
-
-            if (class_exists('Linkix_Analytics_Module')) {
-                Linkix_Analytics_Module::update_settings([
-                    'enabled' => empty($post['analytics_enabled']) ? 0 : 1,
-                    'collect_shortlink_hits' => empty($post['collect_shortlink_hits']) ? 0 : 1,
-                    'collect_redirect_hits' => empty($post['collect_redirect_hits']) ? 0 : 1,
-                    'collect_blocked_conflicts' => empty($post['collect_blocked_conflicts']) ? 0 : 1,
-                    'collect_unresolved_requests' => empty($post['collect_unresolved_requests']) ? 0 : 1,
-                    'collect_referrer_data' => empty($post['collect_referrer_data']) ? 0 : 1,
-                    'collect_device_data' => empty($post['collect_device_data']) ? 0 : 1,
-                    'raw_logging_enabled' => empty($post['raw_logging_enabled']) ? 0 : 1,
-                    'retention_days' => max(7, min(3650, absint($post['retention_days'] ?? 90))),
-                ]);
-            }
-
-            update_option('linkix_cleanup_on_uninstall', empty($post['linkix_cleanup_on_uninstall']) ? 0 : 1, false);
-            update_option('linkix_cleanup_delete_qr_files', empty($post['linkix_cleanup_delete_qr_files']) ? 0 : 1, false);
-
-            if (class_exists('Linkix_Shortlinks_Resolver')) Linkix_Shortlinks_Resolver::add_rewrite();
-            if (class_exists('Linkix_Bio_Pages_Resolver')) Linkix_Bio_Pages_Resolver::add_rewrite();
-            flush_rewrite_rules();
-
+        if (!empty($get['settings-updated'])) {
             echo '<div class="notice notice-success inline"><p>' . esc_html__('Settings saved.', 'arnsmart-url-manager') . '</p></div>';
         }
 
@@ -112,8 +153,9 @@ class Linkix_Admin_Settings_Page {
 
         Linkix_Admin_Layout::page_header(__('Settings', 'arnsmart-url-manager'), __('Configure shortlink behavior, QR defaults, routing rules, analytics collection, language loading, and maintenance preferences.', 'arnsmart-url-manager'));
 
-        echo '<form method="post" class="linkix-settings-layout">';
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="linkix-settings-layout">';
         wp_nonce_field('linkix_settings');
+        echo '<input type="hidden" name="action" value="linkix_save_settings" />';
         echo '<input type="hidden" name="linkix_active_tab" id="linkix_active_tab" value="' . esc_attr($active_tab) . '" />';
 
         $tabs = [
@@ -185,8 +227,6 @@ class Linkix_Admin_Settings_Page {
         echo '</div></div></div></div>';
 
         echo '<p class="submit linkix-settings-submit"><button type="submit" name="linkix_save_settings" value="1" class="button button-primary button-large">' . esc_html__('Save Settings', 'arnsmart-url-manager') . '</button></p>';
-        echo '</form>';
-        Linkix_Admin_Layout::page_footer();
         echo '</form>';
         Linkix_Admin_Layout::page_footer();
     }

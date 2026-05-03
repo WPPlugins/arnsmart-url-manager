@@ -122,6 +122,10 @@ class Linkix_Schema {
             KEY total_hits (total_hits),
             KEY last_seen_at (last_seen_at)
         ) $charset;";
+        foreach ($sql as $query) {
+            dbDelta($query);
+        }
+
         add_option('linkix_settings', ['prefix' => 's']);
         add_option('linkix_analytics_settings', self::safe_defaults('Linkix_Analytics_Module', [
             'enabled' => 1,
@@ -142,6 +146,55 @@ class Linkix_Schema {
             'background_color' => '#ffffff',
         ]));
         update_option('linkix_db_version', LINKIX_VERSION);
+    }
+
+    public static function required_tables(): array {
+        global $wpdb;
+        $tables = [
+            $wpdb->prefix . 'linkix_shortlinks',
+            $wpdb->prefix . 'linkix_redirects',
+            $wpdb->prefix . 'linkix_clicks',
+            $wpdb->prefix . 'linkix_url_health',
+            $wpdb->prefix . 'linkix_analytics_events',
+            $wpdb->prefix . 'linkix_analytics_stats',
+        ];
+
+        if (defined('LINKIX_PATH') && is_readable(LINKIX_PATH . 'app/modules/permalinks/repository.php')) {
+            $tables[] = $wpdb->prefix . 'linkix_permalinks';
+        }
+
+        if (defined('LINKIX_PATH') && is_readable(LINKIX_PATH . 'app/modules/smart-app-links/repository.php')) {
+            $tables[] = $wpdb->prefix . 'linkix_smart_app_links';
+        }
+
+        return $tables;
+    }
+
+    public static function has_required_tables(): bool {
+        global $wpdb;
+
+        foreach (self::required_tables() as $table) {
+            $cache_key = 'linkix_table_exists_' . md5((string) $table);
+            $found = wp_cache_get($cache_key, 'linkix_schema');
+
+            if (false === $found) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Schema health check must verify custom tables directly.
+                $found = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table));
+                wp_cache_set($cache_key, $found, 'linkix_schema', MINUTE_IN_SECONDS);
+            }
+
+            if ($found !== $table) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static function maybe_install(): void {
+        if (get_option('linkix_db_version') !== LINKIX_VERSION || !self::has_required_tables()) {
+            self::install();
+        }
     }
 
     private static function safe_defaults($class_name, array $fallback) {

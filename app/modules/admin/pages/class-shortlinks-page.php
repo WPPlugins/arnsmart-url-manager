@@ -14,6 +14,92 @@ if (!defined('ABSPATH')) {
  */
 class Linkix_Admin_Shortlinks_Page {
 
+    /**
+     * Register early form handlers before the admin page starts rendering.
+     *
+     * @return void
+     */
+    public static function init() {
+        add_action('admin_post_linkix_shortlink_manage', [__CLASS__, 'handle_form_post']);
+        add_action('admin_init', [__CLASS__, 'handle_legacy_form_post'], 1);
+    }
+
+    /**
+     * Handle old admin.php form submissions before WordPress outputs the admin page.
+     * This prevents "headers already sent" warnings when adding/editing short links.
+     *
+     * @return void
+     */
+    public static function handle_legacy_form_post() {
+        if (!is_admin() || wp_doing_ajax()) {
+            return;
+        }
+
+        if (empty($_POST['linkix_shortlink_action'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified in handle_form_post().
+            return;
+        }
+
+        self::handle_form_post();
+    }
+
+    /**
+     * Save/delete short links before any admin output is sent.
+     *
+     * @return void
+     */
+    public static function handle_form_post() {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('You do not have permission to manage Linkix short links.', 'arnsmart-url-manager'));
+        }
+
+        check_admin_referer('linkix_shortlink_manage', 'linkix_shortlink_nonce');
+
+        if (class_exists('Linkix_Schema')) {
+            Linkix_Schema::maybe_install();
+        }
+
+        $post = class_exists('Linkix_Security') ? Linkix_Security::post_array() : wp_unslash($_POST); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below per field.
+        $action = sanitize_key((string) ($post['linkix_shortlink_action'] ?? ''));
+        $notice = '';
+        $error = '';
+
+        if ($action === 'save') {
+            $shortlink_id = absint($post['shortlink_id'] ?? 0);
+            $slug = sanitize_text_field((string) ($post['slug'] ?? ''));
+            $target_url = esc_url_raw((string) ($post['target_url'] ?? ''));
+            $status = sanitize_key((string) ($post['status'] ?? 'active'));
+
+            if ($shortlink_id > 0) {
+                $result = Linkix_Shortlinks_Service::update_manual($shortlink_id, $slug, $target_url, $status);
+            } else {
+                $result = Linkix_Shortlinks_Service::create_manual($slug, $target_url, $status);
+            }
+
+            if (is_wp_error($result)) {
+                $error = $result->get_error_message();
+            } else {
+                $notice = (string) ($shortlink_id > 0 ? __('Short link updated.', 'arnsmart-url-manager') : __('Short link created.', 'arnsmart-url-manager'));
+            }
+        } elseif ($action === 'delete') {
+            $shortlink_id = absint($post['shortlink_id'] ?? 0);
+            if ($shortlink_id > 0) {
+                Linkix_Shortlinks_Service::delete_manual($shortlink_id);
+                $notice = (string) __('Short link deleted.', 'arnsmart-url-manager');
+            }
+        }
+
+        $args = ['page' => 'linkix-shortlinks'];
+        if ($notice !== '') {
+            $args['linkix_notice'] = rawurlencode($notice);
+        }
+        if ($error !== '') {
+            $args['linkix_error'] = rawurlencode($error);
+        }
+
+        wp_safe_redirect(add_query_arg($args, admin_url('admin.php')));
+        exit;
+    }
+
     public static function render() {
         $rows = Linkix_Shortlinks_Repository::recent(120);
         $active = 0;
@@ -52,7 +138,6 @@ class Linkix_Admin_Shortlinks_Page {
 
         $notice = '';
         $notice_type = 'success';
-        $post = class_exists('Linkix_Security') ? Linkix_Security::post_array() : [];
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only GET params for UI display; no state changes.
         $get = [
             'shortlink_id'  => absint( Linkix_Security::safe_get( 'shortlink_id', 0 ) ),
@@ -60,38 +145,6 @@ class Linkix_Admin_Shortlinks_Page {
             'linkix_notice' => sanitize_text_field( rawurldecode( (string) ( isset( $_GET['linkix_notice'] ) ? wp_unslash( $_GET['linkix_notice'] ) : '' ) ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only display param; sanitized immediately after decode.
             'linkix_error'  => (string) Linkix_Security::safe_get( 'linkix_error', '' ),
         ];
-        if (!empty($post['linkix_shortlink_action']) && check_admin_referer('linkix_shortlink_manage', 'linkix_shortlink_nonce')) {
-            $action = sanitize_key((string) $post['linkix_shortlink_action']);
-            if ($action === 'save') {
-                $shortlink_id = absint($post['shortlink_id'] ?? 0);
-                $slug = sanitize_text_field((string) ($post['slug'] ?? ''));
-                $target_url = esc_url_raw((string) ($post['target_url'] ?? ''));
-                $status = sanitize_key((string) ($post['status'] ?? 'active'));
-                if ($shortlink_id > 0) {
-                    $result = Linkix_Shortlinks_Service::update_manual($shortlink_id, $slug, $target_url, $status);
-                } else {
-                    $result = Linkix_Shortlinks_Service::create_manual($slug, $target_url, $status);
-                }
-                if (is_wp_error($result)) {
-                    $notice = $result->get_error_message();
-                    $notice_type = 'error';
-                } else {
-                    $redirect = add_query_arg(['page' => 'linkix-shortlinks', 'linkix_notice' => rawurlencode((string) ($shortlink_id > 0 ? __('Short link updated.', 'arnsmart-url-manager') : __('Short link created.', 'arnsmart-url-manager')))], admin_url('admin.php'));
-                    wp_safe_redirect($redirect);
-                    exit;
-                }
-            } elseif ($action === 'delete') {
-                $shortlink_id = absint($post['shortlink_id'] ?? 0);
-                if ($shortlink_id > 0) {
-                    Linkix_Shortlinks_Service::delete_manual($shortlink_id);
-                    $redirect = add_query_arg(['page' => 'linkix-shortlinks', 'linkix_notice' => rawurlencode((string) __('Short link deleted.', 'arnsmart-url-manager'))], admin_url('admin.php'));
-                    wp_safe_redirect($redirect);
-                    exit;
-                }
-            }
-            $rows = Linkix_Shortlinks_Repository::recent(120);
-        }
-
         $edit_id = absint($get['shortlink_id'] ?? 0);
         $editing = $edit_id > 0 ? Linkix_Shortlinks_Repository::get($edit_id) : null;
 
@@ -102,6 +155,8 @@ class Linkix_Admin_Shortlinks_Page {
 
         if ($notice !== '') {
             echo '<div class="notice notice-' . esc_attr($notice_type === 'error' ? 'error' : 'success') . ' is-dismissible"><p>' . esc_html($notice) . '</p></div>';
+        } elseif (!empty($get['linkix_error'])) {
+            echo '<div class="notice notice-error is-dismissible"><p>' . esc_html(rawurldecode((string) $get['linkix_error'])) . '</p></div>';
         } elseif (!empty($get['linkix_notice'])) {
             echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $get['linkix_notice'] ) . '</p></div>';
         }
@@ -147,7 +202,8 @@ class Linkix_Admin_Shortlinks_Page {
         echo '<h2>' . esc_html($editing ? __('Edit short link', 'arnsmart-url-manager') : __('Add short link', 'arnsmart-url-manager')) . '</h2>';
         echo '<p>' . esc_html__('Create direct short links or adjust an existing slug and target from here.', 'arnsmart-url-manager') . '</p>';
         echo '</div>';
-        echo '<form method="post" action="' . esc_url(admin_url('admin.php?page=linkix-shortlinks')) . '">';
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+        echo '<input type="hidden" name="action" value="linkix_shortlink_manage" />';
         wp_nonce_field('linkix_shortlink_manage', 'linkix_shortlink_nonce');
         echo '<input type="hidden" name="linkix_shortlink_action" value="save" />';
         echo '<input type="hidden" name="shortlink_id" value="' . esc_attr((string) ($editing->id ?? '')) . '" />';
@@ -167,7 +223,8 @@ class Linkix_Admin_Shortlinks_Page {
         echo '<p class="linkix-shortlinks-note">' . esc_html__('Smart App bridge rows can be edited here too. Their target should normally point to the related /app/ link.', 'arnsmart-url-manager') . '</p>';
         echo '</form>';
         if ($editing) {
-            echo '<form method="post" class="linkix-smart-delete-form" data-confirm="' . esc_attr(__('Delete this short link?', 'arnsmart-url-manager')) . '">';
+            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="linkix-smart-delete-form" data-confirm="' . esc_attr(__('Delete this short link?', 'arnsmart-url-manager')) . '">';
+            echo '<input type="hidden" name="action" value="linkix_shortlink_manage" />';
             wp_nonce_field('linkix_shortlink_manage', 'linkix_shortlink_nonce');
             echo '<input type="hidden" name="linkix_shortlink_action" value="delete" />';
             echo '<input type="hidden" name="shortlink_id" value="' . esc_attr((string) $row_id) . '" />';

@@ -8,6 +8,12 @@ class Linkix_Shortlinks_Resolver {
         add_action('template_redirect', [__CLASS__, 'maybe_resolve'], 0);
     }
     public static function add_rewrite() {
+        global $wp_rewrite;
+
+        if (!is_object($wp_rewrite)) {
+            return;
+        }
+
         $settings = get_option('linkix_settings', ['prefix'=>'s']);
         $prefix = preg_quote(trim($settings['prefix'] ?? 's', '/'), '#');
         add_rewrite_rule('^' . $prefix . '/([^/]+)/?$', 'index.php?linkix_slug=$matches[1]', 'top');
@@ -56,13 +62,18 @@ class Linkix_Shortlinks_Resolver {
             ]);
         }
         nocache_headers();
-        $home_host = wp_parse_url(home_url(), PHP_URL_HOST);
         $target_host = wp_parse_url($target, PHP_URL_HOST);
-        if ($home_host && $target_host && strtolower($home_host) === strtolower($target_host)) {
-            wp_safe_redirect($target, 302, 'Linkix');
-        } else {
-            wp_safe_redirect($target, 302, 'Linkix');
+        $added_host_filter = false;
+
+        if ($target_host) {
+            $added_host_filter = true;
+            add_filter('allowed_redirect_hosts', static function ($hosts) use ($target_host) {
+                $hosts[] = strtolower((string) $target_host);
+                return array_values(array_unique(array_filter($hosts)));
+            });
         }
+
+        wp_safe_redirect($target, 302, 'Linkix');
         exit;
     }
 }

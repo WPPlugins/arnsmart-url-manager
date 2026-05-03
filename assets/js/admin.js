@@ -522,6 +522,60 @@ jQuery(function($){
       });
     }
   });
+
+
+  /**
+   * Bulk QR selection handling.
+   * The toolbar form lives above the card grid, while the selected IDs live on
+   * the card checkboxes. Keep them synchronized and copy the selected IDs into
+   * the submitted toolbar form right before submit.
+   */
+  function linkixVisibleShortlinkCheckboxes(){
+    return $('.linkix-short-card:visible .linkix-short-card__select input[type="checkbox"]');
+  }
+
+  function linkixSyncSelectAllState(){
+    const $visible = linkixVisibleShortlinkCheckboxes();
+    const checked  = $visible.filter(':checked').length;
+    $('.linkix-check-all').each(function(){
+      this.checked = $visible.length > 0 && checked === $visible.length;
+      this.indeterminate = checked > 0 && checked < $visible.length;
+    });
+  }
+
+  $(document).on('change', '.linkix-check-all', function(){
+    linkixVisibleShortlinkCheckboxes()
+      .prop('checked', this.checked)
+      .trigger('linkix:bulk-selection-changed');
+    linkixSyncSelectAllState();
+  });
+
+  $(document).on('change', '.linkix-short-card__select input[type="checkbox"]', function(){
+    linkixSyncSelectAllState();
+  });
+
+  $(document).on('submit', '.linkix-qr-bulk-head', function(e){
+    const $form = $(this);
+    $form.find('input.linkix-bulk-selected-id').remove();
+
+    const $selected = $('.linkix-short-card__select input[type="checkbox"]:checked');
+    if (!$selected.length) {
+      e.preventDefault();
+      window.alert((window.LinkixAdmin && LinkixAdmin.selectShortlinks) ? LinkixAdmin.selectShortlinks : 'Please select at least one short link.');
+      return false;
+    }
+
+    $selected.each(function(){
+      $('<input>', {
+        type: 'hidden',
+        name: 'shortlink_ids[]',
+        value: $(this).val(),
+        class: 'linkix-bulk-selected-id'
+      }).appendTo($form);
+    });
+  });
+
+  linkixSyncSelectAllState();
 });
 
 

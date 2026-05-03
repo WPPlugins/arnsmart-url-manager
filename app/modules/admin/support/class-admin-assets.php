@@ -11,6 +11,8 @@ class Linkix_Admin_Assets {
 public static function init() {
     add_action('admin_menu', [__CLASS__, 'menus']);
     add_action('admin_enqueue_scripts', [__CLASS__, 'enqueue']);
+    add_action('admin_post_linkix_save_settings', ['Linkix_Admin_Settings_Page', 'handle_save']);
+    add_action('admin_init', ['Linkix_Admin_Settings_Page', 'maybe_handle_save'], 0);
 
     add_filter('post_row_actions', ['Linkix_Admin_Meta_Boxes', 'row_actions'], 20, 2);
     add_filter('page_row_actions', ['Linkix_Admin_Meta_Boxes', 'row_actions'], 20, 2);
@@ -37,9 +39,9 @@ private static function require_ajax_capability(): void {
         }
     }
 
-    public static function ajax_create_shortlink() { self::require_ajax_capability(); Linkix_Admin_Ajax_Controller::ajax_create_shortlink(); }
-    public static function ajax_regenerate_shortlink() { self::require_ajax_capability(); Linkix_Admin_Ajax_Controller::ajax_regenerate_shortlink(); }
-    public static function ajax_analyze_advisor() { self::require_ajax_capability(); Linkix_Admin_Ajax_Controller::ajax_analyze_advisor(); }
+    public static function ajax_create_shortlink() { Linkix_Admin_Ajax_Controller::ajax_create_shortlink(); }
+    public static function ajax_regenerate_shortlink() { Linkix_Admin_Ajax_Controller::ajax_regenerate_shortlink(); }
+    public static function ajax_analyze_advisor() { Linkix_Admin_Ajax_Controller::ajax_analyze_advisor(); }
     public static function ajax_run_url_health_scan() { self::require_ajax_capability(); Linkix_Admin_Ajax_Controller::ajax_run_url_health_scan(); }
     public static function ajax_bio_preview_html() {
         self::require_ajax_capability();
@@ -60,7 +62,10 @@ private static function require_ajax_capability(): void {
 
 public static function enqueue($hook) {
         // Load only on Linkix pages or post edit screens
-        if (strpos((string)$hook, 'linkix') !== false || in_array($hook, ['post.php', 'post-new.php'], true)) {
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        $is_post_list = $screen && isset($screen->base) && $screen->base === 'edit' && !empty($screen->post_type);
+
+        if (strpos((string)$hook, 'linkix') !== false || in_array($hook, ['post.php', 'post-new.php', 'edit.php'], true) || $is_post_list) {
             // Admin CSS
             wp_enqueue_style(
                 'linkix-admin',
