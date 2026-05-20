@@ -2,9 +2,9 @@
 Contributors: arnsmart
 Tags: url, redirect, short link, qr code, link manager
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,11 @@ All analytics data is stored locally in your WordPress database.
 
 
 == Changelog ==
+
+= 1.0.3 =
+- Tested compatibility with WordPress 7.0
+- Improvements for the updated WordPress admin interface
+- Minor stability and UI consistency improvements
 
 = 1.0.2 =
 - Fixed: Shortlink creation issues in WordPress Multisite environments
