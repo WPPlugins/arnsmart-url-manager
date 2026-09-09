@@ -7,12 +7,16 @@ class Linkix_Activator {
         self::load_activation_dependencies();
 
         if (is_multisite() && $network_wide) {
-            $site_ids = get_sites(['fields' => 'ids']);
-            foreach ($site_ids as $site_id) {
-                switch_to_blog((int) $site_id);
-                self::activate_current_site(false);
-                restore_current_blog();
-            }
+			$offset = 0;
+			do {
+				$site_ids = get_sites(['fields' => 'ids', 'number' => 100, 'offset' => $offset]);
+				foreach ($site_ids as $site_id) {
+					switch_to_blog((int) $site_id);
+					self::activate_current_site(false);
+					restore_current_blog();
+				}
+				$offset += count($site_ids);
+			} while (100 === count($site_ids));
             return;
         }
 

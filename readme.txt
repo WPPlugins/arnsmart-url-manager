@@ -1,176 +1,234 @@
 === ARN Smart URL Manager ===
 Contributors: arnsmart
-Tags: url, redirect, short link, qr code, link manager
+Tags: short links, redirects, qr code, link management, link analytics
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage, optimize, and track your links — all in one powerful URL management system for WordPress.
+Create site-owned short links, manage redirects, generate QR codes, monitor URL health, and track clicks locally in WordPress.
 
 == Description ==
 
-ARN Smart URL Manager is a modern, lightweight, and scalable URL management system built for WordPress.
+ARN Smart URL Manager is a WordPress short-link, redirect, QR code, and link-analytics plugin. It helps site owners create stable site-owned URLs, update destinations centrally, generate connected QR codes, monitor link activity, and manage link workflows without depending on an external shortening platform.
 
-It goes beyond simple short links by providing a complete link workflow: creation, redirection, tracking, and optimization — all inside a clean and fast interface.
+Public short links remain connected to managed destination records. When a campaign, page, or external destination changes, administrators can update the route without replacing the public link or its related QR code.
 
-Whether you're managing campaigns, improving user experience, or building link-in-bio pages, this plugin gives you full control over your URLs.
+The Free edition stores supported analytics locally in the WordPress database, works independently from existing WordPress permalinks, and supports site-level operation in WordPress Multisite.
 
----
+== 🚀 Core Features ==
 
-### 🚀 Core Features
+* ✅ Create managed short links on your own WordPress domain
+* ✅ Use custom or automatically generated aliases
+* ✅ Assign and update final destinations
+* ✅ Enable or disable managed routes
+* ✅ Preserve public links while destinations change
+* ✅ Generate connected QR codes
+* ✅ Download PNG QR output
+* ✅ Preview and regenerate QR assets
+* ✅ Track essential click activity locally
+* ✅ View total clicks and recent activity
+* ✅ Compare link-level performance summaries
+* ✅ Search and filter managed links
+* ✅ Monitor supported URL-health states
+* ✅ Identify destinations requiring attention
+* ✅ Maintain link and QR relationships
+* ✅ Use isolated site-level records in WordPress Multisite
 
-#### 🔗 Short Link Engine
-Create clean, trackable short URLs in seconds with a structured and scalable system.
+== 🔗 Managed Short Links ==
 
-#### 🔁 Smart Redirect System
-Manage 301 and 302 redirects with precision and reliability.
+Create clean public URLs that belong to the website rather than an external shortening service. Each managed record can contain an alias, destination, title, description, status, activity, and connected QR information.
 
-#### 📊 Lightweight Analytics
-Track clicks and link performance without external services — fully local and privacy-friendly.
+Managed links are useful for:
 
-#### 🛡️ URL Health Monitoring
-Detect broken or problematic links and maintain a healthy link structure.
+* 📣 marketing campaigns
+* 🖨️ printed materials
+* 📱 social profiles
+* ✉️ email campaigns
+* 🛍️ product and offer links
+* 📄 documents and downloadable resources
+* 🧭 stable public routes whose destinations may change
 
-#### 📱 QR Code Generator
-Generate instant QR codes (PNG) for any link with zero setup.
+== 🔁 Redirect and Destination Control ==
 
-#### 🌐 Bio Page Builder
-Create simple and effective link-in-bio pages for social media profiles.
+ARN Smart URL Manager routes a managed public link to its configured destination. Administrators can update that destination centrally while preserving the public URL and its connected QR code.
 
----
+The system works independently and does not rewrite or replace normal WordPress page and post URLs.
 
-### ⚡ Why ARN Smart URL Manager?
+Recommended workflow:
 
-- Built for performance — lightweight and fast
-- Clean and modern admin interface
-- Works independently from WordPress permalinks
-- Full WordPress Multisite compatibility with isolated site-level control
-- No external dependencies required
-- Designed for scalability and future growth
+1. Create a managed link.
+2. Choose a clear alias.
+3. Enter and validate the destination.
+4. Test the public route.
+5. Generate the connected QR code if required.
+6. Update the destination later without changing the public link.
 
----
+== 📱 QR Code Generation ==
 
-### 🔒 Privacy First
+Generate a QR code directly from a managed link. Because the QR points to the stable public route, the final destination can be changed later without redesigning or reprinting the QR asset.
 
-- No external tracking
-- No forced API connections
-- All analytics stored locally in your WordPress database
+The Free workflow includes basic QR generation, preview, PNG download, availability status, existing-asset recognition, and regeneration.
 
----
+Always test a downloaded QR code on multiple devices before sending it to print or publishing it publicly.
 
-### 🔧 Extend Your Workflow
+== 📊 Local Click Analytics ==
 
-ARN Smart URL Manager can be extended with advanced tools available in the ARN Smart ecosystem.
+Essential analytics help administrators understand whether a managed link is being used. Supported click records and summaries are stored locally in the WordPress database.
 
-These tools include:
+Available visibility includes total click counts, individual link activity, QR-originated managed-link activity, timestamps, recent activity, click history, and link-level summaries.
 
-- Advanced analytics and reporting
-- Automation and smart routing
-- Extended QR customization
-- Advanced bio page features
+Analytics describe recorded interactions; they do not guarantee unique people, conversions, or business outcomes.
 
----
+== 🛡️ URL Health and Privacy ==
 
-### ⭐ Advanced Features
+URL-health tools help identify destinations that are available, problematic, or require administrator attention. Review and correct the destination while preserving the managed public route and its historical relationships.
 
-The following advanced capabilities are available in extended tools:
+Privacy principles:
 
-- Automation engine for dynamic link behavior
-- Advanced analytics with detailed insights
-- Smart routing based on device, location, and conditions
-- Extended QR code customization options (SVG, templates, branding)
-- Advanced broken URL detection and smart redirect handling (conditional rules, automation)
-- Enhanced bio page builder with advanced layouts and controls
+* 🔒 no required external analytics platform
+* 🔒 no forced remote tracking service
+* 🔒 supported analytics stored locally
+* 🔒 managed routes remain under site control
 
-Learn more: https://arnsmart.com
+The site owner remains responsible for informing visitors about analytics collection and applying applicable privacy requirements.
 
----
+== ⭐ Upgrade to ARN Linkix Pro ==
 
-### 🆓 Free vs Advanced Tools
+[ARN Linkix](https://arnsmart.com/linkix/) is the professional link and QR infrastructure system for teams that need advanced design, analytics, campaigns, visitor experiences, maintenance, and operational control.
 
-The free version provides all essential tools for managing links efficiently.
+Linkix Pro expands the Free workflow with capabilities such as:
 
-Advanced tools unlock extended capabilities such as:
+* ⚡ **Advanced QR Design** — control appearance, foreground, background, size, margins, error correction, templates, SVG export, and print-oriented layouts.
+* ⚡ **Advanced Analytics** — analyze referrers, devices, countries, time trends, performance changes, spikes, declines, and top links.
+* ⚡ **Campaign Management** — group related links and QR assets, maintain campaign status, and review individual or combined activity.
+* ⚡ **Bio Pages** — create ordered mobile-friendly destination collections for profiles, campaigns, products, or services.
+* ⚡ **Splash Pages** — add an optional branded intermediate experience before the final destination.
+* ⚡ **Advanced URL Health** — identify problem routes, review destination status, preserve relationships, and retire links safely.
+* ⚡ **Bulk Link Management** — select and manage larger link groups through structured operations.
+* ⚡ **Extended Activity Retention and Reporting** — maintain deeper history and performance comparisons.
+* ⚡ **Licensed Updates and Priority Support** — connect the installation to ARN Smart for professional update delivery and assistance.
 
-- Automation engine
-- Advanced analytics
-- Smart routing logic
-- Extended customization options
+Learn more: [Explore ARN Linkix](https://arnsmart.com/linkix/)
 
----
+== 🆓 Free vs ARN Linkix Pro ==
+
+The Free edition provides essential link infrastructure:
+
+* ✅ managed short links
+* ✅ editable destinations
+* ✅ active and inactive routes
+* ✅ basic link organization
+* ✅ basic QR generation and PNG download
+* ✅ essential local click tracking
+* ✅ URL-health visibility
+* ✅ WordPress Multisite support
+
+Linkix Pro is designed for advanced workflows requiring:
+
+* ⭐ advanced QR appearance, templates, SVG, and print output
+* ⭐ referrer, device, country, trend, and comparison analytics
+* ⭐ campaigns and combined performance
+* ⭐ Bio Pages and Splash Pages
+* ⭐ deeper maintenance and lifecycle control
+* ⭐ bulk management, extended history, and professional support
+
+== 🔗 Other ARN Smart Products ==
+
+* **ARN Smart Image Optimizer / [ARN WebPix](https://arnsmart.com/webpix/)** — local image optimization in Free; advanced discovery, coverage, queues, delivery, and diagnostics in Pro.
+* **ARN Smart Content Toolkit / [ARN Clonex](https://arnsmart.com/clonex/)** — controlled draft preparation in Free; structured duplication, datasets, bulk production, and builder-aware workflows in Pro.
+* **ARN Smart Visitor Intent / [ARN Smart Visioix](https://arnsmart.com/visioix/)** — visitor-intent capture, triggers, analytics, and contact actions in Free; connected visitor and website intelligence in Pro.
+* **ARN Smart Elementor Site Utilities / [ARN Smart Vendix](https://arnsmart.com/vendix/)** — essential Elementor widgets and site utilities in Free; advanced widgets, design systems, protection, and website operations in Pro.
+
+Explore all products at [ARN Smart](https://arnsmart.com/).
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/`
-2. Activate the plugin
-3. Navigate to **ARN Linkix** in your WordPress admin panel
-
----
+1. Install the plugin from the WordPress Plugins screen or upload it to `/wp-content/plugins/`.
+2. Activate ARN Smart URL Manager.
+3. Open ARN Smart URL Manager in the WordPress administration menu.
+4. Create a managed link and assign its destination.
+5. Test the public route before distributing it.
+6. Generate and test a QR code when required.
 
 == Frequently Asked Questions ==
 
-= Does this plugin modify my existing WordPress URLs? =
-No. It works independently and does not modify your existing WordPress URLs.
+= Does the plugin change existing WordPress URLs? =
 
-= Is there a Pro version? =
-Advanced tools and extended features are available through the ARN Smart ecosystem.
+No. Managed links work independently and do not replace existing page or post permalinks.
+
+= Can I use my own domain? =
+
+Yes. Public managed links use the WordPress website domain and configured route structure.
+
+= Can I change a destination without changing the short link? =
+
+Yes. Update the destination connected to the managed public URL.
+
+= Will a QR code continue working after a destination change? =
+
+Yes, when the QR points to the same active managed link. Test the route after every important destination update.
 
 = Where is analytics data stored? =
-All analytics data is stored locally in your WordPress database.
 
----
+Supported Free analytics data is stored locally in the WordPress database.
+
+= Does the plugin require an external shortening or analytics service? =
+
+No. The essential Free workflow runs inside WordPress.
+
+= Does it work with WordPress Multisite? =
+
+Yes. Current versions support site-level records, settings, and activation handling in WordPress Multisite.
+
+= What does ARN Linkix Pro add? =
+
+Linkix adds advanced QR design and SVG output, deeper analytics, campaigns, Bio Pages, Splash Pages, advanced health and maintenance, bulk management, licensed updates, and priority support.
 
 == Screenshots ==
 
-1. Central dashboard for managing all links and performance
-2. Create and manage short links with full control
-3. Smart App Links with device-based redirection
-4. Advanced permalink and redirect settings
-5. Built-in QR code generator with instant preview
-6. Bio Pages builder for link-in-bio use cases
+1. Central dashboard for managed links and activity.
+2. Short-link creation and destination controls.
+3. Managed-link lists, statuses, search, and filters.
+4. QR generation with preview and PNG download.
+5. Link analytics and recent activity.
+6. URL-health and maintenance visibility.
 
----
+== External Services ==
 
+The Free edition does not require an external link-shortening or analytics service. Managed records and supported analytics remain in WordPress. A destination is contacted only when a visitor or authorized administrator follows or tests the managed route.
 
 == Changelog ==
 
+= 1.0.4 =
+
+* Declared and reviewed compatibility with WordPress 7.1.
+* Added matching WordPress requirements to the plugin header and readme.
+* Fixed network activation so all sites are processed in bounded batches.
+* Standardized the installation folder and ARN Smart product discovery.
+
 = 1.0.3 =
-- Tested compatibility with WordPress 7.0
-- Improvements for the updated WordPress admin interface
-- Minor stability and UI consistency improvements
+
+* Updated compatibility for the current WordPress administration interface.
+* Improved stability and interface consistency.
 
 = 1.0.2 =
-- Fixed: Shortlink creation issues in WordPress Multisite environments
-- Fixed: Missing database tables on sub-sites causing functionality failures
-- Fixed: Redirect issues with external URLs
-- Fixed: "Headers already sent" warnings across admin actions and forms
-- Fixed: Settings not saving due to validation and form handling issues
-- Fixed: QR generation issues and cache directory handling
-- Fixed: Bulk actions and select-all checkbox behavior
 
-- Improved: Multisite compatibility across all core features
-- Improved: Plugin activation and database initialization process
-- Improved: Rewrite and redirect handling stability
-- Improved: Admin request handling using admin-post.php
-- Improved: QR storage system using WordPress uploads directory
-
-- Security: Replaced wp_redirect() with wp_safe_redirect()
-- Security: Added allowed redirect hosts validation
-- Security: Improved nonce handling for admin actions
-
-- Dev: Replaced unlink() with wp_delete_file()
-- Dev: Added caching layer for schema checks
-- Dev: Cleaned up Plugin Check (PHPCS) warnings and standards compliance
-
-- Minor: General stability, performance, and UI consistency improvements
-
+* Fixed short-link creation, database initialization, redirect handling, settings saving, QR storage, and bulk actions in supported multisite environments.
+* Improved safe redirects, host validation, nonce handling, schema caching, and standards compliance.
 
 = 1.0.1 =
-- Improved readme structure and content clarity
-- Optimized plugin tags for better discoverability
+
+* Improved readme structure and discovery tags.
 
 = 1.0.0 =
-- Initial release
+
+* Initial release.
+
+== Upgrade Notice ==
+
+= 1.0.4 =
+
+Adds WordPress 7.1 compatibility, complete multisite activation, and package consistency improvements.

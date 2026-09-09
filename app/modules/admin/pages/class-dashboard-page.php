@@ -29,7 +29,7 @@ class Linkix_Admin_Dashboard_Page {
         echo '<div class="linkix-grid linkix-dashboard-grid linkix-dashboard-grid--two">';
 
         echo '<div class="linkix-panel linkix-panel-accent">';
-        echo '<h2>' . esc_html__('Linkix Pro', 'arnsmart-url-manager') . '</h2>';
+        echo '<h2>' . esc_html__('ARN Smart Linkix', 'arnsmart-url-manager') . '</h2>';
         echo '<p>' . esc_html__('Advanced QR templates, more Google Fonts, enhanced bio preview devices, deeper customization options, and extended analytics tools are available in the standalone Pro version.', 'arnsmart-url-manager') . '</p>';
         echo '<div class="linkix-dashboard-actions">';
         echo '<a class="button button-primary" href="' . esc_url('https://arnsmart.com/linkix') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Learn More', 'arnsmart-url-manager') . '</a>';

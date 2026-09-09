@@ -119,7 +119,7 @@ public static function menus() {
 
         add_menu_page(
             __('ARN Smart URL Manager', 'arnsmart-url-manager'), 
-            __('ARN Linkix', 'arnsmart-url-manager'), 
+            __('ARN Smart Linkix', 'arnsmart-url-manager'), 
             'manage_options', 
             'linkix', 
             ['Linkix_Admin_Dashboard_Page', 'render'], 
