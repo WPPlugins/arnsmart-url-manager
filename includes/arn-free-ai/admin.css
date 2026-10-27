@@ -1,0 +1,121 @@
+/* ARN Free AI settings screen. Loaded on Settings → ARN Free AI only. */
+
+.arn-free-ai {
+	max-width: 1100px;
+}
+
+.arn-free-ai__intro {
+	font-size: 14px;
+	max-width: 760px;
+}
+
+.arn-free-ai__section {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	margin: 20px 0;
+	padding: 4px 20px 16px;
+}
+
+.arn-free-ai__engines label {
+	display: block;
+	margin: 8px 0;
+}
+
+.arn-free-ai__choice label {
+	display: inline-block;
+	min-width: 160px;
+}
+
+.arn-free-ai__card {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	margin: 16px 0;
+	padding: 0 16px 8px;
+}
+
+.arn-free-ai__card h3 {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.arn-free-ai__badge {
+	background: #f0f0f1;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 400;
+	padding: 2px 8px;
+}
+
+.arn-free-ai__badge--saved,
+.arn-free-ai__badge--constant {
+	background: #edfaef;
+	color: #00631d;
+}
+
+.arn-free-ai__badge--unreadable {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.arn-free-ai__actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.arn-free-ai__status {
+	flex-basis: 100%;
+}
+
+.arn-free-ai__status.is-error {
+	color: #b32d2e;
+}
+
+.arn-free-ai__status.is-success {
+	color: #00631d;
+}
+
+.arn-free-ai__metrics {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	margin: 16px 0;
+}
+
+.arn-free-ai__metrics div {
+	background: #f6f7f7;
+	border-radius: 4px;
+	padding: 12px;
+}
+
+.arn-free-ai__metrics strong {
+	display: block;
+	font-size: 20px;
+	margin-bottom: 4px;
+}
+
+.arn-free-ai__fold {
+	margin: 12px 0;
+}
+
+.arn-free-ai__fold summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.arn-free-ai__table {
+	margin-top: 8px;
+}
+
+.arn-free-ai__limits label {
+	display: inline-block;
+	margin-right: 16px;
+}
+
+.arn-free-ai__danger {
+	border-color: #f0b8b8;
+}

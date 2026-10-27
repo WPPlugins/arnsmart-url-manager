@@ -1,6 +1,9 @@
 <?php
 if (!defined('ABSPATH')) exit;
 class Linkix_Schema {
+    private const HEALTH_CHECK_INTERVAL = 6 * HOUR_IN_SECONDS;
+    private static $checked_blogs = [];
+
     public static function install() {
         global $wpdb;
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -99,7 +102,8 @@ class Linkix_Schema {
             KEY event_type (event_type),
             KEY group_lookup (group_type, group_key(191)),
             KEY object_lookup (object_type, object_id),
-            KEY created_at (created_at)
+            KEY created_at (created_at),
+            KEY visitor_lookup (ip_hash, created_at)
         ) $charset;";
         $sql[] = "CREATE TABLE $stats (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -174,14 +178,8 @@ class Linkix_Schema {
         global $wpdb;
 
         foreach (self::required_tables() as $table) {
-            $cache_key = 'linkix_table_exists_' . md5((string) $table);
-            $found = wp_cache_get($cache_key, 'linkix_schema');
-
-            if (false === $found) {
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Schema health check must verify custom tables directly.
-                $found = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table));
-                wp_cache_set($cache_key, $found, 'linkix_schema', MINUTE_IN_SECONDS);
-            }
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Schema health check must verify custom tables directly; it runs only when maybe_install() is due.
+            $found = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table));
 
             if ($found !== $table) {
                 return false;
@@ -191,9 +189,44 @@ class Linkix_Schema {
         return true;
     }
 
+    /**
+     * Installs or repairs the tables when the stored schema version differs from this
+     * plugin version. With a matching version the tables are re-checked at most every
+     * six hours, so normal requests run no schema query.
+     */
     public static function maybe_install(): void {
-        if (get_option('linkix_db_version') !== LINKIX_VERSION || !self::has_required_tables()) {
+        $blog_id = get_current_blog_id();
+        if (isset(self::$checked_blogs[$blog_id])) {
+            return;
+        }
+        self::$checked_blogs[$blog_id] = true;
+
+        $installed_version = (string) get_option('linkix_db_version', '');
+        $last_check = (int) get_option('linkix_schema_checked_at', 0);
+        if ($installed_version === LINKIX_VERSION && $last_check > time() - self::HEALTH_CHECK_INTERVAL && $last_check <= time()) {
+            return;
+        }
+        // A failed install (for example index length limits on older MySQL) is retried every ten minutes, not on every request.
+        $retry_at = (int) get_option('linkix_schema_retry_at', 0);
+        if ($retry_at > time()) {
+            return;
+        }
+
+        $tables_ok = $installed_version === LINKIX_VERSION && self::has_required_tables();
+        if (!$tables_ok) {
             self::install();
+            $tables_ok = self::has_required_tables();
+        }
+
+        if ($tables_ok) {
+            update_option('linkix_schema_checked_at', time(), true);
+            if ($retry_at) {
+                delete_option('linkix_schema_retry_at');
+            }
+        } else {
+            // install() has already stored the new version, so an older check time must not skip the retry.
+            delete_option('linkix_schema_checked_at');
+            update_option('linkix_schema_retry_at', time() + 10 * MINUTE_IN_SECONDS, false);
         }
     }
 

@@ -2,20 +2,57 @@
 if (!defined('ABSPATH')) exit;
 
 class Linkix_Admin_Bio_Pages_Page {
+    /** A failed save keeps its notice and submitted fields here for render(). */
+    private static $notice_type = '';
+    private static $notice_message = '';
+    private static $submitted_data = [];
+
+    /**
+     * Saves and deletes run on the screen's load hook, before any output, so the redirect
+     * after a successful save or delete works.
+     */
+    public static function handle_post() {
+        if (!current_user_can('manage_options')) return;
+
+        $post = class_exists('Linkix_Security') ? Linkix_Security::post_array() : [];
+        if (empty($post['linkix_bio_action'])) return;
+        foreach (['buttons_text', 'socials_text'] as $raw_key) {
+            if (isset($_POST[$raw_key])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read only; the nonce is verified below before save/delete.
+                $post[$raw_key] = wp_unslash((string) $_POST[$raw_key]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in service layer.
+            }
+        }
+        check_admin_referer('linkix_bio_save', 'linkix_bio_nonce');
+
+        $action = sanitize_key((string)$post['linkix_bio_action']);
+        if ($action === 'save') {
+            $result = Linkix_Bio_Pages_Service::save($post);
+            if (is_wp_error($result)) {
+                self::$notice_type = 'error';
+                self::$notice_message = $result->get_error_message();
+                self::$submitted_data = $post;
+                return;
+            }
+            $redirect = add_query_arg(['page' => 'linkix-bio-pages', 'bio_id' => (int) ($result['id'] ?? 0), 'linkix_notice' => rawurlencode((string) (!empty($post['bio_id']) ? __('Bio page updated.', 'arnsmart-url-manager') : __('Bio page saved.', 'arnsmart-url-manager')))], admin_url('admin.php'));
+            wp_safe_redirect($redirect);
+            exit;
+        }
+        if ($action === 'delete') {
+            $id = absint($post['bio_id'] ?? 0);
+            if ($id > 0) {
+                Linkix_Bio_Pages_Service::delete($id);
+                $redirect = add_query_arg(['page' => 'linkix-bio-pages', 'linkix_notice' => rawurlencode((string) __('Bio page deleted.', 'arnsmart-url-manager'))], admin_url('admin.php'));
+                wp_safe_redirect($redirect);
+                exit;
+            }
+        }
+    }
+
     public static function render() {
         if (!current_user_can('manage_options')) return;
 
-        $notice_type = '';
-        $notice_message = '';
-        $submitted_data = [];
-        $post = class_exists('Linkix_Security') ? Linkix_Security::post_array() : [];
-        if (!empty($_POST) && is_array($_POST)) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified before save/delete processing.
-            foreach (['buttons_text', 'socials_text'] as $raw_key) {
-                if (isset($_POST[$raw_key])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read only.
-                    $post[$raw_key] = wp_unslash((string) $_POST[$raw_key]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in service layer.
-                }
-            }
-        }
+        $notice_type = self::$notice_type;
+        $notice_message = self::$notice_message;
+        $submitted_data = self::$submitted_data;
         $get = class_exists('Linkix_Security') ? Linkix_Security::get_array() : [];
 
         if (!empty($get['linkix_bio_preview']) && current_user_can('manage_options')) {
@@ -25,32 +62,6 @@ class Linkix_Admin_Bio_Pages_Page {
                 Linkix_Bio_Pages_Resolver::render_saved_preview($row);
             }
             Linkix_Bio_Pages_Resolver::render_saved_preview([]);
-        }
-
-        if (!empty($post['linkix_bio_action']) && check_admin_referer('linkix_bio_save', 'linkix_bio_nonce')) {
-            $action = sanitize_key((string)$post['linkix_bio_action']);
-            if ($action === 'save') {
-                $submitted_data = $post;
-                $result = Linkix_Bio_Pages_Service::save($submitted_data);
-                if (is_wp_error($result)) {
-                    $notice_type = 'error';
-                    $notice_message = $result->get_error_message();
-                } else {
-                    $notice_type = 'success';
-                    $notice_message = !empty($submitted_data['bio_id']) ? __('Bio page updated.', 'arnsmart-url-manager') : __('Bio page saved.', 'arnsmart-url-manager');
-                    $redirect = add_query_arg(['page' => 'linkix-bio-pages', 'bio_id' => (int) ($result['id'] ?? 0), 'linkix_notice' => rawurlencode((string) (!empty($submitted_data['bio_id']) ? __('Bio page updated.', 'arnsmart-url-manager') : __('Bio page saved.', 'arnsmart-url-manager')))], admin_url('admin.php'));
-                    wp_safe_redirect($redirect);
-                    exit;
-                }
-            } elseif ($action === 'delete') {
-                $id = absint($post['bio_id'] ?? 0);
-                if ($id > 0) {
-                    Linkix_Bio_Pages_Service::delete($id);
-                    $redirect = add_query_arg(['page' => 'linkix-bio-pages', 'linkix_notice' => rawurlencode((string) __('Bio page deleted.', 'arnsmart-url-manager'))], admin_url('admin.php'));
-                    wp_safe_redirect($redirect);
-                    exit;
-                }
-            }
         }
 
         $items = Linkix_Bio_Pages_Repository::all();

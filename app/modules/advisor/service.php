@@ -479,13 +479,14 @@ class Linkix_Advisor_Service {
         return ['level' => 'Info', 'hints' => array_slice(array_values(array_unique($hints)), 0, 5)];
     }
 
-    public static function scan_posts($limit = 100) {
+    public static function scan_posts($limit = 100, $offset = 0) {
         $posts = get_posts([
             'post_type' => get_post_types(['public' => true], 'names'),
             'post_status' => ['publish','future','draft','pending','private'],
             'numberposts' => max(1, min(1000, (int)$limit)),
-            'orderby' => 'date',
-            'order' => 'DESC',
+            'offset' => max(0, (int)$offset),
+            // ID breaks ties between equal dates so consecutive chunks neither repeat nor skip posts.
+            'orderby' => ['date' => 'DESC', 'ID' => 'DESC'],
         ]);
         $rows = [];
         foreach ($posts as $post) {

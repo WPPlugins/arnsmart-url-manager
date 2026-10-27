@@ -175,6 +175,29 @@ Choose where you want to go next.',
             exit;
         }
     }
+
+    /**
+     * Where a Bio click may go: one of this page's saved button or social links, never an
+     * arbitrary address from the request. The "to" in a rendered link must match a saved link
+     * (it survives reordering); without "to" the link at the click key's position is used.
+     */
+    protected static function click_target(array $row, $click_key, $requested) {
+        $links = [];
+        foreach (['btn-' => 'buttons', 'social-' => 'socials'] as $prefix => $field) {
+            foreach ((array) ($row[$field] ?? []) as $idx => $link) {
+                $url = Linkix_Security::validate_redirect_url((string) ($link['url'] ?? ''));
+                if ($url !== '') {
+                    $links[$prefix . (int) $idx] = $url;
+                }
+            }
+        }
+        if ($requested === '') {
+            return $links[$click_key] ?? '';
+        }
+        $requested = Linkix_Security::validate_redirect_url($requested);
+        return ($requested !== '' && in_array($requested, $links, true)) ? $requested : '';
+    }
+
     public static function maybe_resolve() {
         if (is_admin() || wp_doing_ajax() || wp_doing_cron()) return;
         if (defined('REST_REQUEST') && REST_REQUEST) return;
@@ -202,8 +225,8 @@ Choose where you want to go next.',
         }
         $click_key = sanitize_text_field((string)get_query_var('linkix_bio_click'));
         if ($click_key !== '') {
-            $to = rawurldecode((string) Linkix_Security::safe_get('to', ''));
-            if (wp_http_validate_url($to)) {
+            $to = self::click_target($row, $click_key, rawurldecode((string) Linkix_Security::safe_get('to', '')));
+            if ($to !== '') {
                 Linkix_Bio_Pages_Service::increment_click((int)$row['id']);
                 if (class_exists('Linkix_Analytics_Collector')) {
                     Linkix_Analytics_Collector::log_event('bio_click', [
@@ -213,6 +236,15 @@ Choose where you want to go next.',
                         'target_url' => (string)$to,
                         'source_type' => (sanitize_key((string) Linkix_Security::safe_get('src', '')) === 'qr') ? 'qr' : 'direct',
                     ]);
+                }
+                // Saved buttons and socials usually link to other sites: allow only this
+                // target's host, which click_target() took from the page's saved links.
+                $to_host = wp_parse_url($to, PHP_URL_HOST);
+                if ($to_host) {
+                    add_filter('allowed_redirect_hosts', static function ($hosts) use ($to_host) {
+                        $hosts[] = strtolower((string) $to_host);
+                        return array_values(array_unique(array_filter($hosts)));
+                    });
                 }
                 wp_safe_redirect($to, 302, 'Linkix');
                 exit;

@@ -1,7 +1,1504 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: ARN Smart URL Manager 1.0.4\n"
+"Project-Id-Version: ARN Smart URL Manager 1.1.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: \n"
+
+msgid "Shortlinks"
+msgstr ""
+
+msgid "Redirects"
+msgstr ""
+
+msgid "URL Health"
+msgstr ""
+
+msgid "Analytics"
+msgstr ""
+
+msgid "QR Studio"
+msgstr ""
+
+msgid "Bio Pages"
+msgstr ""
+
+msgid "Requested file is not available."
+msgstr ""
+
+msgid "Download file could not be read."
+msgstr ""
+
+msgid "Unauthorized request."
+msgstr ""
+
+msgid "Shortlink not found."
+msgstr ""
+
+msgid "Forbidden."
+msgstr ""
+
+msgid "No shortlinks were selected."
+msgstr ""
+
+msgid "ZipArchive is not available on this server."
+msgstr ""
+
+msgid "Could not prepare the bulk export archive."
+msgstr ""
+
+msgid "Bulk QR action completed for %d shortlinks."
+msgstr ""
+
+msgid "Missing QR scan completed. %d shortlinks need regeneration."
+msgstr ""
+
+msgid "Regenerated missing QR assets for %d shortlinks."
+msgstr ""
+
+msgid "Removed %d orphan QR files."
+msgstr ""
+
+msgid "Rebuilt QR assets for %d shortlinks."
+msgstr ""
+
+msgid "No maintenance action was executed."
+msgstr ""
+
+msgid "Label and content are required."
+msgstr ""
+
+msgid "Custom QR code created."
+msgstr ""
+
+msgid "Saved QR item could not be found."
+msgstr ""
+
+msgid "Custom QR code deleted."
+msgstr ""
+
+msgid "QR asset file is missing."
+msgstr ""
+
+msgid "Short Link"
+msgstr ""
+
+msgid "Create Short Link"
+msgstr ""
+
+msgid "Linkix URL Panel"
+msgstr ""
+
+msgid "Smart URL Advisor"
+msgstr ""
+
+msgid "Panel unavailable."
+msgstr ""
+
+msgid "Main URL"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Regenerate"
+msgstr ""
+
+msgid "QR Preview"
+msgstr ""
+
+msgid "QR code preview"
+msgstr ""
+
+msgid "No short link created yet."
+msgstr ""
+
+msgid "Suggested path"
+msgstr ""
+
+msgid "Readability"
+msgstr ""
+
+msgid "Alignment"
+msgstr ""
+
+msgid "Reporting & Analytics shows usage and technical activity across short links, redirects, blocked conflicts, and unresolved requests."
+msgstr ""
+
+msgid "Total Events"
+msgstr ""
+
+msgid "Total Clicks"
+msgstr ""
+
+msgid "Unique Clicks"
+msgstr ""
+
+msgid "Unresolved Requests"
+msgstr ""
+
+msgid "No records yet."
+msgstr ""
+
+msgid "Top short links"
+msgstr ""
+
+msgid "Slug"
+msgstr ""
+
+msgid "Hits"
+msgstr ""
+
+msgid "Unique"
+msgstr ""
+
+msgid "Last hit"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Device"
+msgstr ""
+
+msgid "Top redirects"
+msgstr ""
+
+msgid "Source path"
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Target"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Breakdowns"
+msgstr ""
+
+msgid "Source breakdown"
+msgstr ""
+
+msgid "Events"
+msgstr ""
+
+msgid "Device breakdown"
+msgstr ""
+
+msgid "Last 14 days"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Bio page updated."
+msgstr ""
+
+msgid "Bio page saved."
+msgstr ""
+
+msgid "Bio page deleted."
+msgstr ""
+
+msgid "Bio Page"
+msgstr ""
+
+msgid "Set up a single public bio page with links, socials, and QR support."
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "Total Views"
+msgstr ""
+
+msgid "Create one clean public bio page for your profile and important links."
+msgstr ""
+
+msgid "Use the tabs below to manage identity details, links, and visual settings."
+msgstr ""
+
+msgid "Open public preview"
+msgstr ""
+
+msgid "Edit Bio Page"
+msgstr ""
+
+msgid "Set Up Bio Page"
+msgstr ""
+
+msgid "Bio page sections"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Buttons & Social"
+msgstr ""
+
+msgid "Visual Settings"
+msgstr ""
+
+msgid "Page type"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Intro text"
+msgstr ""
+
+msgid "Image or logo URL"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Buttons"
+msgstr ""
+
+msgid "One button per line: Label | URL"
+msgstr ""
+
+msgid "Social links"
+msgstr ""
+
+msgid "One social link per line: Platform | URL"
+msgstr ""
+
+msgid "Primary color"
+msgstr ""
+
+msgid "Button color"
+msgstr ""
+
+msgid "Text color"
+msgstr ""
+
+msgid "Background mode"
+msgstr ""
+
+msgid "Solid"
+msgstr ""
+
+msgid "Gradient"
+msgstr ""
+
+msgid "Background color 1"
+msgstr ""
+
+msgid "Background color 2"
+msgstr ""
+
+msgid "Font family"
+msgstr ""
+
+msgid "Effect"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Fade"
+msgstr ""
+
+msgid "Side fade"
+msgstr ""
+
+msgid "Up fade"
+msgstr ""
+
+msgid "Glow"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Custom background CSS (optional)"
+msgstr ""
+
+msgid "Title font size"
+msgstr ""
+
+msgid "Description font size"
+msgstr ""
+
+msgid "Intro text font size"
+msgstr ""
+
+msgid "Logo width"
+msgstr ""
+
+msgid "Each bio page keeps its own colors, font, and effect. Use solid or gradient background colors, or override them with custom CSS when needed."
+msgstr ""
+
+msgid "Create one editable bio page with basic link blocks and QR support."
+msgstr ""
+
+msgid "Update Bio Page"
+msgstr ""
+
+msgid "Save Bio Page"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "A live phone-style preview of the saved bio page. Save changes, then refresh the preview if needed."
+msgstr ""
+
+msgid "Phone mockup"
+msgstr ""
+
+msgid "Bio page preview"
+msgstr ""
+
+msgid "Public URL"
+msgstr ""
+
+msgid "Library"
+msgstr ""
+
+msgid "Bio page not configured yet."
+msgstr ""
+
+msgid "Set up your bio page from the form on the left."
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Views"
+msgstr ""
+
+msgid "Clicks"
+msgstr ""
+
+msgid "Bio page destination."
+msgstr ""
+
+msgid "Visual"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "QR PNG"
+msgstr ""
+
+msgid "Delete this Bio Page?"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Linkix command center for smart links, QR assets, redirects, and recent platform activity."
+msgstr ""
+
+msgid "Short Links"
+msgstr ""
+
+msgid "QR Studio Items"
+msgstr ""
+
+msgid "ARN Smart Linkix"
+msgstr ""
+
+msgid "Advanced QR templates, more Google Fonts, enhanced bio preview devices, deeper customization options, and extended analytics tools are available in the standalone Pro version."
+msgstr ""
+
+msgid "Learn More"
+msgstr ""
+
+msgid "QR and routing status"
+msgstr ""
+
+msgid "Saved custom QR"
+msgstr ""
+
+msgid "Share-ready assets"
+msgstr ""
+
+msgid "Latest QR update"
+msgstr ""
+
+msgid "Resolver mode"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Quick actions"
+msgstr ""
+
+msgid "Manage Short Links"
+msgstr ""
+
+msgid "Run URL Health"
+msgstr ""
+
+msgid "Open QR Studio"
+msgstr ""
+
+msgid "Free-safe shortcuts for the main workflow."
+msgstr ""
+
+msgid "Latest short links"
+msgstr ""
+
+msgid "Updated"
+msgstr ""
+
+msgid "No short links yet."
+msgstr ""
+
+msgid "QR quick workspace"
+msgstr ""
+
+msgid "Short links ready"
+msgstr ""
+
+msgid "Missing QR"
+msgstr ""
+
+msgid "Bio page"
+msgstr ""
+
+msgid "Ready"
+msgstr ""
+
+msgid "Empty"
+msgstr ""
+
+msgid "Next step"
+msgstr ""
+
+msgid "Generate or review assets"
+msgstr ""
+
+msgid "Generate QR from Short Links"
+msgstr ""
+
+msgid "This fills the right side with a real workflow block instead of leaving the dashboard visually empty."
+msgstr ""
+
+msgid "Recent redirects"
+msgstr ""
+
+msgid "Origin"
+msgstr ""
+
+msgid "Created"
+msgstr ""
+
+msgid "No redirects yet."
+msgstr ""
+
+msgid "Create your own QR code"
+msgstr ""
+
+msgid "Create standalone QR assets in one studio, keep them listed, then download or delete them without creating a smartlink record."
+msgstr ""
+
+msgid "PNG assets"
+msgstr ""
+
+msgid "Default size"
+msgstr ""
+
+msgid "Provider"
+msgstr ""
+
+msgid "Pure PHP"
+msgstr ""
+
+msgid "QR generate"
+msgstr ""
+
+msgid "QR list"
+msgstr ""
+
+msgid "QR Studio composer"
+msgstr ""
+
+msgid "Build one-off QR codes for URLs or plain text and generate a fixed 512px PNG output."
+msgstr ""
+
+msgid "Back to Short Links"
+msgstr ""
+
+msgid "Preview area"
+msgstr ""
+
+msgid "New QR items appear below after saving. Use this panel as a clean one-line workspace instead of a tall stacked layout."
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Summer menu QR"
+msgstr ""
+
+msgid "QR Size"
+msgstr ""
+
+msgid "Text for scan"
+msgstr ""
+
+msgid "Scan me"
+msgstr ""
+
+msgid "Content to encode"
+msgstr ""
+
+msgid "Create QR code"
+msgstr ""
+
+msgid "PNG output is generated at 512px."
+msgstr ""
+
+msgid "Saved custom QR codes"
+msgstr ""
+
+msgid "Manage your standalone QR library from one place."
+msgstr ""
+
+msgid "Custom QR preview"
+msgstr ""
+
+msgid "Copy content"
+msgstr ""
+
+msgid "Download PNG"
+msgstr ""
+
+msgid "Scan text"
+msgstr ""
+
+msgid "No custom QR codes saved yet."
+msgstr ""
+
+msgid "Manage manual redirects from one place."
+msgstr ""
+
+msgid "Edit Redirect"
+msgstr ""
+
+msgid "Add Redirect"
+msgstr ""
+
+msgid "Source Path"
+msgstr ""
+
+msgid "Target URL"
+msgstr ""
+
+msgid "Redirect Type"
+msgstr ""
+
+msgid "301 Permanent"
+msgstr ""
+
+msgid "302 Temporary"
+msgstr ""
+
+msgid "Update Redirect"
+msgstr ""
+
+msgid "Save Redirect"
+msgstr ""
+
+msgid "Add New"
+msgstr ""
+
+msgid "Redirect Overview"
+msgstr ""
+
+msgid "Total redirects: %d"
+msgstr ""
+
+msgid "Manual redirects: %d"
+msgstr ""
+
+msgid "Total hits: %d"
+msgstr ""
+
+msgid "Redirect Records"
+msgstr ""
+
+msgid "No redirect records found yet."
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Redirect deleted."
+msgstr ""
+
+msgid "Please provide a valid source path, target URL, and redirect type."
+msgstr ""
+
+msgid "Redirect updated."
+msgstr ""
+
+msgid "Redirect saved."
+msgstr ""
+
+msgid "You are not allowed to save Linkix settings."
+msgstr ""
+
+msgid "Security check failed."
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Configure shortlink behavior, QR defaults, routing rules, analytics collection, language loading, and maintenance preferences."
+msgstr ""
+
+msgid "QR & branding"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Maintenance"
+msgstr ""
+
+msgid "Shortlink settings"
+msgstr ""
+
+msgid "Shortlink prefix"
+msgstr ""
+
+msgid "After changing the prefix, save settings once so rewrite rules update."
+msgstr ""
+
+msgid "Module control"
+msgstr ""
+
+msgid "QR defaults"
+msgstr ""
+
+msgid "Enable QR previews and downloads for shortlinks"
+msgstr ""
+
+msgid "Generate QR output automatically when a shortlink exists"
+msgstr ""
+
+msgid "Default QR size"
+msgstr ""
+
+msgid "Default QR format"
+msgstr ""
+
+msgid "PNG output is generated at 512px. SVG, HTML and card exports are not included in this edition."
+msgstr ""
+
+msgid "QR branding"
+msgstr ""
+
+msgid "Foreground color"
+msgstr ""
+
+msgid "Background color"
+msgstr ""
+
+msgid "Transparent background"
+msgstr ""
+
+msgid "Analytics collection"
+msgstr ""
+
+msgid "Enable analytics module"
+msgstr ""
+
+msgid "Collect shortlink hits"
+msgstr ""
+
+msgid "Collect redirect hits"
+msgstr ""
+
+msgid "Collect blocked conflicts"
+msgstr ""
+
+msgid "Collect unresolved requests"
+msgstr ""
+
+msgid "Store referrer classification"
+msgstr ""
+
+msgid "Store device classification"
+msgstr ""
+
+msgid "Keep raw event logs"
+msgstr ""
+
+msgid "Retention days"
+msgstr ""
+
+msgid "Text domain"
+msgstr ""
+
+msgid "Language files are loaded automatically from the /languages directory."
+msgstr ""
+
+msgid "Uninstall cleanup"
+msgstr ""
+
+msgid "Enable cleanup on uninstall"
+msgstr ""
+
+msgid "Also delete generated QR files"
+msgstr ""
+
+msgid "Cleanup runs only when the plugin is deleted from WordPress. Normal deactivation keeps all data intact."
+msgstr ""
+
+msgid "Save Settings"
+msgstr ""
+
+msgid "You do not have permission to manage Linkix short links."
+msgstr ""
+
+msgid "Short link updated."
+msgstr ""
+
+msgid "Short link created."
+msgstr ""
+
+msgid "Short link deleted."
+msgstr ""
+
+msgid "Short links now include a managed QR subsystem with bulk actions, status tracking, maintenance tools, and local pure PHP generation."
+msgstr ""
+
+msgid "Total Links"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Total Hits"
+msgstr ""
+
+msgid "Total QR Codes"
+msgstr ""
+
+msgid "Shortlink workspace"
+msgstr ""
+
+msgid "Bulk generate, regenerate, export PNG, and maintain QR assets from one screen."
+msgstr ""
+
+msgid "Search short links"
+msgstr ""
+
+msgid "Search slug, target, or object type…"
+msgstr ""
+
+msgid "Filter short links by status"
+msgstr ""
+
+msgid "All statuses"
+msgstr ""
+
+msgid "Open content list"
+msgstr ""
+
+msgid "Edit short link"
+msgstr ""
+
+msgid "Add short link"
+msgstr ""
+
+msgid "Create direct short links or adjust an existing slug and target from here."
+msgstr ""
+
+msgid "Short slug"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Update short link"
+msgstr ""
+
+msgid "Add new"
+msgstr ""
+
+msgid "Smart App bridge rows can be edited here too. Their target should normally point to the related /app/ link."
+msgstr ""
+
+msgid "Delete this short link?"
+msgstr ""
+
+msgid "Delete short link"
+msgstr ""
+
+msgid "QR maintenance tools"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Bulk QR generate"
+msgstr ""
+
+msgid "Bulk regenerate"
+msgstr ""
+
+msgid "Bulk PNG export"
+msgstr ""
+
+msgid "Run bulk action"
+msgstr ""
+
+msgid "Missing QR scan"
+msgstr ""
+
+msgid "Regenerate missing QR"
+msgstr ""
+
+msgid "Cleanup orphan QR files"
+msgstr ""
+
+msgid "Rebuild all QR"
+msgstr ""
+
+msgid "Pure PHP QR engine is active."
+msgstr ""
+
+msgid "No target URL stored yet."
+msgstr ""
+
+msgid "QR not generated yet"
+msgstr ""
+
+msgid "Format"
+msgstr ""
+
+msgid "Print Ready"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "QR Exists"
+msgstr ""
+
+msgid "Last Generated"
+msgstr ""
+
+msgid "Target:"
+msgstr ""
+
+msgid "Link:"
+msgstr ""
+
+#. translators: %d: number of URLs refreshed so far.
+msgid "URL Health scan is running in the background: %d URLs refreshed so far. Reload this page to see the latest results."
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "Safety"
+msgstr ""
+
+msgid "Type / Intent"
+msgstr ""
+
+msgid "Title Alignment"
+msgstr ""
+
+msgid "Conflict Status"
+msgstr ""
+
+msgid "Depth"
+msgstr ""
+
+msgid "Issues"
+msgstr ""
+
+msgid "Copied to clipboard."
+msgstr ""
+
+msgid "Copy failed. Please copy it manually."
+msgstr ""
+
+msgid "Action failed."
+msgstr ""
+
+msgid "Generate a new short link and disable the current active one?"
+msgstr ""
+
+msgid "Delete this redirect?"
+msgstr ""
+
+msgid "Changes will be analyzed live."
+msgstr ""
+
+msgid "Analyzing…"
+msgstr ""
+
+msgid "Unsaved changes"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "QR preview is ready."
+msgstr ""
+
+msgid "Local QR print view is ready."
+msgstr ""
+
+msgid "Branded QR card export is ready."
+msgstr ""
+
+msgid "Live bio preview could not be updated."
+msgstr ""
+
+msgid "ARN Smart URL Manager"
+msgstr ""
+
+msgid "QR engine is not available."
+msgstr ""
+
+msgid "Custom QR generation failed."
+msgstr ""
+
+msgid "You are not allowed to perform this action."
+msgstr ""
+
+msgid "Linkix by ARN Smart"
+msgstr ""
+
+msgid "Please choose a valid page type."
+msgstr ""
+
+msgid "Please enter a title."
+msgstr ""
+
+msgid "Please enter a valid image or logo URL."
+msgstr ""
+
+msgid "Please add at least intro text, one button, or one social link."
+msgstr ""
+
+msgid "Redirect record not found."
+msgstr ""
+
+msgid "A redirect with the same source path already exists."
+msgstr ""
+
+msgid "QR generation requires GD extension and phpqrcode library."
+msgstr ""
+
+msgid "Could not write PNG file."
+msgstr ""
+
+msgid "Please enter a valid target URL."
+msgstr ""
+
+msgid "Short link not found."
+msgstr ""
+
+msgid "Could not update short link."
+msgstr ""
+
+msgid "Working…"
+msgstr ""
+
+msgid "The request failed. Reload the page and try again."
+msgstr ""
+
+msgid "Remove the saved key for this provider?"
+msgstr ""
+
+msgid "Delete the whole AI usage history of this site?"
+msgstr ""
+
+msgid "Pick a model from the list in the Model ID box."
+msgstr ""
+
+#. translators: 1: milliseconds, 2: provider and model.
+msgid "Connection works. The AI answered in %1$d ms (%2$s)."
+msgstr ""
+
+#. translators: 1: input tokens, 2: output tokens.
+msgid "Tokens: %1$s in / %2$s out."
+msgstr ""
+
+msgid "(estimated)"
+msgstr ""
+
+msgid "Enter the API key again to use it with a new endpoint."
+msgstr ""
+
+msgid "Enter the API key for this provider first."
+msgstr ""
+
+msgid "%d model found."
+msgid_plural "%d models found."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Unknown provider."
+msgstr ""
+
+msgid "The saved key could not be removed."
+msgstr ""
+
+msgid "The saved key was removed."
+msgstr ""
+
+msgid "The key in wp-config.php (%s) is still used; remove that line to stop it."
+msgstr ""
+
+msgid "The usage history could not be deleted."
+msgstr ""
+
+msgid "The usage history was deleted."
+msgstr ""
+
+msgid "You do not have permission to do this."
+msgstr ""
+
+msgid "The page has expired. Reload it and try again."
+msgstr ""
+
+msgid "The old AI settings of the plugin were removed."
+msgstr ""
+
+msgid "All ARN Free AI settings, keys and usage were deleted."
+msgstr ""
+
+msgid "The settings were changed in another window. Nothing was saved; check the values below and save again."
+msgstr ""
+
+msgid "The settings are being saved elsewhere. Try again in a moment."
+msgstr ""
+
+msgid "This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing). Nothing was saved. You can put the key in wp-config.php instead."
+msgstr ""
+
+msgid "An API key has an unexpected form (spaces or more than 1024 characters). Nothing was saved."
+msgstr ""
+
+msgid "The compatible provider address must be a public HTTPS address. Nothing was saved."
+msgstr ""
+
+msgid "WordPress AI needs WordPress 7.0 or later. Nothing was saved."
+msgstr ""
+
+msgid "Tick the confirmation box to delete all ARN Free AI data."
+msgstr ""
+
+msgid "The old AI settings could not be removed. Try again, or contact support."
+msgstr ""
+
+msgid "The image could not be found in the media library."
+msgstr ""
+
+msgid "Only JPEG, PNG, WebP and GIF images can be sent to the AI."
+msgstr ""
+
+msgid "No readable copy of this image up to 4 MB was found, so nothing was sent."
+msgstr ""
+
+msgid "The old AI settings could not be read."
+msgstr ""
+
+msgid "The migration is already running in another window."
+msgstr ""
+
+msgid "An old API key could not be stored safely, so nothing was changed."
+msgstr ""
+
+msgid "AI usage storage is not ready yet."
+msgstr ""
+
+msgid "Old AI usage could not be imported."
+msgstr ""
+
+msgid "The imported AI usage does not match the old totals, so the old data was kept."
+msgstr ""
+
+msgid "An old API key could not be removed from the plugin settings."
+msgstr ""
+
+msgid "Old AI usage could not be removed from the plugin settings."
+msgstr ""
+
+msgid "OpenAI-compatible / self-hosted"
+msgstr ""
+
+msgid "Choose an AI provider under Settings → ARN Free AI."
+msgstr ""
+
+msgid "Choose a provider first."
+msgstr ""
+
+msgid "Enter the full chat-completions address first (it ends with /chat/completions)."
+msgstr ""
+
+msgid "The AI provider could not be reached."
+msgstr ""
+
+msgid "The provider returned no chat models for this key."
+msgstr ""
+
+msgid "The provider address must be a public HTTPS address."
+msgstr ""
+
+msgid "The AI provider did not answer in time. Try again, or choose a faster model."
+msgstr ""
+
+msgid "The AI provider refused the request because of a rate limit or quota (HTTP 429). It was tried 3 times. Wait a minute, check the plan or quota in your provider account, or choose another model."
+msgstr ""
+
+msgid "The AI provider is busy right now (HTTP %d). It was tried 3 times. Try again in a few minutes, or choose another model."
+msgstr ""
+
+msgid "The model used up its output budget before returning text. Choose a model without long reasoning, or try again."
+msgstr ""
+
+msgid "The model refused to answer this request."
+msgstr ""
+
+msgid "The model returned no usable text. Check that this is a chat model your account can use."
+msgstr ""
+
+msgid "The AI provider rejected the request (HTTP %1$d). Check the key, the model and your account. %2$s"
+msgstr ""
+
+msgid "The monthly AI limit is reached, so no request was sent. Raise or clear the limit under Settings → ARN Free AI, or wait until next month."
+msgstr ""
+
+msgid "This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing), so the key was not saved."
+msgstr ""
+
+msgid "A secure random value could not be created, so the key was not saved."
+msgstr ""
+
+msgid "The API key could not be encrypted, so it was not saved."
+msgstr ""
+
+msgid "WordPress AI needs WordPress 7.0 or later. Update WordPress, or choose a direct provider under Settings → ARN Free AI."
+msgstr ""
+
+msgid "WordPress AI has no connected provider that can answer this request. Connect one under Settings → Connectors, or choose a direct provider."
+msgstr ""
+
+msgid "WordPress AI could not complete the request."
+msgstr ""
+
+msgid "WordPress AI returned no text."
+msgstr ""
+
+msgid "This plugin is not registered with ARN Free AI."
+msgstr ""
+
+msgid "AI is turned off for this plugin under Settings → ARN Free AI."
+msgstr ""
+
+msgid "AI is not set up yet. Choose an engine under Settings → ARN Free AI."
+msgstr ""
+
+msgid "AI is not set up yet. Choose a provider under Settings → ARN Free AI."
+msgstr ""
+
+msgid "The AI provider chosen for images cannot read images. No image was sent. Choose an image provider under Settings → ARN Free AI."
+msgstr ""
+
+msgid "Enter the model ID for the chosen provider under Settings → ARN Free AI."
+msgstr ""
+
+msgid "The chosen provider has no usable API key. Enter it again under Settings → ARN Free AI."
+msgstr ""
+
+msgid "AI usage storage is not ready, so no request was sent. Open Settings → ARN Free AI once to finish the setup."
+msgstr ""
+
+msgid "The plugin sent an AI request in an unsupported format."
+msgstr ""
+
+msgid "Only one image can be sent in one AI request."
+msgstr ""
+
+msgid "Text + Image"
+msgstr ""
+
+msgid "Text only"
+msgstr ""
+
+msgid "Text + Image on some models"
+msgstr ""
+
+msgid "Key saved"
+msgstr ""
+
+msgid "No key yet"
+msgstr ""
+
+msgid "Key from wp-config.php"
+msgstr ""
+
+msgid "Key cannot be read — enter it again"
+msgstr ""
+
+msgid "Connection tests"
+msgstr ""
+
+msgid "Imported from the plugin"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "Requests"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Input tokens"
+msgstr ""
+
+msgid "Output tokens"
+msgstr ""
+
+msgid "Cost"
+msgstr ""
+
+msgid "(part estimated)"
+msgstr ""
+
+msgid "One AI connection for the ARN Free plugins on this site. Requests go only to the AI provider you choose here, with your own API key. Nothing is sent to ARN."
+msgstr ""
+
+msgid "This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing), so keys cannot be saved here. Put the key in wp-config.php instead, for example define( 'ARN_FREE_AI_OPENAI_KEY', '…' );"
+msgstr ""
+
+#. translators: 1: plugin name, 2: provider names.
+msgid "%1$s had its own API key for %2$s, but ARN Free AI already had a different key saved, so the saved key was kept. The plugin still stores its old key. If you want to use that key, enter it below and save. Then remove the old settings of the plugin."
+msgstr ""
+
+msgid "Remove the old settings of the plugin"
+msgstr ""
+
+msgid "Moving the old AI settings of %s is not finished yet. It continues when you open another admin page."
+msgstr ""
+
+msgid "wp-config.php still defines %1$s. ARN Free AI does not read it. Rename it to %2$s, or remove the line and save the key below."
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+msgid "AI engine"
+msgstr ""
+
+msgid "Off — no AI requests are sent"
+msgstr ""
+
+msgid "Direct provider — use your own API key with one of the providers below"
+msgstr ""
+
+msgid "WordPress AI — use the provider connected under Settings → Connectors"
+msgstr ""
+
+msgid "(needs WordPress 7.0 or later)"
+msgstr ""
+
+msgid "WordPress keeps the provider key under Settings → Connectors; ARN Free AI does not ask for it or store it. Usage is counted here from what WordPress reports."
+msgstr ""
+
+msgid "Test connection"
+msgstr ""
+
+msgid "Provider for text"
+msgstr ""
+
+msgid "Choose a provider"
+msgstr ""
+
+msgid "Provider for images"
+msgstr ""
+
+msgid "Same as text"
+msgstr ""
+
+msgid "Used by features that look at pictures, such as alt text. Each provider keeps its own key and model."
+msgstr ""
+
+msgid "API key"
+msgstr ""
+
+msgid "Leave empty to keep the saved key."
+msgstr ""
+
+msgid "Where do I get a key?"
+msgstr ""
+
+msgid "Endpoint"
+msgstr ""
+
+msgid "The full HTTPS chat-completions address of your service."
+msgstr ""
+
+msgid "Model ID"
+msgstr ""
+
+msgid "Model names change often: click \"Load models\" to see the ones your key can use."
+msgstr ""
+
+msgid "Image model ID (optional)"
+msgstr ""
+
+msgid "Leave empty to use the model above for images too."
+msgstr ""
+
+msgid "The image model I entered can read images"
+msgstr ""
+
+msgid "Load models"
+msgstr ""
+
+msgid "Remove saved key"
+msgstr ""
+
+msgid "Prices"
+msgstr ""
+
+msgid "Optional. Copy the price of each model from the provider's pricing page (US dollars per 1 million tokens). Without a price, usage shows tokens only. 0 means free."
+msgstr ""
+
+msgid "Provider and model"
+msgstr ""
+
+msgid "Input $ per 1M tokens"
+msgstr ""
+
+msgid "Output $ per 1M tokens"
+msgstr ""
+
+msgid "Input price"
+msgstr ""
+
+msgid "Output price"
+msgstr ""
+
+msgid "Models appear here after you enter a model ID and save, or after the first requests."
+msgstr ""
+
+msgid "Usage and limits"
+msgstr ""
+
+msgid "Counted from every request the ARN Free plugins send. Token numbers come from the provider; when it reports none they are estimated from the text length. Cost is an estimate from the prices above; your provider bill is the final word."
+msgstr ""
+
+msgid "Requests this month"
+msgstr ""
+
+msgid "Tokens this month"
+msgstr ""
+
+msgid "Cost this month"
+msgstr ""
+
+msgid "Failed this month"
+msgstr ""
+
+msgid "The monthly limit is reached: AI requests are paused until next month (connection tests still work)."
+msgstr ""
+
+msgid "This month by plugin"
+msgstr ""
+
+msgid "This month by feature"
+msgstr ""
+
+msgid "This month by model"
+msgstr ""
+
+msgid "Last 12 months"
+msgstr ""
+
+msgid "* Some requests in this row had no price, so the cost covers only part of them."
+msgstr ""
+
+msgid "Monthly limit"
+msgstr ""
+
+msgid "Optional. When either limit is reached, no new AI request is sent until next month; connection tests still work. Requests sent at the same moment can go slightly over. Leave empty for no limit."
+msgstr ""
+
+msgid "Tokens per month"
+msgstr ""
+
+msgid "US dollars per month"
+msgstr ""
+
+msgid "Clear usage history"
+msgstr ""
+
+msgid "Plugins"
+msgstr ""
+
+msgid "Plugin"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "AI allowed"
+msgstr ""
+
+msgid "ARN Free AI %1$s is running from the \"%2$s\" plugin. When several ARN Free plugins are installed, the newest copy runs."
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Delete all data"
+msgstr ""
+
+msgid "Delete every ARN Free AI setting, saved key and usage row on this site."
+msgstr ""
+
+msgid "Delete all ARN Free AI data"
+msgstr ""

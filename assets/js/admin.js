@@ -5,8 +5,8 @@
  * so each feature is self-contained and easy to locate.
  *
  * Sections:
- *   1. Shared Helpers         — showMessage, copyText, postAction, escapeHtml/Attr
- *   2. Meta Box — Panel       — renderPanel (builds the permalink/shortlink meta box HTML)
+ *   1. Shared Helpers         — showMessage, copyText, postAction, escapeHtml
+ *   2. Meta Box — Panel       — renderPanel (builds the permalink/shortlink meta box DOM)
  *   3. Meta Box — Advisor     — renderAdvisor, setAdvisorState, scheduleAdvisor
  *   4. Meta Box — AJAX Actions — create/copy/regenerate shortlink, save/reset permalink
  *   5. Shortlinks Page        — live search + status filter for .linkix-short-card list
@@ -99,26 +99,18 @@ jQuery(function($){
       .replace(/'/g,  '&#039;');
   }
 
-  /**
-   * Escape a value for safe insertion inside an HTML attribute.
-   * Extends escapeHtml by also escaping backticks.
-   *
-   * @param  {*} value
-   * @return {string}
-   */
-  function escapeAttr(value){
-    return escapeHtml(value).replace(/`/g, '&#096;');
-  }
-
 
 /* ══════════════════════════════════════════════ */
 /* │ 2. META BOX — PANEL RENDERER               │ */
 /* ══════════════════════════════════════════════ */
 
   /**
-   * Rebuild the permalink/shortlink meta box HTML from fresh server data.
+   * Rebuild the permalink/shortlink meta box from fresh server data.
    * Called after any successful AJAX action that modifies the post's link data.
    * Renders: main URL, custom permalink input, short link display, metadata grid.
+   *
+   * The panel is built from DOM nodes: server values are only ever set through
+   * .val(), .attr() or .text(), so they are never parsed as HTML.
    *
    * @param {jQuery} $panel  The .linkix-panel meta box container
    * @param {Object} data    Response data from the server (short_url, main_url, etc.)
@@ -126,59 +118,92 @@ jQuery(function($){
   function renderPanel($panel, data){
     const hasLink   = !!data.short_url;
     const hasCustom = !!data.has_custom_permalink;
-    let html = '';
+    const postId    = String(data.post_id == null ? '' : data.post_id);
+
+    /**
+     * A paragraph with a bold title, a line break and the given content node.
+     */
+    function titledParagraph(title, $content){
+      return $('<p>').append(
+        $('<strong>').text(title),
+        $('<br>'),
+        $content
+      );
+    }
+
+    /**
+     * A meta box button that carries the post ID for the AJAX handlers.
+     */
+    function postButton(className, label){
+      return $('<button>', { type: 'button', 'class': className, 'data-post-id': postId }).text(label);
+    }
+
+    /**
+     * One cell of the metadata grid.
+     */
+    function metaCell(label, valueClass, value){
+      return $('<div>').append(
+        $('<span>', { 'class': 'linkix-label' }).text(label),
+        $('<strong>', { 'class': valueClass }).text(String(value == null ? '' : value))
+      );
+    }
+
+    const nodes = [];
 
     // Main (canonical) URL — read-only
-    html += '<p><strong>Main URL</strong><br>'
-         +  '<input type="text" readonly class="widefat linkix-main-url" value="'
-         +  escapeAttr(data.main_url) + '" /></p>';
+    nodes.push(titledParagraph(
+      'Main URL',
+      $('<input>', { type: 'text', readonly: true, 'class': 'widefat linkix-main-url' }).val(data.main_url || '')
+    ));
 
     // Custom permalink input + save/reset buttons
-    html += '<div class="linkix-permalink-section">';
-    html += '<p><strong>Custom Permalink</strong><br>'
-         +  '<input type="text" class="widefat linkix-permalink-input" '
-         +  'placeholder="/knowledge/sample-post/" value="'
-         +  escapeAttr(data.custom_path || '') + '" /></p>';
-    html += '<p class="description">Enter a relative path. Reserved and duplicate paths are blocked automatically.</p>';
-    html += '<p class="linkix-actions">'
-         +  '<button type="button" class="button button-secondary linkix-save-permalink" '
-         +  'data-post-id="' + escapeAttr(data.post_id) + '">Save Permalink</button> '
-         +  '<button type="button" class="button linkix-reset-permalink" '
-         +  'data-post-id="' + escapeAttr(data.post_id) + '">Reset</button></p>';
-    html += '</div>';
+    nodes.push($('<div>', { 'class': 'linkix-permalink-section' }).append(
+      titledParagraph(
+        'Custom Permalink',
+        $('<input>', {
+          type: 'text',
+          'class': 'widefat linkix-permalink-input',
+          placeholder: '/knowledge/sample-post/'
+        }).val(data.custom_path || '')
+      ),
+      $('<p>', { 'class': 'description' }).text('Enter a relative path. Reserved and duplicate paths are blocked automatically.'),
+      $('<p>', { 'class': 'linkix-actions' }).append(
+        postButton('button button-secondary linkix-save-permalink', 'Save Permalink'),
+        document.createTextNode(' '),
+        postButton('button linkix-reset-permalink', 'Reset')
+      )
+    ));
 
     // Short link display (or create prompt if none exists yet)
     if (hasLink) {
-      html += '<p><strong>Short Link</strong><br>'
-           +  '<input type="text" readonly class="widefat linkix-short-url" value="'
-           +  escapeAttr(data.short_url) + '" /></p>';
-      html += '<p class="linkix-actions">'
-           +  '<button type="button" class="button button-secondary linkix-copy-shortlink">Copy</button> '
-           +  '<a class="button button-secondary" target="_blank" href="'
-           +  escapeAttr(data.short_url) + '">Open</a> '
-           +  '<button type="button" class="button linkix-regenerate-shortlink" '
-           +  'data-post-id="' + escapeAttr(data.post_id) + '">Regenerate</button></p>';
+      nodes.push(titledParagraph(
+        'Short Link',
+        $('<input>', { type: 'text', readonly: true, 'class': 'widefat linkix-short-url' }).val(data.short_url)
+      ));
+      nodes.push($('<p>', { 'class': 'linkix-actions' }).append(
+        $('<button>', { type: 'button', 'class': 'button button-secondary linkix-copy-shortlink' }).text('Copy'),
+        document.createTextNode(' '),
+        $('<a>', { 'class': 'button button-secondary', target: '_blank', href: data.short_url }).text('Open'),
+        document.createTextNode(' '),
+        postButton('button linkix-regenerate-shortlink', 'Regenerate')
+      ));
     } else {
-      html += '<p><strong>Short Link</strong><br><em>Short link not created yet.</em></p>';
-      html += '<p class="linkix-actions">'
-           +  '<button type="button" class="button button-primary linkix-create-shortlink" '
-           +  'data-post-id="' + escapeAttr(data.post_id) + '">Create Short Link</button></p>';
+      nodes.push(titledParagraph('Short Link', $('<em>').text('Short link not created yet.')));
+      nodes.push($('<p>', { 'class': 'linkix-actions' }).append(
+        postButton('button button-primary linkix-create-shortlink', 'Create Short Link')
+      ));
     }
 
     // Metadata grid: permalink type, short link status, hits, redirects
-    html += '<div class="linkix-meta-grid">';
-    html += '<div><span class="linkix-label">Permalink</span>'
-         +  '<strong class="linkix-permalink-status">'
-         +  (hasCustom ? 'Custom' : 'Default') + '</strong></div>';
-    html += '<div><span class="linkix-label">Short Link Status</span>'
-         +  '<strong class="linkix-status">' + escapeHtml(data.status) + '</strong></div>';
-    html += '<div><span class="linkix-label">Hits</span>'
-         +  '<strong class="linkix-hit-count">' + data.hits + '</strong></div>';
-    html += '<div><span class="linkix-label">Redirects</span>'
-         +  '<strong class="linkix-redirect-count">' + data.redirect_count + '</strong></div>';
-    html += '</div><div class="linkix-message" style="display:none"></div>';
+    nodes.push($('<div>', { 'class': 'linkix-meta-grid' }).append(
+      metaCell('Permalink', 'linkix-permalink-status', hasCustom ? 'Custom' : 'Default'),
+      metaCell('Short Link Status', 'linkix-status', data.status),
+      metaCell('Hits', 'linkix-hit-count', data.hits),
+      metaCell('Redirects', 'linkix-redirect-count', data.redirect_count)
+    ));
+    nodes.push($('<div>', { 'class': 'linkix-message' }).hide());
 
-    $panel.html(html);
+    $panel.empty().append(nodes);
   }
 
 

@@ -21,7 +21,6 @@ public static function init() {
     add_action('wp_ajax_linkix_create_shortlink', [__CLASS__, 'ajax_create_shortlink']);
     add_action('wp_ajax_linkix_regenerate_shortlink', [__CLASS__, 'ajax_regenerate_shortlink']);
     add_action('wp_ajax_linkix_analyze_advisor', [__CLASS__, 'ajax_analyze_advisor']);
-    add_action('wp_ajax_linkix_run_url_health_scan', [__CLASS__, 'ajax_run_url_health_scan']);
     add_action('wp_ajax_linkix_bio_preview_html', [__CLASS__, 'ajax_bio_preview_html']);
 
     add_action('admin_post_linkix_qr_download', ['Linkix_Admin_QR_Actions', 'handle_qr_download']);
@@ -42,7 +41,6 @@ private static function require_ajax_capability(): void {
     public static function ajax_create_shortlink() { Linkix_Admin_Ajax_Controller::ajax_create_shortlink(); }
     public static function ajax_regenerate_shortlink() { Linkix_Admin_Ajax_Controller::ajax_regenerate_shortlink(); }
     public static function ajax_analyze_advisor() { Linkix_Admin_Ajax_Controller::ajax_analyze_advisor(); }
-    public static function ajax_run_url_health_scan() { self::require_ajax_capability(); Linkix_Admin_Ajax_Controller::ajax_run_url_health_scan(); }
     public static function ajax_bio_preview_html() {
         self::require_ajax_capability();
         check_ajax_referer('linkix_admin', 'nonce');
@@ -99,8 +97,6 @@ public static function enqueue($hook) {
                 'advisorAnalyzing' => __('Analyzing…', 'arnsmart-url-manager'),
                 'advisorUnsaved' => __('Unsaved changes', 'arnsmart-url-manager'),
                 'advisorSaved' => __('Saved', 'arnsmart-url-manager'),
-                'healthScanning' => __('Running URL Health scan…', 'arnsmart-url-manager'),
-                'healthScanDone' => __('URL Health scan completed.', 'arnsmart-url-manager'),
                 'qrComing' => __('QR preview is ready.', 'arnsmart-url-manager'),
                 'qrPrintReady' => __('Local QR print view is ready.', 'arnsmart-url-manager'),
                 'qrCardReady' => __('Branded QR card export is ready.', 'arnsmart-url-manager'),
@@ -196,14 +192,18 @@ public static function menus() {
         }
 
         if (!class_exists('Linkix_Module_Manager') || Linkix_Module_Manager::is_enabled('bio_pages')) {
-            add_submenu_page(
-                'linkix', 
-                __('Bio Pages', 'arnsmart-url-manager'), 
-                __('Bio Pages', 'arnsmart-url-manager'), 
-                'manage_options', 
-                'linkix-bio-pages', 
+            $bio_hook = add_submenu_page(
+                'linkix',
+                __('Bio Pages', 'arnsmart-url-manager'),
+                __('Bio Pages', 'arnsmart-url-manager'),
+                'manage_options',
+                'linkix-bio-pages',
                 ['Linkix_Admin_Bio_Pages_Page', 'render']
             );
+            if ($bio_hook) {
+                // Bio page saves redirect, so they run before the screen prints anything.
+                add_action('load-' . $bio_hook, ['Linkix_Admin_Bio_Pages_Page', 'handle_post']);
+            }
         }
         // Settings submenu (always visible)
         add_submenu_page(

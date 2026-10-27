@@ -253,19 +253,11 @@ class Linkix_Bio_Pages_Service {
     }
 
     public static function increment_view($id) {
-        $row = Linkix_Bio_Pages_Repository::get($id);
-        if (!$row) return;
-        $row['view_count'] = (int)($row['view_count'] ?? 0) + 1;
-        $row['updated_at'] = current_time('mysql');
-        Linkix_Bio_Pages_Repository::update($id, $row);
+        Linkix_Bio_Pages_Repository::increment_counter($id, 'view_count');
     }
 
     public static function increment_click($id) {
-        $row = Linkix_Bio_Pages_Repository::get($id);
-        if (!$row) return;
-        $row['click_count'] = (int)($row['click_count'] ?? 0) + 1;
-        $row['updated_at'] = current_time('mysql');
-        Linkix_Bio_Pages_Repository::update($id, $row);
+        Linkix_Bio_Pages_Repository::increment_counter($id, 'click_count');
     }
 }
 

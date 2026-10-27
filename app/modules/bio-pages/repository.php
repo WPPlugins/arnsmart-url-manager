@@ -81,6 +81,27 @@ class Linkix_Bio_Pages_Repository {
         return null;
     }
 
+    /**
+     * Adds one to a page's view or click counter. Visitor requests call this, so the stored
+     * pages are re-read right before the write and only the counter changes: a visitor hit
+     * never writes page settings read earlier in the request back over an admin's newer save.
+     */
+    public static function increment_counter($id, $field) {
+        if (!in_array($field, ['view_count', 'click_count'], true)) {
+            return;
+        }
+        wp_cache_delete(self::OPTION_KEY, 'options');
+        $rows = self::rows();
+        foreach ($rows as $idx => $row) {
+            if ((int)($row['id'] ?? 0) === (int)$id) {
+                $rows[$idx][$field] = (int)($row[$field] ?? 0) + 1;
+                $rows[$idx]['updated_at'] = current_time('mysql');
+                self::save_rows($rows);
+                return;
+            }
+        }
+    }
+
     public static function delete($id) {
         $rows = array_values(array_filter(self::rows(), static function($row) use ($id) {
             return (int)($row['id'] ?? 0) !== (int)$id;

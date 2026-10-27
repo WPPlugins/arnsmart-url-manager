@@ -1,0 +1,576 @@
+<?php
+/**
+ * ARN Free AI providers: the list, the native wire formats and model discovery.
+ *
+ * @package ARN_Free_AI
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- The site administrator explicitly chooses a direct provider with their own API key; the WordPress AI Client path is offered beside it and covers fewer providers.
+
+final class ARN_Free_AI_Providers {
+
+	/**
+	 * Every supported provider. "image": yes = its models read images, no = text only,
+	 * model = only models the administrator confirms.
+	 *
+	 * @return array
+	 */
+	public static function all() {
+		return array(
+			'openai'     => array(
+				'label'   => 'OpenAI',
+				'kind'    => 'openai',
+				'url'     => 'https://api.openai.com/v1/chat/completions',
+				'models'  => 'https://api.openai.com/v1/models',
+				'key_url' => 'https://platform.openai.com/api-keys',
+				'image'   => 'yes',
+			),
+			'anthropic'  => array(
+				'label'   => 'Anthropic Claude',
+				'kind'    => 'anthropic',
+				'url'     => 'https://api.anthropic.com/v1/messages',
+				'models'  => 'https://api.anthropic.com/v1/models?limit=100',
+				'key_url' => 'https://console.anthropic.com/settings/keys',
+				'image'   => 'yes',
+			),
+			'gemini'     => array(
+				'label'   => 'Google Gemini',
+				'kind'    => 'gemini',
+				'url'     => 'https://generativelanguage.googleapis.com/v1beta/models/',
+				'models'  => 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
+				'key_url' => 'https://aistudio.google.com/apikey',
+				'image'   => 'yes',
+			),
+			'deepseek'   => array(
+				'label'   => 'DeepSeek',
+				'kind'    => 'openai',
+				'url'     => 'https://api.deepseek.com/chat/completions',
+				'models'  => 'https://api.deepseek.com/models',
+				'key_url' => 'https://platform.deepseek.com/api_keys',
+				'image'   => 'no',
+			),
+			'kimi'       => array(
+				'label'   => 'Kimi (Moonshot AI)',
+				'kind'    => 'openai',
+				'url'     => 'https://api.moonshot.ai/v1/chat/completions',
+				'models'  => 'https://api.moonshot.ai/v1/models',
+				'key_url' => 'https://platform.moonshot.ai/console/api-keys',
+				'image'   => 'model',
+			),
+			'xai'        => array(
+				'label'   => 'xAI Grok',
+				'kind'    => 'openai',
+				'url'     => 'https://api.x.ai/v1/chat/completions',
+				'models'  => 'https://api.x.ai/v1/models',
+				'key_url' => 'https://console.x.ai/',
+				'image'   => 'model',
+			),
+			'mistral'    => array(
+				'label'   => 'Mistral',
+				'kind'    => 'openai',
+				'url'     => 'https://api.mistral.ai/v1/chat/completions',
+				'models'  => 'https://api.mistral.ai/v1/models',
+				'key_url' => 'https://console.mistral.ai/api-keys',
+				'image'   => 'model',
+			),
+			'compatible' => array(
+				'label'   => __( 'OpenAI-compatible / self-hosted', 'arnsmart-url-manager' ),
+				'kind'    => 'openai',
+				'url'     => '',
+				'models'  => '',
+				'key_url' => '',
+				'image'   => 'model',
+			),
+		);
+	}
+
+	/**
+	 * One provider's details, or null.
+	 *
+	 * @param string $provider Provider id.
+	 * @return array|null
+	 */
+	public static function get( $provider ) {
+		$all = self::all();
+
+		return $all[ $provider ] ?? null;
+	}
+
+	/**
+	 * Sends one generation request; busy answers are retried at most twice.
+	 *
+	 * @param array  $route    provider, model, endpoint.
+	 * @param string $key      API key.
+	 * @param array  $messages Normalized messages (image parts carry mime and data).
+	 * @param array  $options  json, max_tokens, timeout, temperature, reasoning, retries.
+	 * @return array|WP_Error
+	 */
+	public static function send( array $route, $key, array $messages, array $options ) {
+		$info = self::get( $route['provider'] );
+		if ( ! $info ) {
+			return new WP_Error( 'arn_free_ai_setup', __( 'Choose an AI provider under Settings → ARN Free AI.', 'arnsmart-url-manager' ) );
+		}
+
+		$url = 'compatible' === $route['provider'] ? (string) $route['endpoint'] : $info['url'];
+		if ( 'gemini' === $info['kind'] ) {
+			$url .= rawurlencode( $route['model'] ) . ':generateContent';
+		}
+
+		$checked = self::check_url( $url );
+		if ( is_wp_error( $checked ) ) {
+			return $checked;
+		}
+
+		$request  = self::payload( $info['kind'], $route, $key, $messages, $options );
+		$response = self::post( $url, $request['headers'], $request['body'], $options );
+
+		return self::parse( $info['kind'], $route, $response );
+	}
+
+	/**
+	 * Model IDs the provider says the key can use (read only; nothing is saved or counted).
+	 *
+	 * @param string $provider Provider id.
+	 * @param string $key      API key.
+	 * @param string $endpoint Chat-completions address for the compatible provider.
+	 * @return array|WP_Error
+	 */
+	public static function list_models( $provider, $key, $endpoint ) {
+		$info = self::get( $provider );
+		if ( ! $info ) {
+			return new WP_Error( 'arn_free_ai_setup', __( 'Choose a provider first.', 'arnsmart-url-manager' ) );
+		}
+
+		if ( 'compatible' === $provider ) {
+			if ( false === strpos( (string) $endpoint, '/chat/completions' ) ) {
+				return new WP_Error( 'arn_free_ai_endpoint', __( 'Enter the full chat-completions address first (it ends with /chat/completions).', 'arnsmart-url-manager' ) );
+			}
+			$url = str_replace( '/chat/completions', '/models', (string) $endpoint );
+		} else {
+			$url = $info['models'];
+		}
+
+		$checked = self::check_url( $url );
+		if ( is_wp_error( $checked ) ) {
+			return $checked;
+		}
+
+		if ( 'anthropic' === $info['kind'] ) {
+			$headers = array(
+				'x-api-key'         => $key,
+				'anthropic-version' => '2023-06-01',
+			);
+		} elseif ( 'gemini' === $info['kind'] ) {
+			$headers = array( 'x-goog-api-key' => $key );
+		} else {
+			$headers = array( 'Authorization' => 'Bearer ' . $key );
+		}
+
+		$response = wp_safe_remote_get(
+			$url,
+			array(
+				'timeout'             => 20,
+				'redirection'         => 0,
+				'limit_response_size' => 2 * 1024 * 1024,
+				'headers'             => $headers,
+			)
+		);
+		if ( is_wp_error( $response ) ) {
+			return new WP_Error( 'arn_free_ai_unreachable', __( 'The AI provider could not be reached.', 'arnsmart-url-manager' ) );
+		}
+
+		$status = (int) wp_remote_retrieve_response_code( $response );
+		$body   = json_decode( wp_remote_retrieve_body( $response ), true );
+		if ( $status < 200 || $status >= 300 || ! is_array( $body ) ) {
+			return new WP_Error( 'arn_free_ai_provider', self::refusal_message( $status, $body ) );
+		}
+
+		$ids = array();
+		if ( 'gemini' === $info['kind'] ) {
+			foreach ( (array) ( $body['models'] ?? array() ) as $row ) {
+				$methods = (array) ( $row['supportedGenerationMethods'] ?? array() );
+				if ( empty( $row['name'] ) || ( $methods && ! in_array( 'generateContent', $methods, true ) ) ) {
+					continue;
+				}
+				$ids[] = preg_replace( '#^models/#', '', (string) $row['name'] );
+			}
+		} else {
+			foreach ( (array) ( $body['data'] ?? array() ) as $row ) {
+				if ( ! empty( $row['id'] ) ) {
+					$ids[] = (string) $row['id'];
+				}
+			}
+		}
+
+		$ids = array_filter(
+			array_unique( $ids ),
+			static function ( $id ) {
+				return ! preg_match( '/embed|whisper|tts|dall-e|moderation|transcribe|audio|realtime|imagen|veo|sora|davinci|babbage|rerank|ocr/i', $id );
+			}
+		);
+		sort( $ids );
+
+		if ( ! $ids ) {
+			return new WP_Error( 'arn_free_ai_provider', __( 'The provider returned no chat models for this key.', 'arnsmart-url-manager' ) );
+		}
+
+		return array_slice( array_values( $ids ), 0, 200 );
+	}
+
+	/**
+	 * A provider address must be public HTTPS (local HTTP only through the filter).
+	 *
+	 * @param string $url Address.
+	 * @return true|WP_Error
+	 */
+	public static function check_url( $url ) {
+		$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
+		$allow  = 'https' === $scheme || (bool) apply_filters( 'arn_free_ai_allow_insecure_endpoint', false, $url );
+
+		if ( '' === (string) $url || ! $allow || ! wp_http_validate_url( $url ) ) {
+			return new WP_Error( 'arn_free_ai_endpoint', __( 'The provider address must be a public HTTPS address.', 'arnsmart-url-manager' ) );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Headers and body in the provider's own format.
+	 *
+	 * @param string $kind     openai, anthropic or gemini.
+	 * @param array  $route    provider, model, endpoint.
+	 * @param string $key      API key.
+	 * @param array  $messages Normalized messages.
+	 * @param array  $options  Request options.
+	 * @return array
+	 */
+	private static function payload( $kind, array $route, $key, array $messages, array $options ) {
+		$limit   = min( 16384, max( 8, (int) ( $options['max_tokens'] ?? 2048 ) ) );
+		$system  = array();
+		$history = array();
+
+		foreach ( $messages as $message ) {
+			if ( 'system' === $message['role'] ) {
+				$system[] = $message['content'];
+				continue;
+			}
+
+			$parts   = is_string( $message['content'] ) ? array( array( 'type' => 'text', 'text' => $message['content'] ) ) : $message['content'];
+			$encoded = array();
+			foreach ( $parts as $part ) {
+				$encoded[] = self::encode_part( $kind, $part );
+			}
+
+			if ( 'gemini' === $kind ) {
+				$history[] = array(
+					'role'  => 'assistant' === $message['role'] ? 'model' : 'user',
+					'parts' => $encoded,
+				);
+			} else {
+				$history[] = array(
+					'role'    => $message['role'],
+					'content' => is_string( $message['content'] ) && 'anthropic' !== $kind ? $message['content'] : $encoded,
+				);
+			}
+		}
+
+		if ( 'gemini' === $kind ) {
+			$headers = array(
+				'x-goog-api-key' => $key,
+				'Content-Type'   => 'application/json',
+			);
+			$body    = array(
+				'contents'         => $history,
+				'generationConfig' => array( 'maxOutputTokens' => $limit ),
+			);
+			if ( $system ) {
+				$body['systemInstruction'] = array( 'parts' => array( array( 'text' => implode( "\n\n", $system ) ) ) );
+			}
+			if ( ! empty( $options['json'] ) ) {
+				$body['generationConfig']['responseMimeType'] = 'application/json';
+			}
+			if ( isset( $options['temperature'] ) ) {
+				$body['generationConfig']['temperature'] = (float) $options['temperature'];
+			}
+		} elseif ( 'anthropic' === $kind ) {
+			$headers = array(
+				'x-api-key'         => $key,
+				'anthropic-version' => '2023-06-01',
+				'Content-Type'      => 'application/json',
+			);
+			$body    = array(
+				'model'      => $route['model'],
+				'messages'   => $history,
+				'max_tokens' => $limit,
+			);
+			if ( ! empty( $options['json'] ) ) {
+				$system[] = 'Return valid JSON only.';
+			}
+			if ( $system ) {
+				$body['system'] = implode( "\n\n", $system );
+			}
+			if ( isset( $options['temperature'] ) ) {
+				$body['temperature'] = (float) $options['temperature'];
+			}
+		} else {
+			$headers = array(
+				'Authorization' => 'Bearer ' . $key,
+				'Content-Type'  => 'application/json',
+			);
+			if ( $system ) {
+				array_unshift(
+					$history,
+					array(
+						'role'    => 'system',
+						'content' => implode( "\n\n", $system ),
+					)
+				);
+			}
+			$body = array(
+				'model'    => $route['model'],
+				'messages' => $history,
+			);
+			// OpenAI's current models take max_completion_tokens; the other compatible services take max_tokens.
+			$body[ 'openai' === $route['provider'] ? 'max_completion_tokens' : 'max_tokens' ] = $limit;
+			if ( ! empty( $options['json'] ) ) {
+				$body['response_format'] = array( 'type' => 'json_object' );
+			}
+			if ( isset( $options['temperature'] ) ) {
+				$body['temperature'] = (float) $options['temperature'];
+			}
+			if ( 'off' === ( $options['reasoning'] ?? '' ) && in_array( $route['provider'], array( 'deepseek', 'kimi' ), true ) ) {
+				$body['thinking'] = array( 'type' => 'disabled' );
+			}
+		}
+
+		return array(
+			'headers' => $headers,
+			'body'    => $body,
+		);
+	}
+
+	/**
+	 * One text or image part in the provider's format.
+	 *
+	 * @param string $kind Provider kind.
+	 * @param array  $part Normalized part.
+	 * @return array
+	 */
+	private static function encode_part( $kind, array $part ) {
+		if ( 'text' === $part['type'] ) {
+			return 'gemini' === $kind ? array( 'text' => $part['text'] ) : array( 'type' => 'text', 'text' => $part['text'] );
+		}
+
+		if ( 'gemini' === $kind ) {
+			return array(
+				'inlineData' => array(
+					'mimeType' => $part['mime'],
+					'data'     => $part['data'],
+				),
+			);
+		}
+
+		if ( 'anthropic' === $kind ) {
+			return array(
+				'type'   => 'image',
+				'source' => array(
+					'type'       => 'base64',
+					'media_type' => $part['mime'],
+					'data'       => $part['data'],
+				),
+			);
+		}
+
+		return array(
+			'type'      => 'image_url',
+			'image_url' => array( 'url' => 'data:' . $part['mime'] . ';base64,' . $part['data'] ),
+		);
+	}
+
+	/**
+	 * Posts the request. A busy answer (429, 500, 502, 503, 504) is usually over within
+	 * seconds, so it is tried up to two more times; timeouts are not repeated.
+	 *
+	 * @param string $url     Address.
+	 * @param array  $headers Headers.
+	 * @param array  $body    Body.
+	 * @param array  $options Request options.
+	 * @return array|WP_Error
+	 */
+	private static function post( $url, array $headers, array $body, array $options ) {
+		$args = array(
+			'timeout'             => min( 120, max( 5, (int) ( $options['timeout'] ?? 45 ) ) ),
+			'redirection'         => 0,
+			'limit_response_size' => 4 * 1024 * 1024,
+			'headers'             => $headers,
+			'body'                => wp_json_encode( $body ),
+		);
+
+		// A plugin with its own time budget (a job lock, a request limit) can ask for fewer retries.
+		$retries = min( 2, max( 0, (int) ( $options['retries'] ?? 2 ) ) );
+		$delays  = array_slice( array_values( (array) apply_filters( 'arn_free_ai_retry_delays', array( 2, 5 ) ) ), 0, $retries );
+
+		$response = wp_safe_remote_post( $url, $args );
+		foreach ( $delays as $wait ) {
+			if ( is_wp_error( $response ) || ! in_array( (int) wp_remote_retrieve_response_code( $response ), array( 429, 500, 502, 503, 504 ), true ) ) {
+				break;
+			}
+			$retry_after = (int) wp_remote_retrieve_header( $response, 'retry-after' );
+			$wait        = $retry_after > 0 ? min( 10, $retry_after ) : (int) $wait;
+			if ( $wait > 0 ) {
+				sleep( $wait );
+			}
+			$response = wp_safe_remote_post( $url, $args );
+		}
+
+		return $response;
+	}
+
+	/**
+	 * Reads text, token counts and the finish reason from the answer.
+	 *
+	 * @param string         $kind     Provider kind.
+	 * @param array          $route    provider, model, endpoint.
+	 * @param array|WP_Error $response HTTP answer.
+	 * @return array|WP_Error
+	 */
+	private static function parse( $kind, array $route, $response ) {
+		if ( is_wp_error( $response ) ) {
+			$message = $response->get_error_message();
+			if ( false !== stripos( $message, 'timed out' ) || false !== stripos( $message, 'cURL error 28' ) ) {
+				return new WP_Error( 'arn_free_ai_timeout', __( 'The AI provider did not answer in time. Try again, or choose a faster model.', 'arnsmart-url-manager' ) );
+			}
+
+			return new WP_Error( 'arn_free_ai_unreachable', __( 'The AI provider could not be reached.', 'arnsmart-url-manager' ) );
+		}
+
+		$status = (int) wp_remote_retrieve_response_code( $response );
+		$data   = json_decode( wp_remote_retrieve_body( $response ), true );
+		$data   = is_array( $data ) ? $data : array();
+
+		if ( 'gemini' === $kind ) {
+			$meta    = (array) ( $data['usageMetadata'] ?? array() );
+			$input   = $meta['promptTokenCount'] ?? null;
+			$output  = isset( $meta['candidatesTokenCount'] ) ? (int) $meta['candidatesTokenCount'] + (int) ( $meta['thoughtsTokenCount'] ?? 0 ) : null;
+			$content = '';
+			foreach ( (array) ( $data['candidates'][0]['content']['parts'] ?? array() ) as $part ) {
+				if ( empty( $part['thought'] ) && is_string( $part['text'] ?? null ) ) {
+					$content .= $part['text'];
+				}
+			}
+			$finish = self::finish( 'gemini', (string) ( $data['candidates'][0]['finishReason'] ?? '' ) );
+		} elseif ( 'anthropic' === $kind ) {
+			$usage   = (array) ( $data['usage'] ?? array() );
+			$input   = isset( $usage['input_tokens'] ) ? (int) $usage['input_tokens'] + (int) ( $usage['cache_read_input_tokens'] ?? 0 ) + (int) ( $usage['cache_creation_input_tokens'] ?? 0 ) : null;
+			$output  = $usage['output_tokens'] ?? null;
+			$content = '';
+			foreach ( (array) ( $data['content'] ?? array() ) as $part ) {
+				if ( 'text' === ( $part['type'] ?? '' ) ) {
+					$content .= (string) ( $part['text'] ?? '' );
+				}
+			}
+			$finish = self::finish( 'anthropic', (string) ( $data['stop_reason'] ?? '' ) );
+		} else {
+			$usage   = (array) ( $data['usage'] ?? array() );
+			$input   = $usage['prompt_tokens'] ?? null;
+			$output  = $usage['completion_tokens'] ?? null;
+			$content = $data['choices'][0]['message']['content'] ?? '';
+			$finish  = empty( $data['choices'][0]['message']['refusal'] ) ? self::finish( 'openai', (string) ( $data['choices'][0]['finish_reason'] ?? '' ) ) : 'refusal';
+		}
+
+		$result = array(
+			'input_tokens'  => is_numeric( $input ) ? max( 0, (int) $input ) : null,
+			'output_tokens' => is_numeric( $output ) ? max( 0, (int) $output ) : null,
+			'provider'      => $route['provider'],
+			'model'         => $route['model'],
+		);
+
+		if ( 429 === $status ) {
+			return new WP_Error( 'arn_free_ai_rate_limit', __( 'The AI provider refused the request because of a rate limit or quota (HTTP 429). It was tried 3 times. Wait a minute, check the plan or quota in your provider account, or choose another model.', 'arnsmart-url-manager' ), $result );
+		}
+		if ( in_array( $status, array( 500, 502, 503, 504 ), true ) ) {
+			/* translators: %d: HTTP status code. */
+			return new WP_Error( 'arn_free_ai_busy', sprintf( __( 'The AI provider is busy right now (HTTP %d). It was tried 3 times. Try again in a few minutes, or choose another model.', 'arnsmart-url-manager' ), $status ), $result );
+		}
+		if ( $status < 200 || $status >= 300 ) {
+			return new WP_Error( 'arn_free_ai_provider', self::refusal_message( $status, $data ), $result );
+		}
+
+		if ( ! is_string( $content ) || '' === trim( $content ) ) {
+			if ( 'length' === $finish ) {
+				$message = __( 'The model used up its output budget before returning text. Choose a model without long reasoning, or try again.', 'arnsmart-url-manager' );
+			} elseif ( 'refusal' === $finish ) {
+				$message = __( 'The model refused to answer this request.', 'arnsmart-url-manager' );
+			} else {
+				$message = __( 'The model returned no usable text. Check that this is a chat model your account can use.', 'arnsmart-url-manager' );
+			}
+
+			return new WP_Error( 'arn_free_ai_response', $message, $result );
+		}
+
+		$result['content']       = $content;
+		$result['finish_reason'] = $finish;
+
+		return $result;
+	}
+
+	/**
+	 * Normalizes the provider's finish reason to stop, length, refusal or other.
+	 *
+	 * @param string $kind   Provider kind.
+	 * @param string $reason Provider value.
+	 * @return string
+	 */
+	private static function finish( $kind, $reason ) {
+		$map = array(
+			'openai'    => array(
+				'stop'           => 'stop',
+				'length'         => 'length',
+				'content_filter' => 'refusal',
+			),
+			'anthropic' => array(
+				'end_turn'      => 'stop',
+				'stop_sequence' => 'stop',
+				'max_tokens'    => 'length',
+				'refusal'       => 'refusal',
+			),
+			'gemini'    => array(
+				'STOP'               => 'stop',
+				'MAX_TOKENS'         => 'length',
+				'SAFETY'             => 'refusal',
+				'RECITATION'         => 'refusal',
+				'BLOCKLIST'          => 'refusal',
+				'PROHIBITED_CONTENT' => 'refusal',
+			),
+		);
+
+		return $map[ $kind ][ $reason ] ?? 'other';
+	}
+
+	/**
+	 * Short, tag-free explanation of a refused request.
+	 *
+	 * @param int        $status HTTP status.
+	 * @param array|null $body   Decoded answer.
+	 * @return string
+	 */
+	private static function refusal_message( $status, $body ) {
+		$detail = '';
+		if ( is_array( $body ) ) {
+			if ( isset( $body['error']['message'] ) && is_string( $body['error']['message'] ) ) {
+				$detail = $body['error']['message'];
+			} elseif ( isset( $body['message'] ) && is_string( $body['message'] ) ) {
+				$detail = $body['message'];
+			}
+		}
+		$detail = wp_strip_all_tags( $detail );
+		$detail = function_exists( 'mb_substr' ) ? mb_substr( $detail, 0, 300, 'UTF-8' ) : substr( $detail, 0, 300 );
+
+		/* translators: 1: HTTP status code, 2: message from the provider. */
+		$message = sprintf( __( 'The AI provider rejected the request (HTTP %1$d). Check the key, the model and your account. %2$s', 'arnsmart-url-manager' ), (int) $status, $detail );
+
+		return trim( $message );
+	}
+}

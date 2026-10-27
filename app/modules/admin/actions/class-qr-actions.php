@@ -16,10 +16,6 @@ class Linkix_Admin_QR_Actions {
         return Linkix_Security::safe_post($key, $default);
     }
 
-    protected static function request_value(string $key, $default = null) {
-        return Linkix_Security::safe_request($key, $default);
-    }
-
     protected static function render_html_response(string $html): void {
         echo wp_kses_post($html);
         exit;
@@ -77,9 +73,10 @@ public static function handle_qr_download() {
 
 
 protected static function bulk_selected_rows() {
-        $raw_ids = self::request_value('shortlink_ids', []);
-        $ids = is_array($raw_ids) ? array_map('absint', $raw_ids) : [];
-            
+        // The selection is an array (shortlink_ids[]); Linkix_Security::safe_request() reads single text values only.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- handle_qr_bulk() verified the nonce.
+        $ids = isset($_REQUEST['shortlink_ids']) ? array_map('absint', (array) wp_unslash($_REQUEST['shortlink_ids'])) : [];
+
         $ids = array_values(array_filter($ids));
         $rows = [];
         

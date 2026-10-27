@@ -4,8 +4,6 @@ if (!defined('ABSPATH')) exit;
 class Linkix_Activator {
 
     public static function activate($network_wide = false): void {
-        self::load_activation_dependencies();
-
         if (is_multisite() && $network_wide) {
 			$offset = 0;
 			do {
@@ -48,7 +46,6 @@ class Linkix_Activator {
         }
 
         switch_to_blog((int) $blog_id);
-        self::load_activation_dependencies();
         self::activate_current_site(true);
         restore_current_blog();
     }
@@ -66,24 +63,6 @@ class Linkix_Activator {
         }
         if (class_exists('Linkix_Bio_Pages_Resolver')) {
             Linkix_Bio_Pages_Resolver::add_rewrite();
-        }
-    }
-
-    /**
-     * Load classes needed during activation that may not yet be available
-     * via the normal bootstrap sequence (which runs on plugins_loaded).
-     */
-    private static function load_activation_dependencies(): void {
-        $files = [
-            LINKIX_PATH . 'app/modules/shortlinks/resolver.php',
-            LINKIX_PATH . 'app/modules/bio-pages/resolver.php',
-            LINKIX_PATH . 'app/modules/analytics/analytics.php',
-        ];
-
-        foreach ($files as $file) {
-            if (is_readable($file)) {
-                require_once $file;
-            }
         }
     }
 }

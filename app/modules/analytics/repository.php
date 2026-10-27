@@ -27,57 +27,61 @@ class Linkix_Analytics_Repository {
         return (int) $wpdb->insert_id;
     }
 
+    /**
+     * Whether this visitor already produced the same event for the same group within the window.
+     * Uses the visitor_lookup index, so the scan is bounded by one visitor's recent rows.
+     */
+    public static function visitor_seen(array $event, $window_seconds) {
+        global $wpdb;
+
+        if (empty($event['ip_hash'])) {
+            return true;
+        }
+
+        $table = self::event_table();
+        $since = gmdate('Y-m-d H:i:s', strtotime((string) $event['created_at']) - max(1, (int) $window_seconds));
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        return (bool) $wpdb->get_var(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $wpdb->prepare(
+                "SELECT 1 FROM {$table} WHERE ip_hash=%s AND created_at >= %s AND event_type=%s AND group_type=%s AND group_key=%s LIMIT 1",
+                (string) $event['ip_hash'],
+                $since,
+                (string) $event['event_type'],
+                (string) $event['group_type'],
+                (string) $event['group_key']
+            )
+        );
+    }
+
     public static function update_stat(array $event) {
         global $wpdb;
 
-        $table    = self::stats_table();
+        $table  = self::stats_table();
+        $unique = !empty($event['is_unique']) ? 1 : 0;
+
+        // One atomic statement on the stat_unique key: concurrent hits cannot overwrite each other's increments.
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
-        $existing = $wpdb->get_row(
+        $wpdb->query(
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
             $wpdb->prepare(
-                "SELECT * FROM {$table} WHERE group_type=%s AND group_key=%s AND event_type=%s LIMIT 1",
+                "INSERT INTO {$table} (group_type, group_key, event_type, object_type, object_id, total_hits, unique_hits, first_seen_at, last_seen_at, last_source_type, last_device_type, last_referrer_host, last_path)
+                VALUES (%s, %s, %s, NULLIF(%s, ''), NULLIF(%d, 0), 1, %d, %s, %s, %s, %s, %s, %s)
+                ON DUPLICATE KEY UPDATE total_hits = total_hits + 1, unique_hits = unique_hits + VALUES(unique_hits), last_seen_at = VALUES(last_seen_at), last_source_type = VALUES(last_source_type), last_device_type = VALUES(last_device_type), last_referrer_host = VALUES(last_referrer_host), last_path = VALUES(last_path)",
                 (string) $event['group_type'],
                 (string) $event['group_key'],
-                (string) $event['event_type']
+                (string) $event['event_type'],
+                (string) $event['object_type'],
+                (int) $event['object_id'],
+                $unique,
+                (string) $event['created_at'],
+                (string) $event['created_at'],
+                (string) $event['source_type'],
+                (string) $event['device_type'],
+                (string) $event['referrer_host'],
+                substr((string) $event['path'], 0, 255)
             )
-        );
-
-        if ($existing) {
-            $wpdb->update(
-                $table,
-                [
-                    'total_hits'         => (int) $existing->total_hits + 1,
-                    'unique_hits'        => (int) $existing->unique_hits + (!empty($event['is_unique']) ? 1 : 0),
-                    'last_seen_at'       => $event['created_at'],
-                    'last_source_type'   => $event['source_type'],
-                    'last_device_type'   => $event['device_type'],
-                    'last_referrer_host' => $event['referrer_host'],
-                    'last_path'          => substr((string) $event['path'], 0, 255),
-                ],
-                ['id' => (int) $existing->id],
-                ['%d', '%d', '%s', '%s', '%s', '%s', '%s'],
-                ['%d']
-            );
-            return;
-        }
-
-        $wpdb->insert(
-            $table,
-            [
-                'group_type'         => (string) $event['group_type'],
-                'group_key'          => (string) $event['group_key'],
-                'event_type'         => (string) $event['event_type'],
-                'object_type'        => $event['object_type'],
-                'object_id'          => $event['object_id'],
-                'total_hits'         => 1,
-                'unique_hits'        => !empty($event['is_unique']) ? 1 : 0,
-                'first_seen_at'      => $event['created_at'],
-                'last_seen_at'       => $event['created_at'],
-                'last_source_type'   => $event['source_type'],
-                'last_device_type'   => $event['device_type'],
-                'last_referrer_host' => $event['referrer_host'],
-                'last_path'          => substr((string) $event['path'], 0, 255),
-            ]
         );
     }
 
@@ -195,19 +199,115 @@ class Linkix_Analytics_Repository {
         ) ?: [];
     }
 
-    public static function cleanup($days) {
+    public static function clicks_table() {
+        global $wpdb;
+        return $wpdb->prefix . 'linkix_clicks';
+    }
+
+    /**
+     * Deletes expired raw events in bounded batches.
+     * Returns the number of deleted rows and whether expired rows may remain after the budget ran out.
+     */
+    public static function cleanup($days, $batch_size = 1000, $max_batches = 20) {
         global $wpdb;
 
         $table  = self::event_table();
-        $cutoff = gmdate('Y-m-d H:i:s', time() - DAY_IN_SECONDS * max(1, (int) $days));
+        $cutoff = self::cutoff($days);
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
-        return $wpdb->query(
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
-            $wpdb->prepare(
-                "DELETE FROM {$table} WHERE created_at < %s",
-                $cutoff
-            )
+        return self::delete_in_batches(
+            static function ($limit) use ($wpdb, $table, $cutoff) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+                return (int) $wpdb->query(
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+                    $wpdb->prepare(
+                        "DELETE FROM {$table} WHERE created_at < %s ORDER BY created_at ASC LIMIT %d",
+                        $cutoff,
+                        $limit
+                    )
+                );
+            },
+            $batch_size,
+            $max_batches
         );
+    }
+
+    /**
+     * Deletes 404 path stats whose last hit is older than the retention period.
+     * Their group keys come from visitor URLs, so they are not kept forever; short link,
+     * redirect and bio page stats are bounded by what the admin created and keep their totals.
+     */
+    public static function cleanup_unresolved_stats($days, $batch_size = 1000, $max_batches = 20) {
+        global $wpdb;
+
+        $table  = self::stats_table();
+        $cutoff = self::cutoff($days);
+
+        return self::delete_in_batches(
+            static function ($limit) use ($wpdb, $table, $cutoff) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+                return (int) $wpdb->query(
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+                    $wpdb->prepare(
+                        "DELETE FROM {$table} WHERE event_type = %s AND last_seen_at < %s ORDER BY last_seen_at ASC LIMIT %d",
+                        'unresolved_request',
+                        $cutoff,
+                        $limit
+                    )
+                );
+            },
+            $batch_size,
+            $max_batches
+        );
+    }
+
+    /**
+     * Deletes raw click rows older than the retention period. Rows are appended in time
+     * order, so walking the primary key finds the expired rows first without a date index.
+     * The per-link totals stay in the short link and redirect tables.
+     */
+    public static function cleanup_clicks($days, $batch_size = 1000, $max_batches = 20) {
+        global $wpdb;
+
+        $table  = self::clicks_table();
+        $cutoff = self::cutoff($days);
+
+        return self::delete_in_batches(
+            static function ($limit) use ($wpdb, $table, $cutoff) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+                return (int) $wpdb->query(
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+                    $wpdb->prepare(
+                        "DELETE FROM {$table} WHERE clicked_at < %s ORDER BY id ASC LIMIT %d",
+                        $cutoff,
+                        $limit
+                    )
+                );
+            },
+            $batch_size,
+            $max_batches
+        );
+    }
+
+    private static function cutoff($days) {
+        return gmdate('Y-m-d H:i:s', time() - DAY_IN_SECONDS * max(1, (int) $days));
+    }
+
+    /**
+     * Calls $delete_batch (one DELETE … LIMIT, returns the deleted row count) until a batch
+     * comes back short or the batch budget runs out.
+     */
+    private static function delete_in_batches(callable $delete_batch, $batch_size, $max_batches) {
+        $batch_size = max(1, (int) $batch_size);
+        $deleted    = 0;
+
+        for ($batch = 0; $batch < max(1, (int) $max_batches); $batch++) {
+            $rows = $delete_batch($batch_size);
+            $deleted += $rows;
+            if ($rows < $batch_size) {
+                return ['deleted' => $deleted, 'more' => false];
+            }
+        }
+
+        return ['deleted' => $deleted, 'more' => true];
     }
 }

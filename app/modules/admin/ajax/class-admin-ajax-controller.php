@@ -72,20 +72,4 @@ public static function ajax_analyze_advisor() {
         wp_send_json_success($result);
     }
 
-public static function ajax_run_url_health_scan() {
-        check_ajax_referer('linkix_admin', 'nonce');
-        
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => 'Unauthorized']);
-        }
-        
-        $count = Linkix_Admin_Url_Health_Page::run_url_health_scan(500);
-        
-        wp_send_json_success([
-            'count' => $count,
-            'last_scan' => get_option('linkix_url_health_last_scan', ''),
-            'summary' => Linkix_Admin_Url_Health_Page::get_url_health_summary(),
-        ]);
-    }
-
 }

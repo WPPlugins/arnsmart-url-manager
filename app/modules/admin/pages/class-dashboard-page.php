@@ -9,8 +9,17 @@ class Linkix_Admin_Dashboard_Page {
         global $wpdb;
 
         $redirect_table   = $wpdb->prefix . 'linkix_redirects';
-        $click_table      = $wpdb->prefix . 'linkix_clicks';
+        $shortlink_table  = $wpdb->prefix . 'linkix_shortlinks';
         $qrMetrics        = Linkix_Admin_Custom_QR_Store::metrics();
+
+        // All-time clicks come from the per-link counters (short links, redirects, bio pages);
+        // the raw click log only keeps the analytics retention period.
+        $bio_clicks   = array_sum(array_map(static function ($row) {
+            return (int) ($row['click_count'] ?? 0);
+        }, Linkix_Bio_Pages_Repository::all()));
+        $total_clicks = (int) $wpdb->get_var($wpdb->prepare("SELECT COALESCE(SUM(click_count), 0) FROM {$shortlink_table} WHERE %d=%d", 1, 1))
+            + (int) $wpdb->get_var($wpdb->prepare("SELECT COALESCE(SUM(hits), 0) FROM {$redirect_table} WHERE %d=%d", 1, 1))
+            + $bio_clicks;
         $recentShortlinks = Linkix_Shortlinks_Repository::recent(6);
         $recentRedirects  = class_exists('Linkix_Redirects_Repository') ? Linkix_Redirects_Repository::recent(5) : [];
 
@@ -23,7 +32,7 @@ class Linkix_Admin_Dashboard_Page {
             __('Short Links', 'arnsmart-url-manager')   => (int) Linkix_Shortlinks_Repository::count_all(),
             __('Redirects', 'arnsmart-url-manager')     => (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$redirect_table} WHERE %d=%d", 1, 1)),
             __('QR Studio Items', 'arnsmart-url-manager') => (int) $qrMetrics['count'],
-            __('Clicks', 'arnsmart-url-manager')        => (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$click_table} WHERE %d=%d", 1, 1)),
+            __('Clicks', 'arnsmart-url-manager')        => $total_clicks,
         ]);
 
         echo '<div class="linkix-grid linkix-dashboard-grid linkix-dashboard-grid--two">';

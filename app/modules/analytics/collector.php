@@ -4,7 +4,6 @@ if (!defined('ABSPATH')) exit;
 class Linkix_Analytics_Collector {
     public static function init() {
         add_action('template_redirect', [__CLASS__, 'maybe_log_unresolved'], 99);
-        add_action('linkix_analytics_cleanup', ['Linkix_Analytics_Retention', 'run']);
     }
 
     public static function enabled_for($event_type) {
@@ -48,9 +47,11 @@ class Linkix_Analytics_Collector {
             'ip_hash' => $ip_hash,
             'user_agent' => $user_agent,
             'created_at' => $created,
-            'is_unique' => !empty($ip_hash),
+            'is_unique' => false,
         ];
+        // Unique means the first hit of this visitor for this group and event within a day; it needs the raw log to look back.
         if (!empty($settings['raw_logging_enabled'])) {
+            $event['is_unique'] = !Linkix_Analytics_Repository::visitor_seen($event, DAY_IN_SECONDS);
             Linkix_Analytics_Repository::insert_event($event);
         }
         Linkix_Analytics_Repository::update_stat($event);
@@ -60,6 +61,8 @@ class Linkix_Analytics_Collector {
         if (is_admin() || wp_doing_ajax() || wp_doing_cron()) return;
         if (defined('REST_REQUEST') && REST_REQUEST) return;
         if (!is_404()) return;
+        // Crawler 404 probes are not visitor demand and would turn every bot sweep into database writes.
+        if (Linkix_Analytics_Device_Detector::detect(Linkix_Security::safe_user_agent()) === 'bot') return;
         self::log_event('unresolved_request', [
             'group_type' => 'path',
             'group_key' => trim((string) wp_parse_url((string) (Linkix_Security::safe_request_uri()), PHP_URL_PATH), '/'),

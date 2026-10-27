@@ -18,7 +18,7 @@ class Linkix_Redirects_Resolver {
     public static function maybe_resolve() {
         if (is_admin() || wp_doing_ajax() || wp_doing_cron()) return;
         if (defined('REST_REQUEST') && REST_REQUEST) return;
-        if (is_404()) return;
+        // Paths WordPress answers with 404 (a deleted page's old address) are redirected too.
         if (get_query_var('linkix_slug')) return;
         $method = strtoupper(sanitize_text_field((string) Linkix_Security::server_value('REQUEST_METHOD', 'GET')));
         if (!in_array($method, ['GET','HEAD'], true)) return;

@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * URL Health admin page and scan helpers.
+ * URL Health admin page; the scan itself runs in Linkix_Scan_Jobs.
  */
 class Linkix_Admin_Url_Health_Page {
     protected static function sql_table(): string {
@@ -16,42 +16,6 @@ class Linkix_Admin_Url_Health_Page {
 public static function url_health_table() {
         global $wpdb;
         return $wpdb->prefix . 'linkix_url_health';
-    }
-
-public static function run_url_health_scan($limit = 500) {
-        global $wpdb;
-        $table = self::url_health_table();
-        $rows = Linkix_Advisor_Service::scan_posts($limit);
-        $now = current_time('mysql');
-        
-        foreach ($rows as $row) {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-            $wpdb->replace(
-                $table, 
-                [
-                    'post_id' => (int) $row['post_id'],
-                    'post_type' => (string) $row['post_type'],
-                    'intent' => (string) $row['intent'],
-                    'title' => (string) $row['title'],
-                    'url' => (string) $row['url'],
-                    'routing_safety' => (int) $row['routing_safety'],
-                    'routing_label' => (string) $row['routing_label'],
-                    'readability_score' => (int) $row['readability_score'],
-                    'readability_label' => (string) $row['readability_label'],
-                    'alignment_label' => (string) $row['alignment_label'],
-                    'risk' => (string) $row['risk'],
-                    'conflict_status' => (string) $row['conflict_status'],
-                    'depth' => (int) $row['depth'],
-                    'issues' => maybe_serialize((array) $row['issues']),
-                    'scanned_at' => $now,
-                ], 
-                ['%d','%s','%s','%s','%s','%d','%s','%d','%s','%s','%s','%s','%d','%s','%s']
-            );
-        }
-        
-        update_option('linkix_url_health_last_scan', $now, false);
-        
-        return count($rows);
     }
 
 public static function get_url_health_rows($filters = []) {
@@ -158,11 +122,19 @@ public static function render() {
         $post = class_exists('Linkix_Security') ? Linkix_Security::post_array() : [];
         $get = class_exists('Linkix_Security') ? Linkix_Security::get_array() : [];
 
-        // Handle scan submission
+        // Handle scan submission: the scan is queued and runs in the background.
         if (!empty($post['linkix_run_url_health_scan']) && check_admin_referer('linkix_url_health_scan')) {
-            $count = self::run_url_health_scan(500);
-            echo '<div class="notice notice-success inline"><p>' . 
-                 esc_html(sprintf('URL Health scan completed. %d URLs were refreshed.', $count)) . 
+            Linkix_Scan_Jobs::start(Linkix_Scan_Jobs::URL_HEALTH);
+        }
+
+        $job_state = Linkix_Scan_Jobs::state(Linkix_Scan_Jobs::URL_HEALTH);
+        if ($job_state !== null) {
+            echo '<div class="notice notice-info inline"><p>' .
+                 esc_html(sprintf(
+                     /* translators: %d: number of URLs refreshed so far. */
+                     __('URL Health scan is running in the background: %d URLs refreshed so far. Reload this page to see the latest results.', 'arnsmart-url-manager'),
+                     (int) ($job_state['processed'] ?? 0)
+                 )) .
                  '</p></div>';
         }
 

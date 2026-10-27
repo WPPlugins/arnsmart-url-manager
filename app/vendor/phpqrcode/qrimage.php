@@ -45,7 +45,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
                 }
             }
 
-            ImageDestroy($image);
+            // The GD image is freed when the function returns; imagedestroy() has had no
+            // effect since PHP 8.0 and is deprecated since PHP 8.5.
         }
 
         //----------------------------------------------------------------------
@@ -59,8 +60,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
             } else {
                 ImageJpeg($image, $filename, $q);
             }
-
-            ImageDestroy($image);
         }
 
         //----------------------------------------------------------------------
@@ -101,7 +100,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
             $target_image =ImageCreate($imgW * $pixelPerPoint, $imgH * $pixelPerPoint);
             ImageCopyResized($target_image, $base_image, 0, 0, 0, 0, $imgW * $pixelPerPoint, $imgH * $pixelPerPoint, $imgW, $imgH);
-            ImageDestroy($base_image);
 
             return $target_image;
         }
