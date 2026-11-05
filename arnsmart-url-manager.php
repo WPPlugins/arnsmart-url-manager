@@ -9,7 +9,7 @@
  * Domain Path: /languages
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  *
@@ -20,8 +20,13 @@ if (!defined('ABSPATH')) exit;
 
 $linkix_same_plugin = defined('LINKIX_FILE') && realpath((string) LINKIX_FILE) === realpath(__FILE__);
 
-if ((class_exists('Linkix_Admin', false) || class_exists('Linkix_Activator', false)) && !$linkix_same_plugin) return;
-if (!defined('LINKIX_VERSION')) define('LINKIX_VERSION', '1.1.0');
+// ARN Smart Linkix (Pro) loads before this plugin. When Pro can run (files verified, licence active)
+// it defines LINKIX_FILE first, so the Linkix constants point to the Pro files and this copy stays
+// idle, and Pro deactivates this plugin on admin_init. While Pro cannot run (no active licence, or
+// its files failed verification) it leaves the Linkix constants to this plugin, which keeps the
+// site's links working.
+if (defined('LINKIX_FILE') && !$linkix_same_plugin) return;
+if (!defined('LINKIX_VERSION')) define('LINKIX_VERSION', '1.1.1');
 if (!defined('LINKIX_FILE')) define('LINKIX_FILE', __FILE__);
 if (!defined('LINKIX_PATH')) define('LINKIX_PATH', plugin_dir_path(__FILE__));
 if (!defined('LINKIX_URL')) define('LINKIX_URL', plugin_dir_url(__FILE__));
@@ -43,7 +48,8 @@ if (LINKIX_FILE === __FILE__) {
 }
 
 register_activation_hook(__FILE__, ['Linkix_Activator', 'activate']);
-add_action('wpmu_new_blog', ['Linkix_Activator', 'install_for_new_blog']);
+// WordPress creates the new site's tables at priority 10; Linkix installs into them afterwards.
+add_action('wp_initialize_site', ['Linkix_Activator', 'install_for_new_site'], 100, 1);
 
 register_deactivation_hook(__FILE__, function(){
     if (wp_next_scheduled('linkix_analytics_cleanup')) {

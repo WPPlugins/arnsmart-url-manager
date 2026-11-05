@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-final class ARN_Free_AI_Admin {
+final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Shared ARN Free AI library: every ARN Free plugin bundles the same copy and only the newest one loads, so the name must be identical in all of them.
 
 	const PAGE = 'arn-free-ai-settings';
 
@@ -111,12 +111,10 @@ final class ARN_Free_AI_Admin {
 			return;
 		}
 
-		$arn_free_ai_settings  = ARN_Free_AI::settings();
-		$arn_free_ai_providers = ARN_Free_AI_Providers::all();
-		$arn_free_ai_products  = ARN_Free_AI::products();
-		$arn_free_ai_notice    = isset( $_GET['arn_free_ai_notice'] ) ? sanitize_key( wp_unslash( $_GET['arn_free_ai_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only: picks one fixed message after a redirect.
+		$notice = isset( $_GET['arn_free_ai_notice'] ) ? sanitize_key( wp_unslash( $_GET['arn_free_ai_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only: picks one fixed message after a redirect.
+		$view   = require __DIR__ . '/view-admin.php';
 
-		require __DIR__ . '/view-admin.php';
+		$view( ARN_Free_AI::settings(), ARN_Free_AI_Providers::all(), ARN_Free_AI::products(), $notice );
 	}
 
 	/**

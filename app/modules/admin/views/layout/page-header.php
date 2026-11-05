@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <a class="linkix-hero-logo-link" href="<?php echo esc_url(admin_url('admin.php?page=linkix')); ?>">
                     <img
                         class="linkix-hero-logo"
-                        src="<?php echo esc_url(LINKIX_URL . 'assets/logo/linkix-logo.png'); ?>"
+                        src="<?php echo esc_url(LINKIX_URL . 'assets/logo/linkix-logo.png?ver=' . LINKIX_VERSION); ?>"
                         alt="<?php echo esc_attr__('Linkix by ARN Smart', 'arnsmart-url-manager'); ?>"
                     >
                 </a>

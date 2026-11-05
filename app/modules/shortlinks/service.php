@@ -9,7 +9,9 @@ class Linkix_Shortlinks_Service {
     public static function sanitize_slug($slug) {
         $slug = sanitize_title((string) $slug);
         if ($slug === '') {
-            $slug = strtolower(wp_generate_password(6, false, false));
+            // An empty slug (the Short Links form leaves it optional) gets a random 5-character slug from
+            // the generator of the editor's Create Short Link, which skips used and reserved slugs.
+            $slug = Linkix_Shortlinks_Generator::generate_unique_slug();
         }
         return $slug;
     }
@@ -58,7 +60,13 @@ class Linkix_Shortlinks_Service {
             'target_url' => $target_url,
             'status' => $status === 'disabled' ? 'disabled' : 'active',
         ]);
-        return $ok ? Linkix_Shortlinks_Repository::get((int) $id) : new WP_Error('update_failed', __('Could not update short link.', 'arnsmart-url-manager'));
+        if (!$ok) {
+            return new WP_Error('update_failed', __('Could not update short link.', 'arnsmart-url-manager'));
+        }
+        $updated = Linkix_Shortlinks_Repository::get((int) $id);
+        // A new slug needs its own QR image; the QR encodes the short URL.
+        Linkix_Shortlinks_Qr_Engine::maybe_generate_for_shortlink($updated);
+        return $updated;
     }
 
     public static function delete_manual($id) {
@@ -66,6 +74,11 @@ class Linkix_Shortlinks_Service {
     }
 
     public static function short_url($slug) {
+        // With the "Plain" permalink structure there are no rewrite rules (and Apache has no
+        // WordPress .htaccess block), so the address carries the slug as a query variable.
+        if ('' === (string) get_option('permalink_structure')) {
+            return add_query_arg('linkix_slug', rawurlencode((string) $slug), home_url('/'));
+        }
         $prefix = trim(self::settings()['prefix'], '/');
         return home_url('/' . $prefix . '/' . $slug . '/');
     }
@@ -128,7 +141,6 @@ class Linkix_Shortlinks_Service {
         return [
             'post_id' => (int) $post_id,
             'main_url' => $main_url,
-            'redirect_count' => class_exists('Linkix_Redirects_Repository') ? Linkix_Redirects_Repository::count_for_target($main_url) : 0,
             'row' => $row,
         ];
     }

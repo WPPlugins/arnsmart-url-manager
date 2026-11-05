@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-final class ARN_Free_AI_Vault {
+final class ARN_Free_AI_Vault { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Shared ARN Free AI library: every ARN Free plugin bundles the same copy and only the newest one loads, so the name must be identical in all of them.
 
 	const PREFIX = 'afa1:';
 	const AAD    = 'arn-free-ai-v1';

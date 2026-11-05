@@ -6,9 +6,9 @@
  *
  * Sections:
  *   1. Shared Helpers         — showMessage, copyText, postAction, escapeHtml
- *   2. Meta Box — Panel       — renderPanel (builds the permalink/shortlink meta box DOM)
+ *   2. Meta Box — Panel       — renderPanel (builds the short link meta box DOM)
  *   3. Meta Box — Advisor     — renderAdvisor, setAdvisorState, scheduleAdvisor
- *   4. Meta Box — AJAX Actions — create/copy/regenerate shortlink, save/reset permalink
+ *   4. Meta Box — AJAX Actions — create/copy/regenerate shortlink
  *   5. Shortlinks Page        — live search + status filter for .linkix-short-card list
  *   6. Tab System             — generic .linkix-tab-nav / .linkix-tab-panel switcher
  *   7. License Page           — activate / refresh / deactivate / clear-local AJAX
@@ -105,9 +105,13 @@ jQuery(function($){
 /* ══════════════════════════════════════════════ */
 
   /**
-   * Rebuild the permalink/shortlink meta box from fresh server data.
-   * Called after any successful AJAX action that modifies the post's link data.
-   * Renders: main URL, custom permalink input, short link display, metadata grid.
+   * Rebuild the short link meta box from fresh server data.
+   * Called after any successful AJAX action that modifies the post's short link.
+   * Renders the structure of the meta box the server prints
+   * (Linkix_Admin_Meta_Boxes::render_meta_box()): main URL, then the short link
+   * with its actions, or the create prompt when the post has no short link yet,
+   * and the hidden message bar showMessage() writes to. The server's QR preview
+   * is not part of the AJAX response; it appears on the next page load.
    *
    * The panel is built from DOM nodes: server values are only ever set through
    * .val(), .attr() or .text(), so they are never parsed as HTML.
@@ -116,9 +120,8 @@ jQuery(function($){
    * @param {Object} data    Response data from the server (short_url, main_url, etc.)
    */
   function renderPanel($panel, data){
-    const hasLink   = !!data.short_url;
-    const hasCustom = !!data.has_custom_permalink;
-    const postId    = String(data.post_id == null ? '' : data.post_id);
+    const hasLink = !!data.short_url;
+    const postId  = String(data.post_id == null ? '' : data.post_id);
 
     /**
      * A paragraph with a bold title, a line break and the given content node.
@@ -138,40 +141,12 @@ jQuery(function($){
       return $('<button>', { type: 'button', 'class': className, 'data-post-id': postId }).text(label);
     }
 
-    /**
-     * One cell of the metadata grid.
-     */
-    function metaCell(label, valueClass, value){
-      return $('<div>').append(
-        $('<span>', { 'class': 'linkix-label' }).text(label),
-        $('<strong>', { 'class': valueClass }).text(String(value == null ? '' : value))
-      );
-    }
-
     const nodes = [];
 
     // Main (canonical) URL — read-only
     nodes.push(titledParagraph(
       'Main URL',
       $('<input>', { type: 'text', readonly: true, 'class': 'widefat linkix-main-url' }).val(data.main_url || '')
-    ));
-
-    // Custom permalink input + save/reset buttons
-    nodes.push($('<div>', { 'class': 'linkix-permalink-section' }).append(
-      titledParagraph(
-        'Custom Permalink',
-        $('<input>', {
-          type: 'text',
-          'class': 'widefat linkix-permalink-input',
-          placeholder: '/knowledge/sample-post/'
-        }).val(data.custom_path || '')
-      ),
-      $('<p>', { 'class': 'description' }).text('Enter a relative path. Reserved and duplicate paths are blocked automatically.'),
-      $('<p>', { 'class': 'linkix-actions' }).append(
-        postButton('button button-secondary linkix-save-permalink', 'Save Permalink'),
-        document.createTextNode(' '),
-        postButton('button linkix-reset-permalink', 'Reset')
-      )
     ));
 
     // Short link display (or create prompt if none exists yet)
@@ -188,19 +163,12 @@ jQuery(function($){
         postButton('button linkix-regenerate-shortlink', 'Regenerate')
       ));
     } else {
-      nodes.push(titledParagraph('Short Link', $('<em>').text('Short link not created yet.')));
-      nodes.push($('<p>', { 'class': 'linkix-actions' }).append(
+      nodes.push($('<p>').text('No short link created yet.'));
+      nodes.push($('<p>').append(
         postButton('button button-primary linkix-create-shortlink', 'Create Short Link')
       ));
     }
 
-    // Metadata grid: permalink type, short link status, hits, redirects
-    nodes.push($('<div>', { 'class': 'linkix-meta-grid' }).append(
-      metaCell('Permalink', 'linkix-permalink-status', hasCustom ? 'Custom' : 'Default'),
-      metaCell('Short Link Status', 'linkix-status', data.status),
-      metaCell('Hits', 'linkix-hit-count', data.hits),
-      metaCell('Redirects', 'linkix-redirect-count', data.redirect_count)
-    ));
     nodes.push($('<div>', { 'class': 'linkix-message' }).hide());
 
     $panel.empty().append(nodes);
@@ -313,14 +281,11 @@ jQuery(function($){
 
   /**
    * Read the current slug value from whichever editor field is active.
-   * Checks: Linkix custom path input → Gutenberg slug field → Classic editor fields.
+   * Checks: Gutenberg slug field → Classic editor fields.
    *
    * @return {string}  Normalized relative path (e.g. "/my-post/") or empty string
    */
   function getEditorSlugValue(){
-    const customPath = $.trim($('.linkix-metabox .linkix-permalink-input').val() || '');
-    if (customPath !== '') return customPath;
-
     const inlineSlug = $.trim($('#new-post-slug').val() || '');
     if (inlineSlug !== '') return '/' + inlineSlug.replace(/^\/+|\/+$/g, '') + '/';
 
@@ -378,7 +343,7 @@ jQuery(function($){
   // Trigger advisor re-analysis whenever the title or slug changes
   $(document).on(
     'input keyup change paste blur',
-    '#title, .linkix-metabox .linkix-permalink-input, #new-post-slug',
+    '#title, #new-post-slug',
     scheduleAdvisor
   );
 
@@ -441,53 +406,6 @@ jQuery(function($){
           .catch(function(){ showMessage($panel, LinkixAdmin.copyFailed, 'error'); });
       } else {
         alert(resp.data && resp.data.message ? resp.data.message : LinkixAdmin.error);
-      }
-    });
-  });
-
-  // Save a custom permalink path for the current post
-  $(document).on('click', '.linkix-save-permalink', function(e){
-    e.preventDefault();
-    const $panel     = $(this).closest('.linkix-panel');
-    const postId     = $(this).data('post-id') || $panel.data('post-id');
-    const customPath = $panel.find('.linkix-permalink-input').val();
-
-    postAction('linkix_save_permalink', { post_id: postId, custom_path: customPath }).done(function(resp){
-      if (resp.success) {
-        renderPanel($panel, resp.data);
-        showMessage($panel, LinkixAdmin.permalinkSaved, 'success');
-        setAdvisorState($('.linkix-advisor-box'), 'saved');
-        scheduleAdvisor();
-      } else {
-        showMessage(
-          $panel,
-          resp.data && resp.data.message ? resp.data.message : LinkixAdmin.error,
-          'error'
-        );
-      }
-    });
-  });
-
-  // Reset a custom permalink back to the WP default slug
-  $(document).on('click', '.linkix-reset-permalink', function(e){
-    e.preventDefault();
-    if (!window.confirm(LinkixAdmin.permalinkConfirmReset)) return;
-
-    const $panel = $(this).closest('.linkix-panel');
-    const postId = $(this).data('post-id') || $panel.data('post-id');
-
-    postAction('linkix_reset_permalink', { post_id: postId }).done(function(resp){
-      if (resp.success) {
-        renderPanel($panel, resp.data);
-        showMessage($panel, LinkixAdmin.permalinkReset, 'success');
-        setAdvisorState($('.linkix-advisor-box'), 'saved');
-        scheduleAdvisor();
-      } else {
-        showMessage(
-          $panel,
-          resp.data && resp.data.message ? resp.data.message : LinkixAdmin.error,
-          'error'
-        );
       }
     });
   });

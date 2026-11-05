@@ -83,7 +83,10 @@ class Linkix_Shortlinks_Repository {
             ['%d', '%s', '%s', '%s', '%s', '%s', '%s']
         );
 
-        return self::get_by_slug($data['slug']);
+        $row = self::get_by_slug($data['slug']);
+        Linkix_Shortlinks_Qr_Engine::maybe_generate_for_shortlink($row);
+
+        return $row;
     }
 
     public static function increment_click($id) {
@@ -188,5 +191,43 @@ class Linkix_Shortlinks_Repository {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
             $wpdb->prepare("SELECT * FROM {$table} ORDER BY id DESC LIMIT %d", $limit)
         ) ?: [];
+    }
+
+    /**
+     * Short links with an ID above $after_id, in ID order, $limit at a time: the QR maintenance
+     * job (Linkix_Scan_Jobs) walks every short link with it.
+     */
+    public static function after_id($after_id, $limit = 100) {
+        global $wpdb;
+        $table = self::table();
+        $limit = max(1, min(1000, (int) $limit));
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        return $wpdb->get_results(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $wpdb->prepare("SELECT id, slug FROM {$table} WHERE id > %d ORDER BY id ASC LIMIT %d", (int) $after_id, $limit)
+        ) ?: [];
+    }
+
+    /**
+     * The slugs among $slugs that short links use, compared the way the database compares
+     * slugs, or null when the query fails: the QR orphan cleanup must not read a database
+     * error as "no short link uses this file".
+     */
+    public static function existing_slugs(array $slugs) {
+        global $wpdb;
+        $table = self::table();
+        $slugs = array_values(array_unique(array_filter(array_map('strval', $slugs), 'strlen')));
+        if (!$slugs) {
+            return [];
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $found = $wpdb->get_col(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $wpdb->prepare("SELECT slug FROM {$table} WHERE slug IN (" . implode(',', array_fill(0, count($slugs), '%s')) . ')', $slugs)
+        );
+
+        return $wpdb->last_error === '' ? array_map('strval', (array) $found) : null;
     }
 }

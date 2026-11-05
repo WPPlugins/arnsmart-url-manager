@@ -53,11 +53,17 @@ class Linkix_Admin_Meta_Boxes {
             echo '</p>';
 
             if (class_exists('Linkix_Shortlinks_Qr_Engine') && Linkix_Shortlinks_Qr_Engine::is_enabled()) {
-                $qr_size = Linkix_Shortlinks_Qr_Engine::normalized_size(180);
+                // The panel shows the QR file of the "Default QR size", the one the downloads and the QR tools use.
+                $qr_size = Linkix_Shortlinks_Qr_Engine::default_size();
                 $qr_preview = Linkix_Shortlinks_Qr_Engine::preview_data($short_url, $qr_size, (int) ($row->id ?? 0), (string) ($row->slug ?? ''));
                 echo '<div class="linkix-metabox-qr">';
                 echo '<p><strong>' . esc_html__('QR Preview', 'arnsmart-url-manager') . '</strong></p>';
-                echo '<p><img src="'.esc_url($qr_preview['png']).'" alt="'.esc_attr__('QR code preview', 'arnsmart-url-manager').'" style="max-width:100%;height:auto;" /></p>';
+                if (!empty($qr_preview['png'])) {
+                    echo '<p><img src="'.esc_url($qr_preview['png']).'" alt="'.esc_attr__('QR code preview', 'arnsmart-url-manager').'" class="linkix-metabox-qr__image" /></p>';
+                } else {
+                    // "Generate QR output automatically" is off and no download has drawn the QR yet.
+                    echo '<p class="description">' . esc_html__('QR not generated yet', 'arnsmart-url-manager') . '</p>';
+                }
                 echo '</div>';
             }
         } else {
@@ -65,6 +71,8 @@ class Linkix_Admin_Meta_Boxes {
             echo '<p><button type="button" class="button button-primary linkix-create-shortlink" data-post-id="'.esc_attr($post->ID).'">' . esc_html__('Create Short Link', 'arnsmart-url-manager') . '</button></p>';
         }
 
+        // Hidden message bar that admin.js showMessage() writes to (copy result, AJAX errors).
+        echo '<div class="linkix-message"></div>';
         echo '</div>';
     }
 

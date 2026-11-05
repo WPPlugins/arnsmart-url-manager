@@ -189,39 +189,22 @@ public static function handle_qr_maintenance() {
         }
         
         check_admin_referer('linkix_qr_maintenance');
-        
-        $rows = Linkix_Shortlinks_Repository::recent(500);
+
         $action = Linkix_Security::allowed_action(
-            self::post_value('maintenance_action', 'scan_missing'), 
-            ['scan_missing','regenerate_missing','cleanup_orphans','rebuild_all'], 
+            self::post_value('maintenance_action', 'scan_missing'),
+            Linkix_Scan_Jobs::QR_MODES,
             'scan_missing'
         );
-        
-        if ($action === 'scan_missing') {
-            $missing = Linkix_Shortlinks_Qr_Engine::scan_missing_ids($rows);
-            /* translators: %d: number of shortlinks missing QR assets. */
-            self::redirect_notice(sprintf(__('Missing QR scan completed. %d shortlinks need regeneration.', 'arnsmart-url-manager'), count($missing)));
+
+        // Every short link and QR file is handled in time-limited steps: the first one runs here,
+        // the rest in WP-Cron. The Short Links screen shows the progress and the result.
+        if (!Linkix_Scan_Jobs::start(Linkix_Scan_Jobs::QR_MAINTENANCE, ['mode' => $action])) {
+            self::redirect_notice(__('QR maintenance is already running. Reload the page later to see the result.', 'arnsmart-url-manager'));
         }
-        
-        if ($action === 'regenerate_missing') {
-            $done = Linkix_Shortlinks_Qr_Engine::regenerate_missing($rows);
-            /* translators: %d: number of regenerated shortlinks. */
-            self::redirect_notice(sprintf(__('Regenerated missing QR assets for %d shortlinks.', 'arnsmart-url-manager'), $done));
-        }
-        
-        if ($action === 'cleanup_orphans') {
-            $removed = Linkix_Shortlinks_Qr_Engine::cleanup_orphans($rows);
-            /* translators: %d: number of removed files. */
-            self::redirect_notice(sprintf(__('Removed %d orphan QR files.', 'arnsmart-url-manager'), $removed));
-        }
-        
-        if ($action === 'rebuild_all') {
-            $done = Linkix_Shortlinks_Qr_Engine::rebuild_all($rows);
-            /* translators: %d: number of rebuilt shortlinks. */
-            self::redirect_notice(sprintf(__('Rebuilt QR assets for %d shortlinks.', 'arnsmart-url-manager'), $done));
-        }
-        
-        self::redirect_notice(__('No maintenance action was executed.', 'arnsmart-url-manager'));
+        Linkix_Scan_Jobs::run_step(Linkix_Scan_Jobs::QR_MAINTENANCE, Linkix_Scan_Jobs::QR_FIRST_STEP_SECONDS);
+
+        wp_safe_redirect(add_query_arg(['page' => 'linkix-shortlinks'], admin_url('admin.php')));
+        exit;
     }
 
 public static function handle_custom_qr_save() {

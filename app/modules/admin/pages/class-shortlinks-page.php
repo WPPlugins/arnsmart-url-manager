@@ -160,6 +160,7 @@ class Linkix_Admin_Shortlinks_Page {
         } elseif (!empty($get['linkix_notice'])) {
             echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $get['linkix_notice'] ) . '</p></div>';
         }
+        self::render_qr_maintenance_notice();
 
         echo '<div class="linkix-shortlinks-shell">';
         echo '<div class="linkix-shortlinks-summary">';
@@ -208,7 +209,7 @@ class Linkix_Admin_Shortlinks_Page {
         echo '<input type="hidden" name="linkix_shortlink_action" value="save" />';
         echo '<input type="hidden" name="shortlink_id" value="' . esc_attr((string) ($editing->id ?? '')) . '" />';
         echo '<div class="linkix-shortlinks-editor__grid">';
-        echo '<label><span>' . esc_html__('Short slug', 'arnsmart-url-manager') . '</span><input type="text" name="slug" value="' . esc_attr((string) ($editing->slug ?? '')) . '" placeholder="arnsmart" required /></label>';
+        echo '<label><span>' . esc_html__('Short slug (optional)', 'arnsmart-url-manager') . '</span><input type="text" name="slug" value="' . esc_attr((string) ($editing->slug ?? '')) . '" placeholder="arnsmart" /></label>';
         echo '<label><span>' . esc_html__('Target URL', 'arnsmart-url-manager') . '</span><input type="url" name="target_url" value="' . esc_attr((string) ($editing->target_url ?? '')) . '" placeholder="https://example.com" required /></label>';
         echo '<label><span>' . esc_html__('Status', 'arnsmart-url-manager') . '</span><select name="status"><option value="active" ' . selected((string) ($editing->status ?? 'active'), 'active', false) . '>' . esc_html__('Active', 'arnsmart-url-manager') . '</option><option value="disabled" ' . selected((string) ($editing->status ?? ''), 'disabled', false) . '>' . esc_html__('Disabled', 'arnsmart-url-manager') . '</option></select></label>';
         echo '<label><span>' . esc_html__('Type', 'arnsmart-url-manager') . '</span><input type="text" value="' . esc_attr((string) ($editing->object_type ?? 'manual')) . '" readonly /></label>';
@@ -220,6 +221,7 @@ class Linkix_Admin_Shortlinks_Page {
             echo '<a class="button button-secondary" href="' . esc_url(admin_url('admin.php?page=linkix-shortlinks')) . '">' . esc_html__('Add new', 'arnsmart-url-manager') . '</a>';
         }
         echo '</div>';
+        echo '<p class="linkix-shortlinks-note">' . esc_html__('Leave the short slug empty for a random 5-character slug.', 'arnsmart-url-manager') . '</p>';
         echo '<p class="linkix-shortlinks-note">' . esc_html__('Smart App bridge rows can be edited here too. Their target should normally point to the related /app/ link.', 'arnsmart-url-manager') . '</p>';
         echo '</form>';
         if ($editing) {
@@ -288,6 +290,53 @@ class Linkix_Admin_Shortlinks_Page {
     }
 
     /**
+     * Progress or last result of the QR maintenance tools, which run in steps (Linkix_Scan_Jobs).
+     *
+     * @return void
+     */
+    protected static function render_qr_maintenance_notice() {
+        $job = Linkix_Scan_Jobs::state(Linkix_Scan_Jobs::QR_MAINTENANCE);
+        if ($job !== null) {
+            if (($job['mode'] ?? '') === 'cleanup_orphans') {
+                /* translators: %d: number of QR files checked so far. */
+                $message = __('QR maintenance is running in the background: %d QR files checked so far. Reload this page to see the result.', 'arnsmart-url-manager');
+            } else {
+                /* translators: %d: number of short links checked so far. */
+                $message = __('QR maintenance is running in the background: %d short links checked so far. Reload this page to see the result.', 'arnsmart-url-manager');
+            }
+            echo '<div class="notice notice-info inline"><p>' . esc_html(sprintf($message, (int) ($job['processed'] ?? 0))) . '</p></div>';
+            return;
+        }
+
+        $result = Linkix_Scan_Jobs::qr_result();
+        if ($result === null) {
+            return;
+        }
+        $mode = (string) ($result['mode'] ?? '');
+        if ($mode === 'regenerate_missing') {
+            /* translators: %d: number of regenerated shortlinks. */
+            $message = sprintf(__('Regenerated missing QR assets for %d shortlinks.', 'arnsmart-url-manager'), (int) $result['generated']);
+        } elseif ($mode === 'cleanup_orphans') {
+            /* translators: %d: number of removed files. */
+            $message = sprintf(__('Removed %d orphan QR files.', 'arnsmart-url-manager'), (int) $result['removed']);
+        } elseif ($mode === 'rebuild_all') {
+            /* translators: %d: number of rebuilt shortlinks. */
+            $message = sprintf(__('Rebuilt QR assets for %d shortlinks.', 'arnsmart-url-manager'), (int) $result['generated']);
+        } else {
+            /* translators: %d: number of shortlinks missing QR assets. */
+            $message = sprintf(__('Missing QR scan completed. %d shortlinks need regeneration.', 'arnsmart-url-manager'), (int) $result['missing']);
+        }
+        if ($mode === 'cleanup_orphans') {
+            /* translators: 1: number of QR files checked, 2: date and time the maintenance finished. */
+            $details = sprintf(__('QR files checked: %1$d. Finished: %2$s.', 'arnsmart-url-manager'), (int) $result['processed'], (string) $result['finished']);
+        } else {
+            /* translators: 1: number of short links checked, 2: date and time the maintenance finished. */
+            $details = sprintf(__('Short links checked: %1$d. Finished: %2$s.', 'arnsmart-url-manager'), (int) $result['processed'], (string) $result['finished']);
+        }
+        echo '<div class="notice notice-success inline"><p>' . esc_html($message . ' ' . $details) . '</p></div>';
+    }
+
+    /**
      * Render a single short link card.
      *
      * @param object $row
@@ -306,9 +355,10 @@ class Linkix_Admin_Shortlinks_Page {
         $target_host = $target_url ? wp_parse_url($target_url, PHP_URL_HOST) : '';
         $row_id      = (int) ($row->id ?? 0);
 
+        // The card shows the QR file of the default size, the one the downloads and the QR tools use.
         $qr_size = class_exists('Linkix_Shortlinks_Qr_Engine')
-            ? Linkix_Shortlinks_Qr_Engine::normalized_size(220)
-            : 220;
+            ? Linkix_Shortlinks_Qr_Engine::default_size()
+            : 512;
 
         $qr_preview = class_exists('Linkix_Shortlinks_Qr_Engine')
             ? Linkix_Shortlinks_Qr_Engine::preview_data($short_url, $qr_size, $row_id, $slug)

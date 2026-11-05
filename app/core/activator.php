@@ -36,7 +36,16 @@ class Linkix_Activator {
         }
     }
 
-    public static function install_for_new_blog($blog_id): void {
+    /**
+     * Installs Linkix on a site created in a network where the plugin is network-active.
+     *
+     * @param WP_Site $new_site The site passed by the wp_initialize_site hook.
+     */
+    public static function install_for_new_site($new_site): void {
+        if (!$new_site instanceof WP_Site) {
+            return;
+        }
+
         if (!function_exists('is_plugin_active_for_network')) {
             require_once ABSPATH . 'wp-admin/includes/plugin.php';
         }
@@ -45,7 +54,7 @@ class Linkix_Activator {
             return;
         }
 
-        switch_to_blog((int) $blog_id);
+        switch_to_blog((int) $new_site->blog_id);
         self::activate_current_site(true);
         restore_current_blog();
     }

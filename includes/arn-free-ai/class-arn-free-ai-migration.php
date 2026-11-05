@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-final class ARN_Free_AI_Migration {
+final class ARN_Free_AI_Migration { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Shared ARN Free AI library: every ARN Free plugin bundles the same copy and only the newest one loads, so the name must be identical in all of them.
 
 	/**
 	 * Runs the pending migrations of every registered plugin.

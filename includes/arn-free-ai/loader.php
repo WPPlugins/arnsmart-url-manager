@@ -18,8 +18,8 @@ if ( ! function_exists( 'arn_free_ai_register' ) ) {
 	 * @param string $product Short product id, for example "vendix".
 	 * @param array  $args    label, version, features (id => label), capabilities (text, image) and an optional migration callback.
 	 */
-	function arn_free_ai_register( $product, array $args = array() ) {
-		$GLOBALS['arn_free_ai_products'][ (string) $product ] = $args;
+	function arn_free_ai_register( $product, array $args = array() ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Shared ARN Free AI library: every ARN Free plugin calls this one function.
+		$GLOBALS['arn_free_ai_products'][ (string) $product ] = $args; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Shared registry of the plugins that bundle ARN Free AI; all of them write to it.
 	}
 }
 
@@ -29,15 +29,15 @@ if ( ! function_exists( 'arn_free_ai_url' ) ) {
 	 *
 	 * @return string
 	 */
-	function arn_free_ai_url() {
+	function arn_free_ai_url() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Shared ARN Free AI library: every ARN Free plugin calls this one function.
 		return admin_url( 'options-general.php?page=arn-free-ai-settings' );
 	}
 }
 
-$GLOBALS['arn_free_ai_candidates'][ __DIR__ ] = '1.0.0';
+$GLOBALS['arn_free_ai_candidates'][ __DIR__ ] = '1.0.2'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Shared list of the bundled copies; the newest one is elected from it.
 
 if ( empty( $GLOBALS['arn_free_ai_loader_hook'] ) ) {
-	$GLOBALS['arn_free_ai_loader_hook'] = true;
+	$GLOBALS['arn_free_ai_loader_hook'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Shared flag: only the first bundled copy adds the election hook.
 
 	add_action(
 		'plugins_loaded',

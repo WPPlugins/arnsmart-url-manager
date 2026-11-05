@@ -29,6 +29,12 @@ class Linkix_Redirects_Repository {
             'updated_at' => current_time('mysql'),
         ];
         $formats = ['%s','%s','%s','%s','%s','%s'];
+        // ARN Smart Linkix (Pro) reads the type from its own redirect_type column: keep it in step when
+        // that column exists, so the rule keeps its type if Linkix Pro takes the site over.
+        if (self::has_pro_type_column()) {
+            $payload['redirect_type'] = (int) $payload['redirect_code'];
+            $formats[] = '%d';
+        }
         $id = isset($data['id']) ? (int) $data['id'] : 0;
         if ($id > 0) {
             $existing = self::get($id);
@@ -48,8 +54,21 @@ class Linkix_Redirects_Repository {
         if ($duplicate) {
             return new WP_Error('linkix_redirect_duplicate', __('A redirect with the same source path already exists.', 'arnsmart-url-manager'));
         }
-        $wpdb->insert($table, $payload, ['%s','%s','%s','%s','%s','%s','%d','%s']);
+        $wpdb->insert($table, $payload, array_merge($formats, ['%d','%s']));
         return (int) $wpdb->insert_id;
+    }
+
+    /**
+     * Whether the table has Linkix Pro's redirect_type column; asked once per request, when a rule is saved.
+     */
+    private static function has_pro_type_column() {
+        static $has = null;
+        if (null === $has) {
+            global $wpdb;
+            $table = self::table();
+            $has = in_array('redirect_type', (array) $wpdb->get_col("SHOW FULL COLUMNS FROM {$table}"), true);
+        }
+        return $has;
     }
 
     public static function delete($id) {
@@ -81,16 +100,6 @@ class Linkix_Redirects_Repository {
             'auto' => isset($row['auto_total']) ? (int) $row['auto_total'] : 0,
             'hits' => isset($row['total_hits']) ? (int) $row['total_hits'] : 0,
         ];
-    }
-    public static function count_for_target($url) {
-        global $wpdb;
-        $table = self::table();
-
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
-        return (int) $wpdb->get_var(
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
-            $wpdb->prepare("SELECT COUNT(*) FROM {$table} WHERE target_url=%s AND status='active'", (string) $url)
-        );
     }
 
     public static function get_by_source_path($path) {

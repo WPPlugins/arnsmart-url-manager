@@ -502,19 +502,19 @@ if ( ! defined( 'ABSPATH' ) ) exit;
                 echo '</tt></pre><br/ ><br/ ><br/ ><br/ ><br/ ><br/ >';
             } else {
                 foreach ($frame as &$frameLine) {
-                    $frameLine = join('[M]', explode("À", $frameLine));
-                    $frameLine = join('[M#]', explode("Á", $frameLine));
-                    $frameLine = join('[P]', explode(" ", $frameLine));
-                    $frameLine = join('[P#]', explode("¡", $frameLine));
-                    $frameLine = join('[S0]', explode("", $frameLine));
-                    $frameLine = join('[S1]', explode("", $frameLine));
-                    $frameLine = join('[X]', explode("", $frameLine));
-                    $frameLine = join('[C]', explode("", $frameLine));
-                    $frameLine = join('[C#]', explode("", $frameLine));
-                    $frameLine = join('[F]', explode("", $frameLine));
-                    $frameLine = join('[F#]', explode("", $frameLine));
-                    $frameLine = join('♦', explode("", $frameLine));
-                    $frameLine = join('·', explode(" ", $frameLine));
+                    $frameLine = join('[M]', explode("\xc0", $frameLine));
+                    $frameLine = join('[M#]', explode("\xc1", $frameLine));
+                    $frameLine = join('[P]', explode("\xa0", $frameLine));
+                    $frameLine = join('[P#]', explode("\xa1", $frameLine));
+                    $frameLine = join('[S0]', explode("\x84", $frameLine));
+                    $frameLine = join('[S1]', explode("\x85", $frameLine));
+                    $frameLine = join('[X]', explode("\x81", $frameLine));
+                    $frameLine = join('[C]', explode("\x90", $frameLine));
+                    $frameLine = join('[C#]', explode("\x91", $frameLine));
+                    $frameLine = join('[F]', explode("\x88", $frameLine));
+                    $frameLine = join('[F#]', explode("\x89", $frameLine));
+                    $frameLine = join('♦', explode("\x01", $frameLine));
+                    $frameLine = join('·', explode("\0", $frameLine));
                 }
 
                 echo "<pre><tt>";

@@ -55,6 +55,31 @@ class Linkix_Analytics_Repository {
         );
     }
 
+    /**
+     * Whether this visitor already produced $limit events of the same type within the window.
+     * Uses the visitor_lookup index. The row at offset $limit - 1 exists only when the limit is
+     * reached, so the query stops at that row instead of counting every match.
+     * Requests without a remote address share the empty hash and therefore one limit.
+     */
+    public static function visitor_limit_reached(array $event, $window_seconds, $limit) {
+        global $wpdb;
+
+        $table = self::event_table();
+        $since = gmdate('Y-m-d H:i:s', strtotime((string) $event['created_at']) - max(1, (int) $window_seconds));
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Per-visitor 404 limit read from the plugin's own event log; it must see the live rows.
+        return (bool) $wpdb->get_var(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Per-visitor 404 limit read from the plugin's own event log; it must see the live rows.
+            $wpdb->prepare(
+                "SELECT 1 FROM {$table} WHERE ip_hash=%s AND created_at >= %s AND event_type=%s LIMIT %d, 1",
+                (string) $event['ip_hash'],
+                $since,
+                (string) $event['event_type'],
+                max(0, (int) $limit - 1)
+            )
+        );
+    }
+
     public static function update_stat(array $event) {
         global $wpdb;
 

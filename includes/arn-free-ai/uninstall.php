@@ -20,7 +20,7 @@ if ( ! function_exists( 'arn_free_ai_uninstall' ) ) {
 	 * @param array|null $site_ids   Sites to clean (the ones where the plugin's "delete data" setting is on); null cleans every site.
 	 * @return bool Whether shared data was removed.
 	 */
-	function arn_free_ai_uninstall( $plugin_dir, $site_ids = null ) {
+	function arn_free_ai_uninstall( $plugin_dir, $site_ids = null ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Shared ARN Free AI library: every ARN Free plugin's uninstall.php calls this one function.
 		global $wpdb;
 
 		// Real paths, so that a plugin folder reached through a symbolic link is still recognised as itself.

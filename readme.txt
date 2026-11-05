@@ -4,7 +4,7 @@ Tags: url, redirect, short link, qr code, link manager
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,7 +114,7 @@ ARN Smart URL Manager does not send any site content to an AI provider and does 
 - Anthropic (Claude): https://www.anthropic.com/legal/commercial-terms , https://www.anthropic.com/legal/privacy
 - Google Gemini: https://ai.google.dev/gemini-api/terms , https://policies.google.com/privacy
 - DeepSeek: https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html , https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
-- Moonshot AI (Kimi): https://platform.kimi.ai/docs/agreement/userprivacy
+- Moonshot AI (Kimi): https://platform.kimi.ai/docs/agreement/modeluse , https://platform.kimi.ai/docs/agreement/userprivacy
 - xAI (Grok): https://x.ai/legal/terms-of-service , https://x.ai/legal/privacy-policy
 - Mistral AI: https://legal.mistral.ai/terms , https://legal.mistral.ai/terms/privacy-policy
 - OpenAI-compatible endpoint: requests go to the address the administrator enters; that service's own terms apply.
@@ -136,6 +136,28 @@ If WordPress AI is chosen instead, the test request goes through the provider co
 
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed: redirect rules saved as "302 Temporary" answer with 302; before, every rule answered with 301.
+* Fixed: redirect rules saved as 302 in ARN Smart Linkix (Pro) stay 302 when the site uses ARN Smart URL Manager again.
+* Fixed: a redirect rule whose target is on another website goes to that website; before, the visitor was sent to the WordPress admin address instead.
+* Fixed: when ARN Smart Linkix (Pro) is installed as well, ARN Smart URL Manager no longer stops the site with a PHP fatal error. With Linkix Pro 2.0.1 or later it keeps running until the Linkix licence is active; Linkix then takes over with the same data.
+* Fixed: after creating or regenerating a short link, the editor URL panel no longer shows a Custom Permalink field that the free plugin does not support.
+* Fixed: the Copy button of the editor URL panel shows its result message also right after the page loads.
+* Fixed: on screens up to 960 pixels wide the admin header, the small statistics and the QR download form stack as designed; on phones the header text is no longer cut off. A broken style rule had switched these off and also limited the short link form to two columns on wide screens.
+* Fixed: PHP 8.1 and later no longer write "Implicit conversion from float" notices when a QR code needs more than one error correction block (for example a long bio page address).
+* Fixed: On a multisite network, ARN Smart URL Manager sets up a new site through the wp_initialize_site hook, after WordPress has created the site's tables, instead of the deprecated wpmu_new_blog hook, so adding a site no longer logs a deprecation notice.
+* Fixed: Kimi models that always think (kimi-k2.7-code, kimi-k2-thinking, kimi-k3) no longer receive the "thinking disabled" setting they reject. The bundled ARN Free AI module is updated to 1.0.2.
+* Fixed: "Generate QR output automatically when a shortlink exists" works: when it is on, a new short link gets its QR image right away in the admin; when it is off, QR images are drawn only by downloads, bulk actions and the QR maintenance tools. Visitor requests never draw QR images.
+* Fixed: The QR maintenance tools of the Short Links screen cover every short link, not only the newest 200, and run in short background steps; the screen shows the progress and the result. "Cleanup orphan QR files" keeps every file a short link, QR Studio item or Bio page uses.
+* Fixed: The short link cards and the editor URL panel show the 512 px QR file the downloads use, and the cards fill in "QR Exists", "Format", "Print Ready" and "Last Generated".
+* Fixed: With the "Plain" permalink structure, short links and Bio pages use query addresses (for example ?linkix_slug=abc12), so they open on every web server instead of showing the front page.
+* Changed: The short slug of the Short Links form is optional; an empty slug gets a random 5-character slug.
+* Bio page view and click counters are kept in their own table and updated with a single atomic query; a visit no longer rewrites the bio page settings, and simultaneous visits are no longer lost. Existing counts move to the new table on the first request after the update.
+* 404 entries are limited to 30 per visitor every 10 minutes (with raw logging on), so requests to random addresses can no longer fill the analytics tables.
+* Requests for /favicon.ico and /robots.txt no longer look up redirect rules.
+* Database table checks no longer run on visitor, AJAX, or REST requests: after an update the tables are checked once, and the regular check runs only on admin pages and scheduled tasks.
+* The admin header logo has a white background and is loaded again after each update.
 
 = 1.1.0 =
 * New: Settings > ARN Free AI, the shared AI connection screen of ARN Free plugins (provider, your own API key stored encrypted, model, prices, usage and monthly limits). ARN Smart URL Manager itself sends no AI requests.
@@ -204,6 +226,9 @@ If WordPress AI is chosen instead, the test request goes through the provider co
 - Initial release
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+302 redirects and redirects to other websites work, bio page counters move to their own table, 404 entries are rate limited, and table checks no longer run on visitor requests.
 
 = 1.1.0 =
 Bio links to other sites open those sites again, redirects from deleted pages work, background URL Health scans, atomic analytics counters, PHP 8.5 compatibility and the shared Settings > ARN Free AI screen.

@@ -30,6 +30,7 @@ $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
     wp_clear_scheduled_hook('linkix_analytics_cleanup');
     wp_unschedule_hook('linkix_scan_job_step');
     delete_option('linkix_scan_job_url_health');
+    delete_option('linkix_scan_job_qr_maintenance');
 
     delete_option('linkix_cleanup_on_uninstall');
     delete_option('linkix_cleanup_delete_qr_files');
@@ -43,6 +44,7 @@ $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
             $wpdb->prefix . 'linkix_url_health',
             $wpdb->prefix . 'linkix_analytics_events',
             $wpdb->prefix . 'linkix_analytics_stats',
+            $wpdb->prefix . 'linkix_bio_stats',
         ];
         foreach ($linkix_tables as $linkix_table) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Cleanup of plugin-owned tables during uninstall.
@@ -54,6 +56,8 @@ $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
             'linkix_db_version',
             'linkix_schema_checked_at',
             'linkix_schema_retry_at',
+            'linkix_schema_lock',
+            'linkix_redirect_types_synced',
             'linkix_rewrite_version',
             'linkix_settings',
             'linkix_modules',

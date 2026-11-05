@@ -22,6 +22,11 @@ class Linkix_Bio_Pages_Service {
     }
 
     public static function public_url($slug) {
+        // With the "Plain" permalink structure there are no rewrite rules (and Apache has no
+        // WordPress .htaccess block), so the address carries the slug as a query variable.
+        if ('' === (string) get_option('permalink_structure')) {
+            return add_query_arg('linkix_bio_slug', rawurlencode(trim((string)$slug, '/')), home_url('/'));
+        }
         $prefix = trim((string)self::settings()['route_prefix'], '/');
         if ($prefix === '') $prefix = 'bio';
         return home_url('/' . $prefix . '/' . trim((string)$slug, '/') . '/');
@@ -178,14 +183,10 @@ class Linkix_Bio_Pages_Service {
             'description_font_size' => max(11, min(32, absint($request['description_font_size'] ?? 15))),
             'intro_font_size' => max(11, min(32, absint($request['intro_font_size'] ?? 15))),
             'logo_width' => max(56, min(220, absint($request['logo_width'] ?? 104))),
-            'view_count' => 0,
-            'click_count' => 0,
             'created_at' => current_time('mysql'),
             'updated_at' => current_time('mysql'),
         ];
         if ($existing = Linkix_Bio_Pages_Repository::get($id)) {
-            $row['view_count'] = (int)($existing['view_count'] ?? 0);
-            $row['click_count'] = (int)($existing['click_count'] ?? 0);
             $row['created_at'] = (string)($existing['created_at'] ?? current_time('mysql'));
             $saved = Linkix_Bio_Pages_Repository::update($id, array_merge($existing, $row));
         } else {

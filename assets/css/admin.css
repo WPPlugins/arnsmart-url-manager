@@ -1739,9 +1739,6 @@ body.linkix_page_linkix-settings   .wrap.linkix-wrap {
         grid-template-columns: 1fr;
     }
 
-        grid-template-columns: 1fr;
-    }
-
     .linkix-shortlinks-editor__grid {
         grid-template-columns: 1fr 1fr;
     }

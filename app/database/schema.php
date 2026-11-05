@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) exit;
 class Linkix_Schema {
     private const HEALTH_CHECK_INTERVAL = 6 * HOUR_IN_SECONDS;
+    private const LOCK_OPTION = 'linkix_schema_lock';
+    private const LOCK_TTL = MINUTE_IN_SECONDS;
     private static $checked_blogs = [];
 
     public static function install() {
@@ -14,6 +16,7 @@ class Linkix_Schema {
         $health = $wpdb->prefix . 'linkix_url_health';
         $events = $wpdb->prefix . 'linkix_analytics_events';
         $stats = $wpdb->prefix . 'linkix_analytics_stats';
+        $bio_stats = $wpdb->prefix . 'linkix_bio_stats';
         $sql = [];
         $sql[] = "CREATE TABLE $short (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -126,9 +129,18 @@ class Linkix_Schema {
             KEY total_hits (total_hits),
             KEY last_seen_at (last_seen_at)
         ) $charset;";
+        $sql[] = "CREATE TABLE $bio_stats (
+            bio_id BIGINT UNSIGNED NOT NULL,
+            view_count BIGINT UNSIGNED NOT NULL DEFAULT 0,
+            click_count BIGINT UNSIGNED NOT NULL DEFAULT 0,
+            PRIMARY KEY (bio_id)
+        ) $charset;";
         foreach ($sql as $query) {
             dbDelta($query);
         }
+        // Bio page counts that earlier versions kept in the pages option move to their table.
+        Linkix_Bio_Pages_Repository::migrate_option_counters();
+        self::sync_pro_redirect_types();
 
         add_option('linkix_settings', ['prefix' => 's']);
         add_option('linkix_analytics_settings', self::safe_defaults('Linkix_Analytics_Module', [
@@ -152,6 +164,27 @@ class Linkix_Schema {
         update_option('linkix_db_version', LINKIX_VERSION);
     }
 
+    /**
+     * Redirect rules saved as 302 by ARN Smart Linkix (Pro) keep their type here: Pro stores the
+     * type in its own redirect_type column, this plugin reads redirect_code. Runs once, on the
+     * first install that finds Pro's column.
+     */
+    private static function sync_pro_redirect_types(): void {
+        global $wpdb;
+        if (get_option('linkix_redirect_types_synced')) {
+            return;
+        }
+        $table = $wpdb->prefix . 'linkix_redirects';
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Column list of the plugin's own table during install.
+        $columns = (array) $wpdb->get_col("SHOW FULL COLUMNS FROM {$table}");
+        if (!in_array('redirect_type', $columns, true)) {
+            return;
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- One-time data move in the plugin's own table.
+        $wpdb->query("UPDATE {$table} SET redirect_code = '302' WHERE redirect_type = 302 AND redirect_code <> '302'");
+        update_option('linkix_redirect_types_synced', 1, false);
+    }
+
     public static function required_tables(): array {
         global $wpdb;
         $tables = [
@@ -161,6 +194,7 @@ class Linkix_Schema {
             $wpdb->prefix . 'linkix_url_health',
             $wpdb->prefix . 'linkix_analytics_events',
             $wpdb->prefix . 'linkix_analytics_stats',
+            $wpdb->prefix . 'linkix_bio_stats',
         ];
 
         if (defined('LINKIX_PATH') && is_readable(LINKIX_PATH . 'app/modules/permalinks/repository.php')) {
@@ -190,9 +224,10 @@ class Linkix_Schema {
     }
 
     /**
-     * Installs or repairs the tables when the stored schema version differs from this
-     * plugin version. With a matching version the tables are re-checked at most every
-     * six hours, so normal requests run no schema query.
+     * Installs or repairs the tables. After a version change this runs once on the next
+     * request of any kind, under a short lock, so new code never meets old tables. The
+     * six-hourly table check with a matching version runs only on admin screens and cron;
+     * visitor, AJAX and REST requests then run no schema query.
      */
     public static function maybe_install(): void {
         $blog_id = get_current_blog_id();
@@ -202,8 +237,12 @@ class Linkix_Schema {
         self::$checked_blogs[$blog_id] = true;
 
         $installed_version = (string) get_option('linkix_db_version', '');
+        $version_changed = $installed_version !== LINKIX_VERSION;
+        if (!$version_changed && !self::is_maintenance_request()) {
+            return;
+        }
         $last_check = (int) get_option('linkix_schema_checked_at', 0);
-        if ($installed_version === LINKIX_VERSION && $last_check > time() - self::HEALTH_CHECK_INTERVAL && $last_check <= time()) {
+        if (!$version_changed && $last_check > time() - self::HEALTH_CHECK_INTERVAL && $last_check <= time()) {
             return;
         }
         // A failed install (for example index length limits on older MySQL) is retried every ten minutes, not on every request.
@@ -211,8 +250,11 @@ class Linkix_Schema {
         if ($retry_at > time()) {
             return;
         }
+        if (!self::acquire_lock()) {
+            return;
+        }
 
-        $tables_ok = $installed_version === LINKIX_VERSION && self::has_required_tables();
+        $tables_ok = !$version_changed && self::has_required_tables();
         if (!$tables_ok) {
             self::install();
             $tables_ok = self::has_required_tables();
@@ -228,6 +270,30 @@ class Linkix_Schema {
             delete_option('linkix_schema_checked_at');
             update_option('linkix_schema_retry_at', time() + 10 * MINUTE_IN_SECONDS, false);
         }
+        delete_option(self::LOCK_OPTION);
+    }
+
+    /**
+     * Admin screens (not admin-ajax), cron and WP-CLI may run the periodic table check.
+     */
+    private static function is_maintenance_request(): bool {
+        if (wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) {
+            return true;
+        }
+        return is_admin() && !wp_doing_ajax();
+    }
+
+    /**
+     * Best-effort lock so that concurrent requests after an update do not all run dbDelta;
+     * a lock left by a request that died expires after a minute.
+     */
+    private static function acquire_lock(): bool {
+        $locked_at = (int) get_option(self::LOCK_OPTION, 0);
+        if ($locked_at > time() - self::LOCK_TTL && $locked_at <= time()) {
+            return false;
+        }
+        update_option(self::LOCK_OPTION, time(), false);
+        return true;
     }
 
     private static function safe_defaults($class_name, array $fallback) {

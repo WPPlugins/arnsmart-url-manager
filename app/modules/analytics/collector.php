@@ -2,6 +2,10 @@
 if (!defined('ABSPATH')) exit;
 
 class Linkix_Analytics_Collector {
+    // One visitor (IP hash) records at most this many 404s per window, so random paths cannot fill the analytics tables.
+    private const UNRESOLVED_LIMIT = 30;
+    private const UNRESOLVED_WINDOW = 10 * MINUTE_IN_SECONDS;
+
     public static function init() {
         add_action('template_redirect', [__CLASS__, 'maybe_log_unresolved'], 99);
     }
@@ -49,6 +53,14 @@ class Linkix_Analytics_Collector {
             'created_at' => $created,
             'is_unique' => false,
         ];
+        // 404s over the visitor's limit are dropped before any write. The count reads the raw log, the only place the IP hash is kept.
+        if (
+            $event_type === 'unresolved_request'
+            && !empty($settings['raw_logging_enabled'])
+            && Linkix_Analytics_Repository::visitor_limit_reached($event, self::UNRESOLVED_WINDOW, self::UNRESOLVED_LIMIT)
+        ) {
+            return;
+        }
         // Unique means the first hit of this visitor for this group and event within a day; it needs the raw log to look back.
         if (!empty($settings['raw_logging_enabled'])) {
             $event['is_unique'] = !Linkix_Analytics_Repository::visitor_seen($event, DAY_IN_SECONDS);

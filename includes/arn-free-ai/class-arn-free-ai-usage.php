@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-final class ARN_Free_AI_Usage {
+final class ARN_Free_AI_Usage { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Shared ARN Free AI library: every ARN Free plugin bundles the same copy and only the newest one loads, so the name must be identical in all of them.
 
 	const SCHEMA        = '1.0.0';
 	const SCHEMA_OPTION = 'arn_free_ai_schema';

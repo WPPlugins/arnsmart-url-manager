@@ -13,9 +13,6 @@ class Linkix_Admin_Response {
             'short_url' => $row ? Linkix_Shortlinks_Service::short_url($row->slug) : '',
             'slug' => $row ? $row->slug : '',
             'link_id' => $row ? (int) $row->id : 0,
-            'status' => $row ? ucfirst($row->status) : 'Not created',
-            'hits' => $row ? intval($row->click_count) : 0,
-            'redirect_count' => intval($short['redirect_count']),
             'post_id' => intval($post_id),
         ];
     }

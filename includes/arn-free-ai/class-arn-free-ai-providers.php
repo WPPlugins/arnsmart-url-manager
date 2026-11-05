@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- The site administrator explicitly chooses a direct provider with their own API key; the WordPress AI Client path is offered beside it and covers fewer providers.
 
-final class ARN_Free_AI_Providers {
+final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Shared ARN Free AI library: every ARN Free plugin bundles the same copy and only the newest one loads, so the name must be identical in all of them.
 
 	/**
 	 * Every supported provider. "image": yes = its models read images, no = text only,
@@ -227,7 +227,7 @@ final class ARN_Free_AI_Providers {
 	 */
 	public static function check_url( $url ) {
 		$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
-		$allow  = 'https' === $scheme || (bool) apply_filters( 'arn_free_ai_allow_insecure_endpoint', false, $url );
+		$allow  = 'https' === $scheme || (bool) apply_filters( 'arn_free_ai_allow_insecure_endpoint', false, $url ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared ARN Free AI library: the filter is the same for every ARN Free plugin that bundles it.
 
 		if ( '' === (string) $url || ! $allow || ! wp_http_validate_url( $url ) ) {
 			return new WP_Error( 'arn_free_ai_endpoint', __( 'The provider address must be a public HTTPS address.', 'arnsmart-url-manager' ) );
@@ -340,7 +340,7 @@ final class ARN_Free_AI_Providers {
 			if ( isset( $options['temperature'] ) ) {
 				$body['temperature'] = (float) $options['temperature'];
 			}
-			if ( 'off' === ( $options['reasoning'] ?? '' ) && in_array( $route['provider'], array( 'deepseek', 'kimi' ), true ) ) {
+			if ( 'off' === ( $options['reasoning'] ?? '' ) && self::can_disable_thinking( $route['provider'], $route['model'] ) ) {
 				$body['thinking'] = array( 'type' => 'disabled' );
 			}
 		}
@@ -349,6 +349,32 @@ final class ARN_Free_AI_Providers {
 			'headers' => $headers,
 			'body'    => $body,
 		);
+	}
+
+	/**
+	 * Whether the model takes "thinking": {"type": "disabled"}. DeepSeek: every current model.
+	 * Kimi: not the models that always think; kimi-k2.7-code answers "disabled" with an error, and
+	 * kimi-k2-thinking and the kimi-k3 family take no thinking field (platform.kimi.ai, Thinking Models).
+	 *
+	 * @param string $provider Provider id.
+	 * @param string $model    Model id.
+	 * @return bool
+	 */
+	private static function can_disable_thinking( $provider, $model ) {
+		if ( 'deepseek' === $provider ) {
+			return true;
+		}
+		if ( 'kimi' !== $provider ) {
+			return false;
+		}
+
+		foreach ( array( 'kimi-k2-thinking', 'kimi-k2.7-code', 'kimi-k3' ) as $always_thinking ) {
+			if ( 0 === strpos( strtolower( (string) $model ), $always_thinking ) ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**
@@ -410,7 +436,7 @@ final class ARN_Free_AI_Providers {
 
 		// A plugin with its own time budget (a job lock, a request limit) can ask for fewer retries.
 		$retries = min( 2, max( 0, (int) ( $options['retries'] ?? 2 ) ) );
-		$delays  = array_slice( array_values( (array) apply_filters( 'arn_free_ai_retry_delays', array( 2, 5 ) ) ), 0, $retries );
+		$delays  = array_slice( array_values( (array) apply_filters( 'arn_free_ai_retry_delays', array( 2, 5 ) ) ), 0, $retries ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared ARN Free AI library: the filter is the same for every ARN Free plugin that bundles it.
 
 		$response = wp_safe_remote_post( $url, $args );
 		foreach ( $delays as $wait ) {

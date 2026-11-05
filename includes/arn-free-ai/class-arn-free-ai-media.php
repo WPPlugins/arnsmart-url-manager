@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-final class ARN_Free_AI_Media {
+final class ARN_Free_AI_Media { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Shared ARN Free AI library: every ARN Free plugin bundles the same copy and only the newest one loads, so the name must be identical in all of them.
 
 	const MAX_BYTES = 4194304;
 

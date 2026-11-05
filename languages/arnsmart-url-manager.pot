@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: ARN Smart URL Manager 1.1.0\n"
+"Project-Id-Version: ARN Smart URL Manager 1.1.1\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -61,9 +61,6 @@ msgid "Removed %d orphan QR files."
 msgstr ""
 
 msgid "Rebuilt QR assets for %d shortlinks."
-msgstr ""
-
-msgid "No maintenance action was executed."
 msgstr ""
 
 msgid "Label and content are required."
@@ -1501,4 +1498,29 @@ msgid "Delete every ARN Free AI setting, saved key and usage row on this site."
 msgstr ""
 
 msgid "Delete all ARN Free AI data"
+msgstr ""
+
+msgid "QR maintenance is already running. Reload the page later to see the result."
+msgstr ""
+
+msgid "Short slug (optional)"
+msgstr ""
+
+msgid "Leave the short slug empty for a random 5-character slug."
+msgstr ""
+
+#. translators: %d: number of QR files checked so far.
+msgid "QR maintenance is running in the background: %d QR files checked so far. Reload this page to see the result."
+msgstr ""
+
+#. translators: %d: number of short links checked so far.
+msgid "QR maintenance is running in the background: %d short links checked so far. Reload this page to see the result."
+msgstr ""
+
+#. translators: 1: number of QR files checked, 2: date and time the maintenance finished.
+msgid "QR files checked: %1$d. Finished: %2$s."
+msgstr ""
+
+#. translators: 1: number of short links checked, 2: date and time the maintenance finished.
+msgid "Short links checked: %1$d. Finished: %2$s."
 msgstr ""

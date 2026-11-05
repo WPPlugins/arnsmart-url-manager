@@ -20,6 +20,8 @@ class Linkix_Redirects_Resolver {
         if (defined('REST_REQUEST') && REST_REQUEST) return;
         // Paths WordPress answers with 404 (a deleted page's old address) are redirected too.
         if (get_query_var('linkix_slug')) return;
+        // WordPress answers /favicon.ico and /robots.txt itself; they need no redirect lookup.
+        if (is_favicon() || is_robots()) return;
         $method = strtoupper(sanitize_text_field((string) Linkix_Security::server_value('REQUEST_METHOD', 'GET')));
         if (!in_array($method, ['GET','HEAD'], true)) return;
         $path = self::current_path();
@@ -50,13 +52,18 @@ class Linkix_Redirects_Resolver {
             ]);
         }
         nocache_headers();
-        $home_host = wp_parse_url(home_url(), PHP_URL_HOST);
+        // The status code the rule was saved with on the Redirects screen (301 or 302).
+        $status_code = ((int) ($redirect->redirect_code ?? 301) === 302) ? 302 : 301;
+        // A rule may point to another site: allow only this target's host. The target comes
+        // from the saved rule, never from the request, and passed validate_redirect_url() above.
         $target_host = wp_parse_url($target, PHP_URL_HOST);
-        if ($home_host && $target_host && strtolower($home_host) === strtolower($target_host)) {
-            wp_safe_redirect($target, 301, 'Linkix');
-        } else {
-            wp_safe_redirect($target, 301, 'Linkix');
+        if ($target_host) {
+            add_filter('allowed_redirect_hosts', static function ($hosts) use ($target_host) {
+                $hosts[] = strtolower((string) $target_host);
+                return array_values(array_unique(array_filter($hosts)));
+            });
         }
+        wp_safe_redirect($target, $status_code, 'Linkix');
         exit;
     }
 }
