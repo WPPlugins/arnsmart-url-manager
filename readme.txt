@@ -4,7 +4,7 @@ Tags: url, redirect, short link, qr code, link manager
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,6 +137,10 @@ If WordPress AI is chosen instead, the test request goes through the provider co
 
 == Changelog ==
 
+= 1.1.2 =
+* Fixed: on a site in a subdirectory (example.com/blog, or a subdirectory site of a multisite network), a redirect rule whose Source Path is entered relative to the site ("summer-sale" for example.com/blog/summer-sale) redirects; before, only the full path ("blog/summer-sale") matched. Rules saved with the full path keep working; when both exist for the same address, the relative one is used.
+* Changed: QR codes have the standard quiet zone of four modules around the code (was one), so printed codes scan reliably. The image keeps its size and the code inside is a little smaller. Codes created before the update keep the narrow border until they are drawn again: "Rebuild all QR" on the Short Links screen draws every code again.
+
 = 1.1.1 =
 * Fixed: redirect rules saved as "302 Temporary" answer with 302; before, every rule answered with 301.
 * Fixed: redirect rules saved as 302 in ARN Smart Linkix (Pro) stay 302 when the site uses ARN Smart URL Manager again.
@@ -226,6 +230,9 @@ If WordPress AI is chosen instead, the test request goes through the provider co
 - Initial release
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Redirects entered relative to a site in a subdirectory work. QR codes get the standard four-module quiet zone; Rebuild all QR on the Short Links screen redraws existing codes.
 
 = 1.1.1 =
 302 redirects and redirects to other websites work, bio page counters move to their own table, 404 entries are rate limited, and table checks no longer run on visitor requests.

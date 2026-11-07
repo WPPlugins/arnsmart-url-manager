@@ -9,6 +9,12 @@ if (!defined('ABSPATH')) exit;
  */
 class Linkix_Shortlinks_Qr_Engine {
 
+    /**
+     * Empty border around the code, in modules. The QR standard asks for 4; with less, scanners
+     * can miss a code printed next to other ink or on a coloured background.
+     */
+    const QUIET_ZONE = 4;
+
     // -------------------------------------------------------------------------
     // Settings
     // -------------------------------------------------------------------------
@@ -73,6 +79,12 @@ class Linkix_Shortlinks_Qr_Engine {
         return max(120, min(1200, (int) $size));
     }
 
+    /** Pixels per module that make the code and its quiet zone come out close to $size pixels. */
+    protected static function pixels_per_module(array $matrix, int $size): int {
+        $modules = count($matrix) + 2 * self::QUIET_ZONE;
+        return max(2, (int) round($size / $modules));
+    }
+
     /** "Default QR size" of Settings → QR & branding (512 px in this edition). */
     public static function default_size(): int {
         return self::normalized_size((int) (self::settings()['default_size'] ?? 512));
@@ -117,8 +129,6 @@ class Linkix_Shortlinks_Qr_Engine {
         $fg     = self::hex_to_int(self::settings()['foreground_color'] ?? '#111111', 0x111111);
         $bg_raw = self::settings()['background_color'] ?? '#ffffff';
         $bg     = ($bg_raw === 'transparent') ? 0xFFFFFF : self::hex_to_int($bg_raw, 0xFFFFFF);
-        $ppp    = max(2, (int) round($size / 29));
-        $margin = 1;
 
         $tmp = self::temp_file('linkix-qr-preview');
         if (!$tmp) {
@@ -126,8 +136,13 @@ class Linkix_Shortlinks_Qr_Engine {
         }
 
         try {
-            QRcode::png($text, $tmp, QR_ECLEVEL_M, $ppp, $margin, false, $bg, $fg);
-            $out = file_exists($tmp) ? (string) file_get_contents($tmp) : '';
+            // QRcode::text() returns the matrix rows; their count sets the pixels per module.
+            $tab = QRcode::text($text, false, QR_ECLEVEL_M);
+            $out = '';
+            if (is_array($tab) && $tab) {
+                QRimage::png($tab, $tmp, self::pixels_per_module($tab, $size), self::QUIET_ZONE, false, $bg, $fg);
+                $out = file_exists($tmp) ? (string) file_get_contents($tmp) : '';
+            }
         } catch (Throwable $e) {
             $out = '';
         }
