@@ -9,7 +9,7 @@
  * Domain Path: /languages
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires at least: 6.0
  * Requires PHP: 7.4
  *
@@ -26,7 +26,7 @@ $linkix_same_plugin = defined('LINKIX_FILE') && realpath((string) LINKIX_FILE) =
 // its files failed verification) it leaves the Linkix constants to this plugin, which keeps the
 // site's links working.
 if (defined('LINKIX_FILE') && !$linkix_same_plugin) return;
-if (!defined('LINKIX_VERSION')) define('LINKIX_VERSION', '1.1.2');
+if (!defined('LINKIX_VERSION')) define('LINKIX_VERSION', '1.1.3');
 if (!defined('LINKIX_FILE')) define('LINKIX_FILE', __FILE__);
 if (!defined('LINKIX_PATH')) define('LINKIX_PATH', plugin_dir_path(__FILE__));
 if (!defined('LINKIX_URL')) define('LINKIX_URL', plugin_dir_url(__FILE__));
