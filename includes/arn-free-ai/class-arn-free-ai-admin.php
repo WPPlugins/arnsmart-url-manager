@@ -12,6 +12,12 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 	const PAGE = 'arn-free-ai-settings';
 
 	/**
+	 * A pasted API key: printable ASCII without spaces, at most 1024 characters, with
+	 * surrounding white space allowed. The key is validated, never rewritten.
+	 */
+	const KEY_PATTERN = '/^\s*[\x21-\x7E]{0,1024}\s*$/D';
+
+	/**
 	 * Settings page hook suffix.
 	 *
 	 * @var string
@@ -124,8 +130,52 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 		self::require_manager();
 		check_admin_referer( 'arn_free_ai_save' );
 
-		$input    = isset( $_POST['arn_free_ai'] ) && is_array( $_POST['arn_free_ai'] ) ? wp_unslash( $_POST['arn_free_ai'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every field is validated in apply().
-		$revision = isset( $_POST['revision'] ) ? sanitize_text_field( wp_unslash( $_POST['revision'] ) ) : '';
+		if ( ! is_array( $_POST['arn_free_ai'] ?? null ) || ! is_string( $_POST['arn_free_ai']['engine'] ?? null ) ) {
+			self::back( 'arn_free_ai_input' );
+		}
+
+		$input = map_deep( wp_unslash( $_POST['arn_free_ai'] ), 'sanitize_text_field' );
+		$revision = isset( $_POST['revision'] ) && is_string( $_POST['revision'] ) ? sanitize_text_field( wp_unslash( $_POST['revision'] ) ) : '';
+
+		// API keys are validated instead: sanitize_text_field() would silently change a key (it removes "%41" and similar).
+		foreach ( array_keys( ARN_Free_AI_Providers::all() ) as $provider ) {
+			if ( ! isset( $_POST['arn_free_ai']['providers'][ $provider ]['key'] ) ) {
+				continue;
+			}
+
+			$key = filter_var(
+				wp_unslash( $_POST['arn_free_ai']['providers'][ $provider ]['key'] ),
+				FILTER_VALIDATE_REGEXP,
+				array( 'options' => array( 'regexp' => self::KEY_PATTERN ) )
+			);
+			if ( false === $key ) {
+				self::back( 'arn_free_ai_key_format' );
+			}
+
+			$input['providers'][ $provider ]['key'] = trim( $key );
+		}
+
+		if ( ! self::valid_form( $input ) ) {
+			self::back( 'arn_free_ai_input' );
+		}
+
+		// URL sanitization preserves the encoded path the provider expects.
+		if ( isset( $_POST['arn_free_ai']['providers']['compatible']['endpoint'] ) ) {
+			$entered_endpoint = filter_var(
+				wp_unslash( $_POST['arn_free_ai']['providers']['compatible']['endpoint'] ),
+				FILTER_VALIDATE_REGEXP,
+				array( 'options' => array( 'regexp' => '/^\s*[^\x00-\x1f\x7f<>]*\s*$/D' ) )
+			);
+			if ( false === $entered_endpoint ) {
+				self::back( 'arn_free_ai_endpoint' );
+			}
+			$entered_endpoint = trim( $entered_endpoint );
+			$endpoint = esc_url_raw( $entered_endpoint );
+			if ( '' === $endpoint && '' !== $entered_endpoint ) {
+				self::back( 'arn_free_ai_endpoint' );
+			}
+			$input['providers']['compatible']['endpoint'] = $endpoint;
+		}
 
 		$saved = ARN_Free_AI::update(
 			static function ( $settings ) use ( $input, $revision ) {
@@ -147,7 +197,7 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 		self::require_manager();
 		check_admin_referer( 'arn_free_ai_cleanup' );
 
-		$product  = isset( $_POST['product'] ) ? sanitize_key( wp_unslash( $_POST['product'] ) ) : '';
+		$product  = isset( $_POST['product'] ) && is_string( $_POST['product'] ) ? sanitize_key( wp_unslash( $_POST['product'] ) ) : '';
 		$products = ARN_Free_AI::products();
 		if ( ! isset( $products[ $product ] ) ) {
 			self::back( 'arn_free_ai_migration' );
@@ -167,7 +217,9 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 		self::require_manager();
 		check_admin_referer( 'arn_free_ai_delete_all' );
 
-		if ( empty( $_POST['confirm'] ) ) {
+		// Only the box's own value confirms; "0", an empty value or a list does not.
+		$confirm = isset( $_POST['confirm'] ) && is_string( $_POST['confirm'] ) ? filter_var( wp_unslash( $_POST['confirm'] ), FILTER_VALIDATE_REGEXP, array( 'options' => array( 'regexp' => '/^1$/D' ) ) ) : '';
+		if ( '1' !== $confirm ) {
 			self::back( 'arn_free_ai_confirm' );
 		}
 
@@ -182,6 +234,7 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 	 */
 	public static function ajax_test() {
 		self::require_ajax( 'arn_free_ai_test' );
+		self::require_text_fields( array( 'engine', 'provider', 'model', 'endpoint', 'key' ) );
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in require_ajax().
 		$draft = array(
@@ -189,9 +242,13 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 			'provider' => isset( $_POST['provider'] ) ? sanitize_key( wp_unslash( $_POST['provider'] ) ) : '',
 			'model'    => isset( $_POST['model'] ) ? sanitize_text_field( wp_unslash( $_POST['model'] ) ) : '',
 			'endpoint' => isset( $_POST['endpoint'] ) ? esc_url_raw( wp_unslash( $_POST['endpoint'] ) ) : '',
-			'key'      => isset( $_POST['key'] ) ? self::clean_key( wp_unslash( $_POST['key'] ) ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- API key: checked by clean_key(), used for one request, never stored or echoed here.
+			'key'      => isset( $_POST['key'] ) ? filter_var( wp_unslash( $_POST['key'] ), FILTER_VALIDATE_REGEXP, array( 'options' => array( 'regexp' => self::KEY_PATTERN ) ) ) : '',
 		);
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		if ( false === $draft['key'] ) {
+			self::key_format_error();
+		}
+		$draft['key'] = trim( $draft['key'] );
 
 		$started = microtime( true );
 		$result  = ARN_Free_AI::test( $draft );
@@ -223,12 +280,17 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 	 */
 	public static function ajax_models() {
 		self::require_ajax( 'arn_free_ai_models' );
+		self::require_text_fields( array( 'provider', 'key', 'endpoint' ) );
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in require_ajax().
 		$provider = isset( $_POST['provider'] ) ? sanitize_key( wp_unslash( $_POST['provider'] ) ) : '';
-		$key      = isset( $_POST['key'] ) ? self::clean_key( wp_unslash( $_POST['key'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- API key: checked by clean_key(), used for one request, never stored or echoed here.
+		$key      = isset( $_POST['key'] ) ? filter_var( wp_unslash( $_POST['key'] ), FILTER_VALIDATE_REGEXP, array( 'options' => array( 'regexp' => self::KEY_PATTERN ) ) ) : '';
 		$endpoint = isset( $_POST['endpoint'] ) ? esc_url_raw( wp_unslash( $_POST['endpoint'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		if ( false === $key ) {
+			self::key_format_error();
+		}
+		$key = trim( $key );
 
 		$settings       = ARN_Free_AI::settings();
 		$saved_endpoint = (string) ( $settings['providers'][ $provider ]['endpoint'] ?? '' );
@@ -265,6 +327,7 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 	 */
 	public static function ajax_remove_key() {
 		self::require_ajax( 'arn_free_ai_remove_key' );
+		self::require_text_fields( array( 'provider' ) );
 
 		$provider = isset( $_POST['provider'] ) ? sanitize_key( wp_unslash( $_POST['provider'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified in require_ajax().
 		if ( ! ARN_Free_AI_Providers::get( $provider ) ) {
@@ -317,6 +380,10 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 	 * @return array|WP_Error
 	 */
 	public static function apply( array $settings, array $input ) {
+		if ( ! self::valid_form( $input ) ) {
+			return new WP_Error( 'arn_free_ai_input', '' );
+		}
+
 		$all    = ARN_Free_AI_Providers::all();
 		$engine = sanitize_key( (string) ( $input['engine'] ?? '' ) );
 		if ( ! in_array( $engine, array( '', 'direct', 'wordpress' ), true ) ) {
@@ -342,17 +409,20 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 			if ( 'model' === $info['image'] ) {
 				$current['image_supported'] = ! empty( $posted['image_supported'] );
 			}
-			if ( 'compatible' === $id ) {
-				$endpoint = esc_url_raw( trim( (string) ( $posted['endpoint'] ?? '' ) ) );
-				if ( '' !== $endpoint && is_wp_error( ARN_Free_AI_Providers::check_url( $endpoint ) ) ) {
-					return new WP_Error( 'arn_free_ai_endpoint', '' );
-				}
-				$current['endpoint'] = $endpoint;
-			}
-
 			$key = self::clean_key( $posted['key'] ?? '' );
 			if ( '' !== trim( (string) ( $posted['key'] ?? '' ) ) && '' === $key ) {
 				return new WP_Error( 'arn_free_ai_key_format', '' );
+			}
+			if ( 'compatible' === $id ) {
+				$entered_endpoint = trim( (string) ( $posted['endpoint'] ?? '' ) );
+				$endpoint = esc_url_raw( $entered_endpoint );
+				if ( '' !== $entered_endpoint && ( '' === $endpoint || is_wp_error( ARN_Free_AI_Providers::check_url( $endpoint ) ) ) ) {
+					return new WP_Error( 'arn_free_ai_endpoint', '' );
+				}
+				if ( $endpoint !== ( $current['endpoint'] ?? '' ) && ! empty( $current['secret'] ) && '' === $key ) {
+					return new WP_Error( 'arn_free_ai_endpoint_key', '' );
+				}
+				$current['endpoint'] = $endpoint;
 			}
 			if ( '' !== $key ) {
 				$secret = ARN_Free_AI_Vault::encrypt( $key );
@@ -400,15 +470,76 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 	}
 
 	/**
+	 * Whether the posted form has the expected shape: single values where the screen
+	 * sends single values, and lists only for providers, prices, limits and plugins.
+	 *
+	 * @param array $input Posted values.
+	 * @return bool
+	 */
+	private static function valid_form( array $input ) {
+		foreach ( array( 'engine', 'text_provider', 'image_provider' ) as $field ) {
+			if ( isset( $input[ $field ] ) && ! is_scalar( $input[ $field ] ) ) {
+				return false;
+			}
+		}
+
+		foreach ( array( 'limits', 'products' ) as $group ) {
+			if ( isset( $input[ $group ] ) && ! self::scalar_list( $input[ $group ] ) ) {
+				return false;
+			}
+		}
+
+		foreach ( array( 'providers', 'prices' ) as $group ) {
+			if ( ! isset( $input[ $group ] ) ) {
+				continue;
+			}
+			if ( ! is_array( $input[ $group ] ) ) {
+				return false;
+			}
+			foreach ( $input[ $group ] as $row ) {
+				if ( ! self::scalar_list( $row ) ) {
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Whether a value is a list of single values.
+	 *
+	 * @param mixed $value Posted value.
+	 * @return bool
+	 */
+	private static function scalar_list( $value ) {
+		if ( ! is_array( $value ) ) {
+			return false;
+		}
+
+		foreach ( $value as $item ) {
+			if ( ! is_scalar( $item ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * A pasted API key, or an empty string when it has an unexpected form.
 	 *
 	 * @param mixed $value Raw value.
 	 * @return string
 	 */
 	private static function clean_key( $value ) {
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+
 		$value = trim( (string) $value );
 
-		return ( strlen( $value ) <= 1024 && ! preg_match( '/\s/', $value ) ) ? $value : '';
+		return 1 === preg_match( self::KEY_PATTERN, $value ) ? $value : '';
 	}
 
 	/**
@@ -451,6 +582,26 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 	}
 
 	/**
+	 * Stops an AJAX action when a field that must be one value arrives as a list.
+	 *
+	 * @param string[] $fields Posted field names.
+	 */
+	private static function require_text_fields( array $fields ) {
+		foreach ( $fields as $field ) {
+			if ( isset( $_POST[ $field ] ) && ! is_string( $_POST[ $field ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Called after require_ajax(); only the type is checked here.
+				wp_send_json_error( array( 'message' => __( 'The request contained unexpected values. Reload the page and try again.', 'arnsmart-url-manager' ) ), 400 );
+			}
+		}
+	}
+
+	/**
+	 * Stops an AJAX action when the typed API key has an unexpected form.
+	 */
+	private static function key_format_error() {
+		wp_send_json_error( array( 'message' => self::notice( 'arn_free_ai_key_format' )[1] ), 400 );
+	}
+
+	/**
 	 * Returns to the settings screen with one fixed notice.
 	 *
 	 * @param string $notice Notice code.
@@ -474,9 +625,11 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 			'arn_free_ai_stale'      => array( 'error', __( 'The settings were changed in another window. Nothing was saved; check the values below and save again.', 'arnsmart-url-manager' ) ),
 			'arn_free_ai_busy'       => array( 'error', __( 'The settings are being saved elsewhere. Try again in a moment.', 'arnsmart-url-manager' ) ),
 			'arn_free_ai_vault'      => array( 'error', __( 'This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing). Nothing was saved. You can put the key in wp-config.php instead.', 'arnsmart-url-manager' ) ),
-			'arn_free_ai_key_format' => array( 'error', __( 'An API key has an unexpected form (spaces or more than 1024 characters). Nothing was saved.', 'arnsmart-url-manager' ) ),
+			'arn_free_ai_key_format' => array( 'error', __( 'An API key has an unexpected form (spaces, characters other than letters, digits and symbols, or more than 1024 characters). Nothing was saved.', 'arnsmart-url-manager' ) ),
+			'arn_free_ai_input'      => array( 'error', __( 'The form contained unexpected values. Nothing was saved; reload the page and save again.', 'arnsmart-url-manager' ) ),
 			'arn_free_ai_endpoint'   => array( 'error', __( 'The compatible provider address must be a public HTTPS address. Nothing was saved.', 'arnsmart-url-manager' ) ),
 			'arn_free_ai_wordpress'  => array( 'error', __( 'WordPress AI needs WordPress 7.0 or later. Nothing was saved.', 'arnsmart-url-manager' ) ),
+			'arn_free_ai_endpoint_key' => array( 'error', __( 'Enter the API key again or remove the saved key before changing the compatible provider address. Nothing was saved.', 'arnsmart-url-manager' ) ),
 			'arn_free_ai_confirm'    => array( 'error', __( 'Tick the confirmation box to delete all ARN Free AI data.', 'arnsmart-url-manager' ) ),
 			'arn_free_ai_migration'  => array( 'error', __( 'The old AI settings could not be removed. Try again, or contact support.', 'arnsmart-url-manager' ) ),
 		);

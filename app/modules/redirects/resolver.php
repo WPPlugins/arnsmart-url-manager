@@ -9,10 +9,7 @@ class Linkix_Redirects_Resolver {
     protected static function current_path() {
         $request_uri = Linkix_Security::safe_request_uri();
         if ($request_uri === '') return '';
-        $path = wp_parse_url($request_uri, PHP_URL_PATH);
-        $path = trim((string) $path, '/');
-        $path = preg_replace('#/+#', '/', $path);
-        return strtolower((string) $path);
+        return Linkix_Security::redirect_path((string) wp_parse_url($request_uri, PHP_URL_PATH));
     }
 
     /**
@@ -21,8 +18,7 @@ class Linkix_Redirects_Resolver {
      * site: "summer-sale" is /blog/summer-sale. Returns '' for the home page itself.
      */
     protected static function site_relative_path($path) {
-        $home_path = trim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/');
-        $home_path = strtolower((string) preg_replace('#/+#', '/', $home_path));
+        $home_path = Linkix_Security::redirect_path((string) wp_parse_url(home_url('/'), PHP_URL_PATH));
         if ($home_path === '') {
             return $path;
         }
@@ -56,9 +52,22 @@ class Linkix_Redirects_Resolver {
         if (!$redirect || empty($redirect->target_url)) return;
         $target = (string) $redirect->target_url;
         $target = Linkix_Security::validate_redirect_url($target);
-        $target_path = trim((string) wp_parse_url($target, PHP_URL_PATH), '/');
-        $target_path = strtolower((string) preg_replace('#/+#', '/', $target_path));
-        if ($target === '' || $target_path === $path) return;
+        if ($target === '') return;
+        $target_path = Linkix_Security::redirect_path((string) wp_parse_url($target, PHP_URL_PATH));
+        $request_scheme = is_ssl() ? 'https' : 'http';
+        $request_origin = $request_scheme . '://' . Linkix_Security::server_value('HTTP_HOST');
+        $target_host = wp_parse_url($target, PHP_URL_HOST);
+        $target_scheme = strtolower((string) wp_parse_url($target, PHP_URL_SCHEME));
+        $request_port = wp_parse_url($request_origin, PHP_URL_PORT) ?: ('https' === $request_scheme ? 443 : 80);
+        $target_port = wp_parse_url($target, PHP_URL_PORT) ?: ('https' === $target_scheme ? 443 : 80);
+        if (
+            $target_path === $path
+            && $target_scheme === $request_scheme
+            && $target_port === $request_port
+            && strtolower((string) $target_host) === strtolower((string) wp_parse_url($request_origin, PHP_URL_HOST))
+        ) {
+            return;
+        }
         Linkix_Redirects_Repository::increment_hit($redirect->id);
         global $wpdb;
         $clicks = $wpdb->prefix . 'linkix_clicks';
@@ -82,7 +91,6 @@ class Linkix_Redirects_Resolver {
         $status_code = ((int) ($redirect->redirect_code ?? 301) === 302) ? 302 : 301;
         // A rule may point to another site: allow only this target's host. The target comes
         // from the saved rule, never from the request, and passed validate_redirect_url() above.
-        $target_host = wp_parse_url($target, PHP_URL_HOST);
         if ($target_host) {
             add_filter('allowed_redirect_hosts', static function ($hosts) use ($target_host) {
                 $hosts[] = strtolower((string) $target_host);

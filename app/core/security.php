@@ -28,8 +28,26 @@ class Linkix_Security {
 
     public static function safe_request_uri( $value = null ) {
         $value = null === $value ? self::server_value( 'REQUEST_URI' ) : $value;
-        $value = sanitize_text_field( (string) $value );
-        return substr( $value, 0, 2000 );
+        if ( ! is_string( $value ) ) {
+            return '';
+        }
+        $value = preg_replace( '/[[:cntrl:]]/', '', wp_strip_all_tags( $value ) );
+        return substr( (string) $value, 0, 2000 );
+    }
+
+    /** Normalize a redirect path, leaving encoded path separators encoded. */
+    public static function redirect_path( string $path ): string {
+        $path = self::safe_request_uri( $path );
+        $path = preg_replace_callback(
+            '/%[0-9a-f]{2}/i',
+            static function ( $match ) {
+                $byte = rawurldecode( $match[0] );
+                return ord( $byte ) >= 128 || preg_match( '/^[a-z0-9._~ -]$/iD', $byte ) ? $byte : strtolower( $match[0] );
+            },
+            $path
+        );
+        $path = preg_replace( '#/+#', '/', trim( (string) $path, '/' ) );
+        return strtolower( wp_check_invalid_utf8( (string) $path ) );
     }
 
     public static function safe_referrer( $value = null ) {

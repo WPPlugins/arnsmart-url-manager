@@ -167,12 +167,13 @@ class Linkix_Admin_Redirects_Page {
 
         if ($action === 'save') {
             $id = class_exists('Linkix_Admin_Request') ? absint( Linkix_Admin_Request::post('redirect_id', 0) ) : 0;
-            $source_path = class_exists('Linkix_Admin_Request') ? Linkix_Admin_Request::text('source_path', '') : '';
-            $target_url = esc_url_raw( class_exists('Linkix_Admin_Request') ? Linkix_Admin_Request::text('target_url', '') : '' );
+            // phpcs:disable WordPress.Security.NonceVerification.Missing -- The redirect write nonce was checked above.
+            $source_path = is_string($_POST['source_path'] ?? null) ? Linkix_Security::redirect_path(wp_unslash($_POST['source_path'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- redirect_path() sanitizes the path while preserving escapes.
+            $target_url = is_string($_POST['target_url'] ?? null) ? esc_url_raw(wp_unslash($_POST['target_url'])) : '';
+            // phpcs:enable WordPress.Security.NonceVerification.Missing
             $redirect_code = class_exists('Linkix_Admin_Request') ? Linkix_Admin_Request::text('redirect_code', '301') : '301';
 
-            $normalized_path = strtolower(trim((string) $source_path, '/'));
-            if ($normalized_path === '' || !in_array($redirect_code, ['301', '302'], true) || $target_url === '' || !wp_http_validate_url($target_url)) {
+            if ($source_path === '' || !in_array($redirect_code, ['301', '302'], true) || $target_url === '' || !wp_http_validate_url($target_url)) {
                 self::set_notice('error', __('Please provide a valid source path, target URL, and redirect type.', 'arnsmart-url-manager'));
                 wp_safe_redirect(admin_url('admin.php?page=linkix-redirects'));
                 exit;
@@ -180,7 +181,7 @@ class Linkix_Admin_Redirects_Page {
 
             $result = Linkix_Redirects_Repository::save([
                 'id' => $id,
-                'source_path' => $normalized_path,
+                'source_path' => $source_path,
                 'target_url' => $target_url,
                 'redirect_code' => $redirect_code,
                 'status' => 'active',

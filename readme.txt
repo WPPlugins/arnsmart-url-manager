@@ -4,7 +4,7 @@ Tags: url, redirect, short link, qr code, link manager
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,6 +137,10 @@ If WordPress AI is chosen instead, the test request goes through the provider co
 
 == Changelog ==
 
+= 1.1.4 =
+* Fixed external redirects with matching paths and percent-encoded source paths.
+* Updated the shared ARN Free AI module to 1.0.5.
+
 = 1.1.3 =
 * Changed: new Linkix logo in the admin header; its tagline reads "Smart Link Infrastructure for WordPress".
 
@@ -233,6 +237,9 @@ If WordPress AI is chosen instead, the test request goes through the provider co
 - Initial release
 
 == Upgrade Notice ==
+
+= 1.1.4 =
+The shared Settings > ARN Free AI screen sanitizes its form fields when they are read.
 
 = 1.1.3 =
 New admin header logo.
