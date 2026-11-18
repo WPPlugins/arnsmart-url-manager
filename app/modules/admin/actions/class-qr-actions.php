@@ -89,8 +89,9 @@ protected static function bulk_selected_rows() {
     }
 
 protected static function redirect_notice($message) {
+        Linkix_Admin_Request::flash_notice((string) $message);
         $url = add_query_arg(
-            ['page' => 'linkix-shortlinks', 'linkix_notice' => rawurlencode((string) $message)], 
+            ['page' => 'linkix-shortlinks'],
             admin_url('admin.php')
         );
         
@@ -215,7 +216,9 @@ public static function handle_custom_qr_save() {
         check_admin_referer('linkix_custom_qr_save');
         
         $label = sanitize_text_field((string) self::post_value('label', ''));
-        $content = Linkix_Security::safe_text_blob(self::post_value('content', ''), 4000);
+        // Read as typed (one unslash): post_value() ran it through sanitize_text_field(), which joined its lines.
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified above; safe_text_blob() sanitizes the QR content.
+        $content = Linkix_Security::safe_text_blob(isset($_POST['content']) && is_string($_POST['content']) ? wp_unslash($_POST['content']) : '', 4000);
         $size = Linkix_Security::normalize_size(self::post_value('size', 320), 320);
         $scan_text = sanitize_text_field((string) self::post_value('scan_text', ''));
         

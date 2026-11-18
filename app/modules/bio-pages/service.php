@@ -14,9 +14,15 @@ class Linkix_Bio_Pages_Service {
     }
 
     public static function update_settings(array $request) {
-        $next = [
+        // A form without the Bio route field (the Settings form has none) keeps the saved prefix.
+        if (!isset($request['bio_route_prefix']) || !is_string($request['bio_route_prefix'])) {
+            return self::settings();
+        }
+        // Settings of ARN Smart Linkix in the shared option stay as they are.
+        $saved = get_option('linkix_bio_settings', []);
+        $next = array_merge(is_array($saved) ? $saved : [], [
             'route_prefix' => sanitize_title((string)($request['bio_route_prefix'] ?? 'bio')) ?: 'bio',
-        ];
+        ]);
         update_option('linkix_bio_settings', $next, false);
         return $next;
     }
@@ -79,7 +85,9 @@ class Linkix_Bio_Pages_Service {
         if (!array_key_exists($key, $request)) return $default;
         $value = $request[$key];
         if (is_array($value)) return $default;
-        return wp_unslash((string)$value);
+        // The request readers unslash once (Linkix_Admin_Bio_Pages_Page::request_data()); a second
+        // wp_unslash() removed the backslashes of button and social labels.
+        return (string)$value;
     }
 
 

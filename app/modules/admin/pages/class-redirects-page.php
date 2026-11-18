@@ -4,6 +4,7 @@ if (!defined('ABSPATH')) {
 }
 
 class Linkix_Admin_Redirects_Page {
+    const PER_PAGE = 50;
     /**
      * Register redirect form handlers before admin page output starts.
      *
@@ -35,7 +36,12 @@ class Linkix_Admin_Redirects_Page {
 
         $edit_id = absint( class_exists('Linkix_Security') ? Linkix_Security::safe_get('redirect_id', 0) : 0 );
         $editing = $edit_id > 0 ? Linkix_Redirects_Repository::get($edit_id) : null;
-        $rows = Linkix_Redirects_Repository::recent(100);
+        // Every rule can be reached: the list is paged and searched on the server (it showed only the latest 100).
+        $search = sanitize_text_field(Linkix_Security::scalar(Linkix_Security::safe_get('s', '')));
+        $total = Linkix_Redirects_Repository::count_matching($search);
+        $total_pages = max(1, (int) ceil($total / self::PER_PAGE));
+        $paged = min(max(1, absint(Linkix_Security::safe_get('paged', 1))), $total_pages);
+        $rows = Linkix_Redirects_Repository::search($search, self::PER_PAGE, $paged);
         $summary = Linkix_Redirects_Repository::summary();
 
         Linkix_Admin_Layout::page_header(
@@ -91,6 +97,7 @@ class Linkix_Admin_Redirects_Page {
 
         echo '<div class="linkix-panel linkix-panel--spaced">';
         echo '<h2>' . esc_html__('Redirect Records', 'arnsmart-url-manager') . '</h2>';
+        Linkix_Admin_Layout::list_search('linkix-redirects', $search, __('Search source path or target…', 'arnsmart-url-manager'));
         if (!$rows) {
             echo '<p>' . esc_html__('No redirect records found yet.', 'arnsmart-url-manager') . '</p>';
         } else {
@@ -122,8 +129,8 @@ class Linkix_Admin_Redirects_Page {
                 echo '<a class="button button-secondary" href="' . esc_url(admin_url('admin.php?page=linkix-redirects&redirect_id=' . (int) $row->id)) . '">' . esc_html__('Edit', 'arnsmart-url-manager') . '</a> ';
                 echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="linkix-form-inline">';
                 echo '<input type="hidden" name="action" value="linkix_redirect_manage" />';
-                echo '<input type="hidden" name="linkix_confirm_delete" value="' . esc_attr(wp_create_nonce('linkix_confirm_delete')) . '" />';
-                wp_nonce_field('linkix_redirect_save', 'linkix_redirect_nonce');
+                // Delete takes a nonce bound to its row: the page's save nonce no longer deletes any rule.
+                wp_nonce_field('linkix_redirect_delete_' . (int) $row->id, 'linkix_redirect_nonce');
                 echo '<input type="hidden" name="linkix_redirect_action" value="delete" />';
                 echo '<input type="hidden" name="redirect_id" value="' . esc_attr((string) $row->id) . '" />';
                 echo '<button class="button button-link-delete" type="submit">' . esc_html__('Delete', 'arnsmart-url-manager') . '</button>';
@@ -132,6 +139,7 @@ class Linkix_Admin_Redirects_Page {
                 echo '</tr>';
             }
             echo '</tbody></table></div>';
+            Linkix_Admin_Layout::list_pagination('linkix-redirects', $search, $paged, $total_pages, $total);
         }
         echo '</div>';
 
@@ -145,18 +153,19 @@ class Linkix_Admin_Redirects_Page {
         if (!current_user_can('manage_options')) {
             return;
         }
-        $action = class_exists('Linkix_Admin_Request') ? Linkix_Admin_Request::key('linkix_redirect_action', '') : '';
+        // Only the exact button values run an action; Delete takes the nonce of its own row.
+        $action = Linkix_Security::allowed_action(Linkix_Security::safe_post('linkix_redirect_action', ''), ['save', 'delete'], '');
         if ($action === '') {
             return;
         }
-        check_admin_referer('linkix_redirect_save', 'linkix_redirect_nonce');
+        $id = absint(Linkix_Security::safe_post('redirect_id', 0));
+        check_admin_referer($action === 'delete' ? 'linkix_redirect_delete_' . $id : 'linkix_redirect_save', 'linkix_redirect_nonce');
 
         if (class_exists('Linkix_Schema')) {
             Linkix_Schema::maybe_install();
         }
 
         if ($action === 'delete') {
-            $id = class_exists('Linkix_Admin_Request') ? absint( Linkix_Admin_Request::post('redirect_id', 0) ) : 0;
             if ($id > 0) {
                 Linkix_Redirects_Repository::delete($id);
                 self::set_notice('success', __('Redirect deleted.', 'arnsmart-url-manager'));
@@ -166,14 +175,13 @@ class Linkix_Admin_Redirects_Page {
         }
 
         if ($action === 'save') {
-            $id = class_exists('Linkix_Admin_Request') ? absint( Linkix_Admin_Request::post('redirect_id', 0) ) : 0;
             // phpcs:disable WordPress.Security.NonceVerification.Missing -- The redirect write nonce was checked above.
             $source_path = is_string($_POST['source_path'] ?? null) ? Linkix_Security::redirect_path(wp_unslash($_POST['source_path'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- redirect_path() sanitizes the path while preserving escapes.
             $target_url = is_string($_POST['target_url'] ?? null) ? esc_url_raw(wp_unslash($_POST['target_url'])) : '';
             // phpcs:enable WordPress.Security.NonceVerification.Missing
             $redirect_code = class_exists('Linkix_Admin_Request') ? Linkix_Admin_Request::text('redirect_code', '301') : '301';
 
-            if ($source_path === '' || !in_array($redirect_code, ['301', '302'], true) || $target_url === '' || !wp_http_validate_url($target_url)) {
+            if ($source_path === '' || !in_array($redirect_code, ['301', '302'], true) || Linkix_Security::validate_redirect_url($target_url) === '') {
                 self::set_notice('error', __('Please provide a valid source path, target URL, and redirect type.', 'arnsmart-url-manager'));
                 wp_safe_redirect(admin_url('admin.php?page=linkix-redirects'));
                 exit;

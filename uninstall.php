@@ -36,8 +36,11 @@ $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
     delete_option('linkix_cleanup_delete_qr_files');
 
     if ($linkix_cleanup) {
-        // Drop plugin tables.
+        // Drop plugin tables. The list also holds the tables of ARN Smart Linkix: a site that moved
+        // between the two plugins shares one set of Linkix data, so "delete data" removes all of it.
         $linkix_tables = [
+            $wpdb->prefix . 'linkix_permalinks',
+            $wpdb->prefix . 'linkix_smart_app_links',
             $wpdb->prefix . 'linkix_shortlinks',
             $wpdb->prefix . 'linkix_redirects',
             $wpdb->prefix . 'linkix_clicks',
@@ -68,6 +71,16 @@ $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
             'linkix_url_health_last_scan',
             'linkix_bio_settings',
             'linkix_bio_pages',
+            // Options ARN Smart Linkix kept in the same database.
+            'linkix_redirect_codes_synced',
+            'linkix_rewrite_state',
+            'linkix_permalink_index',
+            'linkix_qr_template_layouts',
+            'linkix_qr_template_styles',
+            'linkix_canonical_settings',
+            'linkix_broken_link_last_scan',
+            'linkix_broken_link_scan_results',
+            'linkix_scan_job_broken_links',
         ];
         foreach ($linkix_options as $linkix_option) {
             delete_option($linkix_option);
@@ -86,7 +99,8 @@ $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
             WP_Filesystem();
 
             if (is_object($wp_filesystem)) {
-                foreach (['linkix-qr', 'linkix/qr'] as $linkix_upload_subdir) {
+                // linkix/fonts holds the Bio page fonts ARN Smart Linkix stored.
+                foreach (['linkix-qr', 'linkix/qr', 'linkix/fonts'] as $linkix_upload_subdir) {
                     $linkix_qr_dir = trailingslashit($linkix_uploads['basedir']) . $linkix_upload_subdir;
                     if (is_dir($linkix_qr_dir)) {
                         $wp_filesystem->rmdir($linkix_qr_dir, true);
@@ -112,8 +126,9 @@ $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
     return $linkix_cleanup;
 };
 
-// Sites that chose to delete their data.
+// Sites that chose to delete their data, and every site of the network.
 $linkix_cleaned_site_ids = [];
+$linkix_all_site_ids = [];
 
 if (is_multisite()) {
     // Every site of the network, in batches, each by its own cleanup choice.
@@ -121,6 +136,7 @@ if (is_multisite()) {
     do {
         $linkix_site_ids = get_sites(['fields' => 'ids', 'number' => 100, 'offset' => $linkix_offset]);
         foreach ($linkix_site_ids as $linkix_site_id) {
+            $linkix_all_site_ids[] = (int) $linkix_site_id;
             switch_to_blog((int) $linkix_site_id);
             if ($linkix_uninstall_site()) {
                 $linkix_cleaned_site_ids[] = (int) $linkix_site_id;
@@ -131,6 +147,36 @@ if (is_multisite()) {
     } while (100 === count($linkix_site_ids));
 } elseif ($linkix_uninstall_site()) {
     $linkix_cleaned_site_ids[] = get_current_blog_id();
+}
+
+// Tables of network sites deleted before this plugin added the Linkix tables to the ones WordPress
+// drops with a site (Linkix_Schema::drop_site_tables()), or while it was not loaded (active only on
+// single sites). They belong to no site, so they go whatever the sites chose, also when the deleted
+// site was the only one with the plugin. An ID that still has an options table is not a deleted site
+// (another WordPress with the same database and prefix) and keeps its tables. The tables of existing
+// sites follow each site's own choice above. The same check as Linkix_Schema::drop_deleted_sites_tables(),
+// written out: a Linkix_Schema loaded here may be the one of ARN Smart Linkix.
+if (is_multisite()) {
+    global $wpdb;
+    $linkix_leftover = '/^' . preg_quote($wpdb->base_prefix, '/') . '([0-9]+)_linkix_(permalinks|shortlinks|redirects|clicks|url_health|analytics_events|analytics_stats|smart_app_links|bio_stats)$/';
+    $linkix_like = $wpdb->esc_like($wpdb->base_prefix) . '%' . $wpdb->esc_like('_linkix_') . '%';
+    $linkix_site_gone = [];
+    foreach ((array) $wpdb->get_col($wpdb->prepare('SHOW TABLES LIKE %s', $linkix_like)) as $linkix_table) {
+        if (!preg_match($linkix_leftover, (string) $linkix_table, $linkix_match)) {
+            continue;
+        }
+        $linkix_gone_id = (int) $linkix_match[1];
+        if (!isset($linkix_site_gone[$linkix_gone_id])) {
+            $linkix_options_table = $wpdb->get_blog_prefix($linkix_gone_id) . 'options';
+            $linkix_site_gone[$linkix_gone_id] = $linkix_gone_id > 1
+                && !in_array($linkix_gone_id, $linkix_all_site_ids, true)
+                && $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $linkix_options_table)) !== $linkix_options_table;
+        }
+        if ($linkix_site_gone[$linkix_gone_id]) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- Leftover tables of deleted network sites, during uninstall.
+            $wpdb->query("DROP TABLE IF EXISTS `{$linkix_table}`");
+        }
+    }
 }
 
 // Shared ARN Free AI settings and usage of those sites. arn_free_ai_uninstall() visits the sites

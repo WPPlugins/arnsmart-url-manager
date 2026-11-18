@@ -170,7 +170,7 @@ class Linkix_Analytics_Repository {
 
         $table = self::event_table();
         $field = in_array($field, ['source_type', 'device_type', 'event_type'], true) ? $field : 'source_type';
-        $since = gmdate('Y-m-d H:i:s', time() - DAY_IN_SECONDS * max(1, (int) $days));
+        $since = wp_date('Y-m-d H:i:s', time() - DAY_IN_SECONDS * max(1, (int) $days));
 
         if ('device_type' === $field) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
@@ -211,7 +211,7 @@ class Linkix_Analytics_Repository {
         global $wpdb;
 
         $table = self::event_table();
-        $since = gmdate('Y-m-d H:i:s', time() - DAY_IN_SECONDS * max(1, (int) $days));
+        $since = wp_date('Y-m-d H:i:s', time() - DAY_IN_SECONDS * max(1, (int) $days));
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
         return $wpdb->get_results(
@@ -313,8 +313,9 @@ class Linkix_Analytics_Repository {
         );
     }
 
+    // Rows are written in the site's local time (current_time('mysql')), so the limits are local time too.
     private static function cutoff($days) {
-        return gmdate('Y-m-d H:i:s', time() - DAY_IN_SECONDS * max(1, (int) $days));
+        return wp_date('Y-m-d H:i:s', time() - DAY_IN_SECONDS * max(1, (int) $days));
     }
 
     /**

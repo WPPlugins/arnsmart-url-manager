@@ -11,19 +11,39 @@ class Linkix_Admin_Bio_Pages_Page {
      * Saves and deletes run on the screen's load hook, before any output, so the redirect
      * after a successful save or delete works.
      */
+    /**
+     * The Bio form for the save and the live preview, each field read once: post_array() runs every
+     * field through sanitize_text_field(), which joined the lines of the description and intro text.
+     * The multi-line fields keep their lines; buttons and socials are read as sent and parsed and
+     * sanitized line by line in Linkix_Bio_Pages_Service (unslashed once, so a "\" in a label stays).
+     */
+    public static function request_data(): array {
+        $post = class_exists('Linkix_Security') ? Linkix_Security::post_array() : [];
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Read only; the callers verify the nonce before anything is saved.
+        foreach (['description', 'intro_text'] as $key) {
+            if (isset($_POST[$key]) && is_string($_POST[$key])) {
+                $post[$key] = sanitize_textarea_field(wp_unslash($_POST[$key]));
+            }
+        }
+        foreach (['buttons_text', 'socials_text'] as $raw_key) {
+            if (isset($_POST[$raw_key]) && is_string($_POST[$raw_key])) {
+                $post[$raw_key] = wp_unslash($_POST[$raw_key]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in service layer.
+            }
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+        return $post;
+    }
+
     public static function handle_post() {
         if (!current_user_can('manage_options')) return;
 
-        $post = class_exists('Linkix_Security') ? Linkix_Security::post_array() : [];
-        if (empty($post['linkix_bio_action'])) return;
-        foreach (['buttons_text', 'socials_text'] as $raw_key) {
-            if (isset($_POST[$raw_key])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read only; the nonce is verified below before save/delete.
-                $post[$raw_key] = wp_unslash((string) $_POST[$raw_key]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in service layer.
-            }
-        }
-        check_admin_referer('linkix_bio_save', 'linkix_bio_nonce');
+        $post = self::request_data();
+        // Only the exact button values run an action; Delete takes the nonce of its own row.
+        $action = Linkix_Security::allowed_action($post['linkix_bio_action'] ?? '', ['save', 'delete'], '');
+        if ($action === '') return;
+        $id = absint($post['bio_id'] ?? 0);
+        check_admin_referer($action === 'delete' ? 'linkix_bio_delete_' . $id : 'linkix_bio_save', 'linkix_bio_nonce');
 
-        $action = sanitize_key((string)$post['linkix_bio_action']);
         if ($action === 'save') {
             $result = Linkix_Bio_Pages_Service::save($post);
             if (is_wp_error($result)) {
@@ -32,15 +52,16 @@ class Linkix_Admin_Bio_Pages_Page {
                 self::$submitted_data = $post;
                 return;
             }
-            $redirect = add_query_arg(['page' => 'linkix-bio-pages', 'bio_id' => (int) ($result['id'] ?? 0), 'linkix_notice' => rawurlencode((string) (!empty($post['bio_id']) ? __('Bio page updated.', 'arnsmart-url-manager') : __('Bio page saved.', 'arnsmart-url-manager')))], admin_url('admin.php'));
+            Linkix_Admin_Request::flash_notice(!empty($post['bio_id']) ? __('Bio page updated.', 'arnsmart-url-manager') : __('Bio page saved.', 'arnsmart-url-manager'));
+            $redirect = add_query_arg(['page' => 'linkix-bio-pages', 'bio_id' => (int) ($result['id'] ?? 0)], admin_url('admin.php'));
             wp_safe_redirect($redirect);
             exit;
         }
         if ($action === 'delete') {
-            $id = absint($post['bio_id'] ?? 0);
             if ($id > 0) {
                 Linkix_Bio_Pages_Service::delete($id);
-                $redirect = add_query_arg(['page' => 'linkix-bio-pages', 'linkix_notice' => rawurlencode((string) __('Bio page deleted.', 'arnsmart-url-manager'))], admin_url('admin.php'));
+                Linkix_Admin_Request::flash_notice(__('Bio page deleted.', 'arnsmart-url-manager'));
+                $redirect = add_query_arg(['page' => 'linkix-bio-pages'], admin_url('admin.php'));
                 wp_safe_redirect($redirect);
                 exit;
             }
@@ -148,9 +169,10 @@ class Linkix_Admin_Bio_Pages_Page {
         echo '<div class="linkix-bio-preview-actions">';
         echo '<a class="button button-secondary" target="_blank" href="' . esc_url($public_preview_url) . '">' . esc_html__('Open public preview', 'arnsmart-url-manager') . '</a>';
         echo '</div>';
-        if ($notice_message === '' && !empty($get['linkix_notice'])) {
-            $notice_type = 'success';
-            $notice_message = sanitize_text_field( rawurldecode( (string) ( isset( $_GET['linkix_notice'] ) ? wp_unslash( $_GET['linkix_notice'] ) : '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Display-only notice; sanitized immediately.
+        $flashed = $notice_message === '' ? Linkix_Admin_Request::take_notice() : null;
+        if ($flashed) {
+            $notice_type = $flashed['type'];
+            $notice_message = $flashed['message'];
         }
         if ($notice_message !== '') {
             echo '<div class="notice notice-' . esc_attr($notice_type === 'error' ? 'error' : 'success') . ' inline linkix-smart-inline-notice"><p>' . esc_html($notice_message) . '</p></div>';
@@ -266,7 +288,7 @@ X | https://x.com/arnsmart">' . esc_textarea($socials_text) . '</textarea><small
                     echo '<a class="button button-secondary" target="_blank" href="' . esc_url((string)$qr_preview['png_download']) . '">' . esc_html__('QR PNG', 'arnsmart-url-manager') . '</a>';
                 }
                 echo '<form method="post" class="linkix-smart-delete-form" data-confirm="' . esc_attr(__('Delete this Bio Page?', 'arnsmart-url-manager')) . '">';
-                wp_nonce_field('linkix_bio_save', 'linkix_bio_nonce');
+                wp_nonce_field('linkix_bio_delete_' . (int) $row['id'], 'linkix_bio_nonce');
                 echo '<input type="hidden" name="linkix_bio_action" value="delete" /><input type="hidden" name="bio_id" value="' . esc_attr((string)$row['id']) . '" />';
                 echo '<button type="submit" class="button-link-delete">' . esc_html__('Delete', 'arnsmart-url-manager') . '</button>';
                 echo '</form></div></article>';

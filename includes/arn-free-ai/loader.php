@@ -34,7 +34,7 @@ if ( ! function_exists( 'arn_free_ai_url' ) ) {
 	}
 }
 
-$GLOBALS['arn_free_ai_candidates'][ __DIR__ ] = '1.0.5'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Shared list of the bundled copies; the newest one is elected from it.
+$GLOBALS['arn_free_ai_candidates'][ __DIR__ ] = '1.0.6'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Shared list of the bundled copies; the newest one is elected from it.
 
 if ( empty( $GLOBALS['arn_free_ai_loader_hook'] ) ) {
 	$GLOBALS['arn_free_ai_loader_hook'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Shared flag: only the first bundled copy adds the election hook.

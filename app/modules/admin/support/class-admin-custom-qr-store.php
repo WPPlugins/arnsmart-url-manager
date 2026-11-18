@@ -55,7 +55,7 @@ public static function redirect($message = '') {
         $args = ['page' => 'linkix-qr-studio'];
         
         if ($message !== '') {
-            $args['linkix_notice'] = rawurlencode((string) $message);
+            Linkix_Admin_Request::flash_notice((string) $message);
         }
         
         wp_safe_redirect(add_query_arg($args, admin_url('admin.php')));

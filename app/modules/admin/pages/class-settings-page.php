@@ -37,11 +37,10 @@ class Linkix_Admin_Settings_Page {
         }
 
         $settings = get_option('linkix_settings', []);
+        $old_prefix = (string) ($settings['prefix'] ?? 's');
         $settings['prefix'] = sanitize_title(wp_unslash($post['prefix'] ?? 's')) ?: 's';
         $settings['qr_enabled'] = empty($post['qr_enabled']) ? 0 : 1;
         $settings['qr_auto_generate'] = empty($post['qr_auto_generate']) ? 0 : 1;
-        $settings['qr_default_size'] = 512;
-        $settings['qr_default_format'] = 'png';
         $settings['qr_foreground_color'] = sanitize_hex_color((string) wp_unslash($post['qr_foreground_color'] ?? '#6c63ff')) ?: '#6c63ff';
         $settings['qr_background_color'] = !empty($post['qr_background_transparent']) ? 'transparent' : (sanitize_hex_color((string) wp_unslash($post['qr_background_color'] ?? '#ffffff')) ?: '#ffffff');
         $settings['linkix_active_tab'] = $active_tab;
@@ -51,11 +50,11 @@ class Linkix_Admin_Settings_Page {
             Linkix_Module_Manager::save_from_request($post);
         }
 
+        // The QR size and format stay as they are: this edition always draws 512 px PNG files
+        // (Linkix_Shortlinks_Qr_Engine::default_size()), and ARN Smart Linkix keeps its own choice.
         $qr_payload = [
             'enabled'          => empty($post['qr_enabled']) ? 0 : 1,
             'auto_generate'    => empty($post['qr_auto_generate']) ? 0 : 1,
-            'default_size'     => 512,
-            'default_format'   => 'png',
             'foreground_color' => sanitize_hex_color((string) wp_unslash($post['qr_foreground_color'] ?? '#111111')) ?: '#111111',
             'background_color' => !empty($post['qr_background_transparent']) ? 'transparent' : (sanitize_hex_color((string) wp_unslash($post['qr_background_color'] ?? '#ffffff')) ?: '#ffffff'),
         ];
@@ -86,9 +85,17 @@ class Linkix_Admin_Settings_Page {
         update_option('linkix_cleanup_on_uninstall', empty($post['linkix_cleanup_on_uninstall']) ? 0 : 1, false);
         update_option('linkix_cleanup_delete_qr_files', empty($post['linkix_cleanup_delete_qr_files']) ? 0 : 1, false);
 
-        if (class_exists('Linkix_Shortlinks_Resolver')) Linkix_Shortlinks_Resolver::add_rewrite();
-        if (class_exists('Linkix_Bio_Pages_Resolver')) Linkix_Bio_Pages_Resolver::add_rewrite();
+        // The rules registered on this request carry the earlier prefixes and modules: they are replaced
+        // by the saved ones, so a switched-off module or an old prefix keeps no rule.
+        Linkix_Activator::remove_rewrites();
+        if (Linkix_Module_Manager::is_enabled('shortlinks')) Linkix_Shortlinks_Resolver::add_rewrite();
+        if (Linkix_Module_Manager::is_enabled('bio_pages')) Linkix_Bio_Pages_Resolver::add_rewrite();
         flush_rewrite_rules(false);
+        // The short link QR files encode the address with the prefix: after a change they are drawn again
+        // in the background, so previews and downloads no longer show the old, dead address.
+        if ($old_prefix !== $settings['prefix']) {
+            Linkix_Scan_Jobs::start(Linkix_Scan_Jobs::QR_MAINTENANCE, ['mode' => 'rebuild_all']);
+        }
 
         return $active_tab;
     }
@@ -215,7 +222,7 @@ class Linkix_Admin_Settings_Page {
         // Language
         echo '<div class="linkix-tab-panel ' . ($active_tab === 'settings-language' ? 'is-active' : '') . '" data-linkix-tab-panel="settings-language">';
         echo '<div class="linkix-settings-grid"><div class="linkix-settings-card linkix-settings-card--compact"><h2>' . esc_html__('Language', 'arnsmart-url-manager') . '</h2><div class="linkix-settings-card__grid">';
-        echo '<div class="linkix-settings-note"><p><strong>' . esc_html__('Text domain', 'arnsmart-url-manager') . ':</strong> arnsmart-url-manager</p><p>' . esc_html__('Language files are loaded automatically from the /languages directory.', 'arnsmart-url-manager') . '</p></div>';
+        echo '<div class="linkix-settings-note"><p><strong>' . esc_html__('Text domain', 'arnsmart-url-manager') . ':</strong> arnsmart-url-manager</p><p>' . esc_html__('Translations load automatically from wp-content/languages/plugins (WordPress.org language packs); on WordPress 6.7 or later the plugin\'s /languages folder is also used.', 'arnsmart-url-manager') . '</p></div>';
         echo '</div></div></div></div>';
 
         // Maintenance

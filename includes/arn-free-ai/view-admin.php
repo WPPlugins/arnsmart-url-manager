@@ -325,17 +325,17 @@ return static function ( $arn_free_ai_settings, $arn_free_ai_providers, $arn_fre
 				<?php endif; ?>
 			</section>
 
-			<section class="arn-free-ai__section">
+			<section class="arn-free-ai__section" data-arn-free-ai-usage>
 				<h2><?php esc_html_e( 'Usage and limits', 'arnsmart-url-manager' ); ?></h2>
 				<p class="description"><?php esc_html_e( 'Counted from every request the ARN Free plugins send. Token numbers come from the provider; when it reports none they are estimated from the text length. Cost is an estimate from the prices above; your provider bill is the final word.', 'arnsmart-url-manager' ); ?></p>
 				<div class="arn-free-ai__metrics">
-					<div><strong><?php echo esc_html( number_format_i18n( $arn_free_ai_month['requests'] ) ); ?></strong><span><?php esc_html_e( 'Requests this month', 'arnsmart-url-manager' ); ?></span></div>
-					<div><strong><?php echo esc_html( number_format_i18n( $arn_free_ai_month['input_tokens'] + $arn_free_ai_month['output_tokens'] ) ); ?></strong><span><?php esc_html_e( 'Tokens this month', 'arnsmart-url-manager' ); ?></span></div>
-					<div><strong><?php echo esc_html( $arn_free_ai_month['priced'] ? '≈' . $arn_free_ai_money( $arn_free_ai_month['cost'] ) : '—' ); ?></strong><span><?php esc_html_e( 'Cost this month', 'arnsmart-url-manager' ); ?></span></div>
-					<div><strong><?php echo esc_html( number_format_i18n( $arn_free_ai_month['failed'] ) ); ?></strong><span><?php esc_html_e( 'Failed this month', 'arnsmart-url-manager' ); ?></span></div>
+					<div><strong data-arn-free-ai-empty="<?php echo esc_attr( number_format_i18n( 0 ) ); ?>"><?php echo esc_html( number_format_i18n( $arn_free_ai_month['requests'] ) ); ?></strong><span><?php esc_html_e( 'Requests this month', 'arnsmart-url-manager' ); ?></span></div>
+					<div><strong data-arn-free-ai-empty="<?php echo esc_attr( number_format_i18n( 0 ) ); ?>"><?php echo esc_html( number_format_i18n( $arn_free_ai_month['input_tokens'] + $arn_free_ai_month['output_tokens'] ) ); ?></strong><span><?php esc_html_e( 'Tokens this month', 'arnsmart-url-manager' ); ?></span></div>
+					<div><strong data-arn-free-ai-empty="—"><?php echo esc_html( $arn_free_ai_month['priced'] ? '≈' . $arn_free_ai_money( $arn_free_ai_month['cost'] ) : '—' ); ?></strong><span><?php esc_html_e( 'Cost this month', 'arnsmart-url-manager' ); ?></span></div>
+					<div><strong data-arn-free-ai-empty="<?php echo esc_attr( number_format_i18n( 0 ) ); ?>"><?php echo esc_html( number_format_i18n( $arn_free_ai_month['failed'] ) ); ?></strong><span><?php esc_html_e( 'Failed this month', 'arnsmart-url-manager' ); ?></span></div>
 				</div>
 				<?php if ( $arn_free_ai_limit ) : ?>
-					<div class="notice notice-warning inline"><p><?php esc_html_e( 'The monthly limit is reached: AI requests are paused until next month (connection tests still work).', 'arnsmart-url-manager' ); ?></p></div>
+					<div class="notice notice-warning inline" data-arn-free-ai-usage-report><p><?php esc_html_e( 'The monthly limit is reached: AI requests are paused until next month (connection tests still work).', 'arnsmart-url-manager' ); ?></p></div>
 				<?php endif; ?>
 
 				<?php
@@ -377,7 +377,7 @@ return static function ( $arn_free_ai_settings, $arn_free_ai_providers, $arn_fre
 					);
 					?>
 					<?php if ( $arn_free_ai_rows ) : ?>
-						<details class="arn-free-ai__fold">
+						<details class="arn-free-ai__fold" data-arn-free-ai-usage-report>
 							<summary><?php echo esc_html( $arn_free_ai_set[0] ); ?></summary>
 							<?php $arn_free_ai_table( $arn_free_ai_rows, $arn_free_ai_set[1] ); ?>
 						</details>
@@ -393,7 +393,7 @@ return static function ( $arn_free_ai_settings, $arn_free_ai_providers, $arn_fre
 				);
 				?>
 				<?php if ( count( $arn_free_ai_months ) > 1 ) : ?>
-					<details class="arn-free-ai__fold">
+					<details class="arn-free-ai__fold" data-arn-free-ai-usage-report>
 						<summary><?php esc_html_e( 'Last 12 months', 'arnsmart-url-manager' ); ?></summary>
 						<?php
 						$arn_free_ai_table(

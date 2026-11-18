@@ -121,15 +121,43 @@
 		} else if ( 'remove_key' === action ) {
 			if ( window.confirm( config.text.removeKey ) ) {
 				send( 'remove_key', { provider: id }, holder, function ( data ) {
+					var badge = holder.querySelector( '[data-arn-free-ai-key-badge]' );
+					var source = 'constant' === data.source ? 'constant' : 'none';
+
 					form.querySelector( '[data-arn-free-ai-revision]' ).value = data.revision;
 					button.remove();
+					// The card says where the key comes from now (1.0.6): the wp-config.php constant, or no key.
+					if ( badge ) {
+						badge.textContent = config.text.keySource[ source ];
+						badge.className = 'arn-free-ai__badge arn-free-ai__badge--' + source;
+					}
 				} );
 			}
 		} else if ( 'clear_usage' === action ) {
 			if ( window.confirm( config.text.clearUsage ) ) {
-				send( 'clear_usage', {}, holder );
+				send( 'clear_usage', {}, holder, function () {
+					clearUsage( holder.closest( '[data-arn-free-ai-usage]' ) );
+				} );
 			}
 		}
+	}
+
+	/*
+	 * The totals and reports on the page were drawn from the deleted history (1.0.6): the totals go back to their empty
+	 * values and the reports are removed in place. Reloading the page would lose what is typed in the form and not yet
+	 * saved (an API key) and show the notice of an earlier save again.
+	 */
+	function clearUsage( section ) {
+		if ( ! section ) {
+			return;
+		}
+
+		section.querySelectorAll( '[data-arn-free-ai-empty]' ).forEach( function ( value ) {
+			value.textContent = value.getAttribute( 'data-arn-free-ai-empty' );
+		} );
+		section.querySelectorAll( '[data-arn-free-ai-usage-report]' ).forEach( function ( report ) {
+			report.remove();
+		} );
 	}
 
 	form.addEventListener( 'change', function ( event ) {

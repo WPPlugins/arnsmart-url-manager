@@ -5,7 +5,21 @@ class Linkix_Bio_Pages_Resolver {
     public static function init() {
         add_action('init', [__CLASS__, 'add_rewrite']);
         add_filter('query_vars', [__CLASS__, 'query_vars']);
+        add_filter('request', [__CLASS__, 'yield_to_wordpress']);
         add_action('template_redirect', [__CLASS__, 'maybe_resolve'], 1);
+    }
+
+    /**
+     * A path under the prefix that is no Bio page but a real WordPress address (a child page of a
+     * page named like the prefix) opens as WordPress would open it without this plugin.
+     */
+    public static function yield_to_wordpress($query_vars) {
+        $slug = sanitize_title(Linkix_Security::scalar($query_vars['linkix_bio_slug'] ?? ''));
+        if ($slug === '' || Linkix_Bio_Pages_Repository::get_by_slug($slug)) {
+            return $query_vars;
+        }
+        $wordpress = Linkix_Security::wordpress_query_vars((array) $query_vars);
+        return null === $wordpress ? $query_vars : $wordpress;
     }
 
     public static function add_rewrite() {
@@ -71,6 +85,39 @@ Choose where you want to go next.',
         self::render_bio($row, (bool) $ajax_mode);
     }
 
+    /**
+     * @font-face rules for the chosen Bio font family. The files ship in assets/fonts (SIL Open Font
+     * License 1.1, each family's license next to its files) and load from this site; no request goes
+     * to a font service. unicode-range lets the browser fetch the Latin Extended file only when the
+     * page uses those letters.
+     */
+    protected static function bundled_font_faces($font_key) {
+        $families = [
+            'inter' => ['Inter', ['100 900' => 'inter-%s-wght-normal.woff2']],
+            'roboto' => ['Roboto', ['100 900' => 'roboto-%s-wght-normal.woff2']],
+            'open sans' => ['Open Sans', ['300 800' => 'open-sans-%s-wght-normal.woff2']],
+            'lato' => ['Lato', ['400' => 'lato-%s-400-normal.woff2', '700' => 'lato-%s-700-normal.woff2', '900' => 'lato-%s-900-normal.woff2']],
+            'poppins' => ['Poppins', ['400' => 'poppins-%s-400-normal.woff2', '700' => 'poppins-%s-700-normal.woff2', '800' => 'poppins-%s-800-normal.woff2']],
+        ];
+        if (!isset($families[$font_key])) {
+            return '';
+        }
+        $subsets = [
+            'latin' => 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+            'latin-ext' => 'U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
+        ];
+        list($family, $faces) = $families[$font_key];
+        $css = '';
+        foreach ($faces as $weight => $pattern) {
+            foreach ($subsets as $subset => $range) {
+                $url = plugins_url('assets/fonts/' . sprintf($pattern, $subset), LINKIX_FILE);
+                $css .= '@font-face{font-family:"' . $family . '";font-style:normal;font-weight:' . $weight . ';font-display:swap;' .
+                    'src:url("' . esc_url_raw($url) . '") format("woff2");unicode-range:' . $range . ';}';
+            }
+        }
+        return $css;
+    }
+
     protected static function render_bio(array $row, $ajax_mode = false) {
         $primary = !empty($row['primary_color']) ? (string)$row['primary_color'] : '#6c63ff';
         $button = !empty($row['button_color']) ? (string)$row['button_color'] : $primary;
@@ -109,7 +156,7 @@ Choose where you want to go next.',
         $intro_size = max(11, min(32, absint($row['intro_font_size'] ?? 15)));
         $logo_width = max(56, min(220, absint($row['logo_width'] ?? 104)));
         $style_handle = 'linkix-bio-public';
-        $inline_css = ':root{' .
+        $inline_css = self::bundled_font_faces($font_key) . ':root{' .
             '--lx-primary:' . sanitize_hex_color($primary) . ';' .
             '--lx-button:' . sanitize_hex_color($button) . ';' .
             '--lx-text:' . sanitize_hex_color($text) . ';' .
@@ -123,7 +170,10 @@ Choose where you want to go next.',
         wp_register_style($style_handle, plugins_url('assets/css/bio-public.css', LINKIX_FILE), [], LINKIX_VERSION);
         wp_enqueue_style($style_handle);
         wp_add_inline_style($style_handle, $inline_css);
-        echo '<!doctype html><html ' . esc_attr(get_language_attributes()) . '><head><meta charset="' . esc_attr(get_bloginfo('charset')) . '"><meta name="viewport" content="width=device-width, initial-scale=1">';
+        // language_attributes() prints lang and dir already escaped; escaped again they were invalid and an RTL page was drawn left to right.
+        echo '<!doctype html><html ';
+        language_attributes();
+        echo '><head><meta charset="' . esc_attr(get_bloginfo('charset')) . '"><meta name="viewport" content="width=device-width, initial-scale=1">';
         echo '<title>' . esc_html((string)$row['title']) . '</title>';
         if ($ajax_mode) {
             $css_file = LINKIX_PATH . 'assets/css/bio-public.css';
@@ -132,9 +182,10 @@ Choose where you want to go next.',
             // wp_add_inline_style() cannot be used because wp_print_styles() is only
             // available during the normal WP request cycle, not inside an AJAX handler
             // that streams a full HTML document. The $css value is read from a
-            // plugin-controlled file and $inline_css is built entirely from
-            // sanitize_hex_color() / sanitize_text_field() values.
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS-only content; built from sanitized values and a read-only plugin asset file.
+            // plugin-controlled file; $inline_css holds the @font-face rules of the fixed
+            // bundled-font table (URLs through esc_url_raw(plugins_url())) followed by the
+            // :root variables built from sanitize_hex_color() / sanitize_text_field() values.
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS-only content; built from sanitized values, a fixed font table and a read-only plugin asset file.
             echo '<style>' . $css . $inline_css . '</style>';
         } else {
             wp_print_styles($style_handle);
@@ -201,7 +252,8 @@ Choose where you want to go next.',
     public static function maybe_resolve() {
         if (is_admin() || wp_doing_ajax() || wp_doing_cron()) return;
         if (defined('REST_REQUEST') && REST_REQUEST) return;
-        $preview = sanitize_key((string)get_query_var('linkix_preview'));
+        // Query variables sent as lists (?linkix_preview[]=) count as empty, without a PHP warning.
+        $preview = sanitize_key(Linkix_Security::scalar(get_query_var('linkix_preview')));
         $preview_type = sanitize_key((string) Linkix_Security::safe_get('preview_type', ''));
         if ($preview === 'bio' && $preview_type === 'bio') {
             $preview = $preview_type;
@@ -216,16 +268,20 @@ Choose where you want to go next.',
             }
             self::render_bio(self::preview_row('bio'));
         }
-        $slug = get_query_var('linkix_bio_slug');
-        if (!$slug) return;
-        $slug = sanitize_title((string)$slug);
+        $slug = sanitize_title(Linkix_Security::scalar(get_query_var('linkix_bio_slug')));
+        if ($slug === '') return;
         $row = Linkix_Bio_Pages_Repository::get_by_slug($slug);
         if (!$row) {
             global $wp_query; $wp_query->set_404(); status_header(404); nocache_headers(); return;
         }
-        $click_key = sanitize_text_field((string)get_query_var('linkix_bio_click'));
+        $click_key = sanitize_text_field(Linkix_Security::scalar(get_query_var('linkix_bio_click')));
         if ($click_key !== '') {
-            $to = self::click_target($row, $click_key, rawurldecode((string) Linkix_Security::safe_get('to', '')));
+            // PHP has decoded the link's "to" once, which gives the saved address back. It is read as an address:
+            // sanitize_text_field() and a second decode broke saved links with percent-encoded characters
+            // (spaces, non-Latin paths, WhatsApp ?text=). click_target() accepts only the page's saved links.
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public click link of a Bio page; nothing is saved from it.
+            $requested = isset($_GET['to']) && is_string($_GET['to']) ? esc_url_raw(wp_unslash($_GET['to'])) : '';
+            $to = self::click_target($row, $click_key, $requested);
             if ($to !== '') {
                 Linkix_Bio_Pages_Service::increment_click((int)$row['id']);
                 if (class_exists('Linkix_Analytics_Collector')) {

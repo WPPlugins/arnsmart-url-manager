@@ -17,6 +17,7 @@ class Linkix_Admin {
      * @return void
      */
     public static function init() {
+        add_action('admin_init', ['Linkix_Admin_Request', 'reject_malformed'], 0);
         Linkix_Admin_Assets::init();
         Linkix_Admin_Shortlinks_Page::init();
         Linkix_Admin_Redirects_Page::init();

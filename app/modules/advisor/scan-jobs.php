@@ -14,6 +14,7 @@ class Linkix_Scan_Jobs {
     // The admin request that starts QR maintenance runs its first step, at most this long.
     public const QR_FIRST_STEP_SECONDS = 2;
 
+    // Linkix_Bootstrap::boot() registers run_step() on this event by name, so the class loads only when a step runs.
     private const HOOK = 'linkix_scan_job_step';
     private const URL_HEALTH_LIMIT = 500;
     private const URL_HEALTH_CHUNK = 50;
@@ -24,9 +25,6 @@ class Linkix_Scan_Jobs {
     // A job whose state has not moved for this long is treated as abandoned and may be restarted.
     private const STALE_SECONDS = 10 * MINUTE_IN_SECONDS;
 
-    public static function init() {
-        add_action(self::HOOK, [__CLASS__, 'run_step'], 10, 1);
-    }
 
     public static function jobs() {
         return [self::URL_HEALTH, self::QR_MAINTENANCE];
@@ -149,15 +147,21 @@ class Linkix_Scan_Jobs {
         global $wpdb;
         $table = Linkix_Admin_Url_Health_Page::url_health_table();
         $finished = false;
+        // The posts are chosen on the first step and later steps go through that list, so a post added
+        // or deleted between steps neither shifts nor repeats the others (an offset into a list read
+        // again on every step did).
+        if (!isset($state['post_ids']) || !is_array($state['post_ids'])) {
+            $state['post_ids'] = Linkix_Advisor_Service::scan_post_ids(self::URL_HEALTH_LIMIT);
+        }
 
         while (!$finished && microtime(true) < $deadline) {
             $offset = (int) $state['offset'];
-            $chunk = min(self::URL_HEALTH_CHUNK, self::URL_HEALTH_LIMIT - $offset);
-            if ($chunk <= 0) {
+            $post_ids = array_slice($state['post_ids'], $offset, self::URL_HEALTH_CHUNK);
+            if (!$post_ids) {
                 $finished = true;
                 break;
             }
-            $rows = Linkix_Advisor_Service::scan_posts($chunk, $offset);
+            $rows = Linkix_Advisor_Service::scan_posts($post_ids);
             $now = current_time('mysql');
             foreach ($rows as $row) {
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -183,10 +187,9 @@ class Linkix_Scan_Jobs {
                     ['%d','%s','%s','%s','%s','%d','%s','%d','%s','%s','%s','%s','%d','%s','%s']
                 );
             }
-            $state['offset'] = $offset + $chunk;
+            $state['offset'] = $offset + count($post_ids);
             $state['processed'] = (int) $state['processed'] + count($rows);
-            // scan_posts returns one row per post, so a short chunk means there are no more posts.
-            $finished = count($rows) < $chunk || (int) $state['offset'] >= self::URL_HEALTH_LIMIT;
+            $finished = (int) $state['offset'] >= count($state['post_ids']);
         }
 
         if ($finished) {

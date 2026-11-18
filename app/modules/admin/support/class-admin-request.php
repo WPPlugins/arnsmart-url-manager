@@ -7,6 +7,28 @@ if (!defined('ABSPATH')) {
  * Sanitized admin request readers.
  */
 class Linkix_Admin_Request {
+    /** Fields of the plugin's forms that are lists: modules[...] and the selected short links. */
+    const LIST_FIELDS = ['modules', 'shortlink_ids'];
+
+    /**
+     * Runs on admin_init, before any of the plugin's screens, admin-post or AJAX handlers: a request
+     * with a field sent as an unexpected list is answered with 400, so nothing is written (a list
+     * prefix crashed the Settings save on PHP 8 and was saved as "array" elsewhere).
+     */
+    public static function reject_malformed(): void {
+        $page = Linkix_Security::safe_get('page', '');
+        $action = Linkix_Security::safe_request('action', '');
+        $is_linkix_page = is_string($page) && strpos($page, 'linkix') === 0;
+        $is_linkix_action = is_string($action) && strpos($action, 'linkix_') === 0;
+        if (!$is_linkix_page && !$is_linkix_action) {
+            return;
+        }
+        // phpcs:disable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only the shape of the request is checked (no value is used); the handlers verify their nonces.
+        Linkix_Security::reject_malformed_request(isset($_GET) && is_array($_GET) ? $_GET : [], self::LIST_FIELDS);
+        Linkix_Security::reject_malformed_request(isset($_POST) && is_array($_POST) ? $_POST : [], self::LIST_FIELDS);
+        // phpcs:enable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+    }
+
     public static function require_manage_options(): void {
         if (!current_user_can('manage_options')) {
             wp_die(esc_html__('You are not allowed to perform this action.', 'arnsmart-url-manager'));
@@ -19,6 +41,27 @@ class Linkix_Admin_Request {
         if ($nonce === '' || !wp_verify_nonce($nonce, $action)) {
             wp_die(esc_html__('Security check failed.', 'arnsmart-url-manager'));
         }
+    }
+
+    /**
+     * Keeps a notice for the current user's next screen of this plugin. Notice texts no longer travel
+     * in the address: a crafted link showed any text there as a success or error notice.
+     */
+    public static function flash_notice(string $message, string $type = 'success'): void {
+        set_transient('linkix_notice_' . get_current_user_id(), ['message' => $message, 'type' => $type === 'error' ? 'error' : 'success'], 5 * MINUTE_IN_SECONDS);
+    }
+
+    /**
+     * The notice kept by flash_notice(), once, as ['message' => …, 'type' => 'success'|'error'], or null.
+     */
+    public static function take_notice() {
+        $key = 'linkix_notice_' . get_current_user_id();
+        $notice = get_transient($key);
+        if (!is_array($notice) || !isset($notice['message'])) {
+            return null;
+        }
+        delete_transient($key);
+        return ['message' => (string) $notice['message'], 'type' => (string) ($notice['type'] ?? 'success')];
     }
 
     public static function post_id(): int {

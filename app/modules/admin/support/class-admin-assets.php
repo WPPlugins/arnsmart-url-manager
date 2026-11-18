@@ -38,14 +38,17 @@ private static function require_ajax_capability(): void {
         }
     }
 
-    public static function ajax_create_shortlink() { Linkix_Admin_Ajax_Controller::ajax_create_shortlink(); }
-    public static function ajax_regenerate_shortlink() { Linkix_Admin_Ajax_Controller::ajax_regenerate_shortlink(); }
-    public static function ajax_analyze_advisor() { Linkix_Admin_Ajax_Controller::ajax_analyze_advisor(); }
+    // Creating and regenerating a short link writes rows and QR files and changes a published address:
+    // like the Short Links screen, only administrators may do it (edit_post alone let any editor).
+    public static function ajax_create_shortlink() { self::require_ajax_capability(); Linkix_Admin_Ajax_Controller::ajax_create_shortlink(); }
+    public static function ajax_regenerate_shortlink() { self::require_ajax_capability(); Linkix_Admin_Ajax_Controller::ajax_regenerate_shortlink(); }
+    public static function ajax_analyze_advisor() { self::require_ajax_capability(); Linkix_Admin_Ajax_Controller::ajax_analyze_advisor(); }
     public static function ajax_bio_preview_html() {
         self::require_ajax_capability();
         check_ajax_referer('linkix_admin', 'nonce');
 
-        $request = class_exists('Linkix_Security') ? Linkix_Security::post_array() : $_POST;
+        // The same reader as the save: the preview showed buttons joined on one line before.
+        $request = Linkix_Admin_Bio_Pages_Page::request_data();
         $bio_id = absint($request['bio_id'] ?? 0);
         $base = $bio_id > 0 ? (array) Linkix_Bio_Pages_Repository::get($bio_id) : [];
         $row = Linkix_Bio_Pages_Service::hydrate_preview_request($request, $base);

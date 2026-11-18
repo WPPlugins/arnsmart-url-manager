@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
  * - preserves WordPress escaping and translation functions
  */
 class Linkix_Admin_Shortlinks_Page {
+    const PER_PAGE = 60;
 
     /**
      * Register early form handlers before the admin page starts rendering.
@@ -52,22 +53,26 @@ class Linkix_Admin_Shortlinks_Page {
             wp_die(esc_html__('You do not have permission to manage Linkix short links.', 'arnsmart-url-manager'));
         }
 
-        check_admin_referer('linkix_shortlink_manage', 'linkix_shortlink_nonce');
+        // Fields are read one by one: post_array() runs every field through sanitize_text_field(), which
+        // removed percent-encoded characters from the destination address. Only the exact button values
+        // run an action, and Delete takes the nonce of its own row.
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified by check_admin_referer() below, before anything is written.
+        $action = Linkix_Security::allowed_action(Linkix_Security::safe_post('linkix_shortlink_action', ''), ['save', 'delete'], '');
+        $shortlink_id = absint(Linkix_Security::safe_post('shortlink_id', 0));
+        check_admin_referer($action === 'delete' ? 'linkix_shortlink_delete_' . $shortlink_id : 'linkix_shortlink_manage', 'linkix_shortlink_nonce');
 
         if (class_exists('Linkix_Schema')) {
             Linkix_Schema::maybe_install();
         }
 
-        $post = class_exists('Linkix_Security') ? Linkix_Security::post_array() : wp_unslash($_POST); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below per field.
-        $action = sanitize_key((string) ($post['linkix_shortlink_action'] ?? ''));
         $notice = '';
         $error = '';
 
         if ($action === 'save') {
-            $shortlink_id = absint($post['shortlink_id'] ?? 0);
-            $slug = sanitize_text_field((string) ($post['slug'] ?? ''));
-            $target_url = esc_url_raw((string) ($post['target_url'] ?? ''));
-            $status = sanitize_key((string) ($post['status'] ?? 'active'));
+            // An encoded non-Latin slug is decoded first, so sanitize_text_field() keeps its letters.
+            $slug = isset($_POST['slug']) && is_string($_POST['slug']) ? sanitize_text_field(rawurldecode(wp_unslash($_POST['slug']))) : '';
+            $target_url = isset($_POST['target_url']) && is_string($_POST['target_url']) ? esc_url_raw(wp_unslash($_POST['target_url'])) : '';
+            $status = sanitize_key((string) Linkix_Security::safe_post('status', 'active'));
 
             if ($shortlink_id > 0) {
                 $result = Linkix_Shortlinks_Service::update_manual($shortlink_id, $slug, $target_url, $status);
@@ -81,49 +86,35 @@ class Linkix_Admin_Shortlinks_Page {
                 $notice = (string) ($shortlink_id > 0 ? __('Short link updated.', 'arnsmart-url-manager') : __('Short link created.', 'arnsmart-url-manager'));
             }
         } elseif ($action === 'delete') {
-            $shortlink_id = absint($post['shortlink_id'] ?? 0);
             if ($shortlink_id > 0) {
                 Linkix_Shortlinks_Service::delete_manual($shortlink_id);
                 $notice = (string) __('Short link deleted.', 'arnsmart-url-manager');
             }
         }
 
-        $args = ['page' => 'linkix-shortlinks'];
-        if ($notice !== '') {
-            $args['linkix_notice'] = rawurlencode($notice);
-        }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
         if ($error !== '') {
-            $args['linkix_error'] = rawurlencode($error);
+            Linkix_Admin_Request::flash_notice($error, 'error');
+        } elseif ($notice !== '') {
+            Linkix_Admin_Request::flash_notice($notice);
         }
 
-        wp_safe_redirect(add_query_arg($args, admin_url('admin.php')));
+        wp_safe_redirect(add_query_arg(['page' => 'linkix-shortlinks'], admin_url('admin.php')));
         exit;
     }
 
     public static function render() {
-        $rows = Linkix_Shortlinks_Repository::recent(120);
-        $active = 0;
-        $disabled = 0;
-        $hits = 0;
-        $last_hit = '';
-
-        foreach ($rows as $row) {
-            $hits += (int) $row->click_count;
-
-            if (($row->status ?? '') === 'active') {
-                $active++;
-            } else {
-                $disabled++;
-            }
-
-            $updated = (string) ($row->updated_at ?? $row->created_at ?? '');
-            if ($updated && ($last_hit === '' || strtotime($updated) > strtotime($last_hit))) {
-                $last_hit = $updated;
-            }
-        }
+        // Every short link can be reached: the list is paged and searched on the server, and the counts
+        // cover all links (the screen showed only the latest 120 and counted only those).
+        $search = sanitize_text_field(Linkix_Security::scalar(Linkix_Security::safe_get('s', '')));
+        $total = Linkix_Shortlinks_Repository::count_matching($search);
+        $total_pages = max(1, (int) ceil($total / self::PER_PAGE));
+        $paged = min(max(1, absint(Linkix_Security::safe_get('paged', 1))), $total_pages);
+        $rows = Linkix_Shortlinks_Repository::search($search, self::PER_PAGE, $paged);
+        $summary = Linkix_Shortlinks_Repository::summary();
 
         $size = class_exists('Linkix_Shortlinks_Qr_Engine')
-            ? (int) (Linkix_Shortlinks_Qr_Engine::settings()['default_size'] ?? 512)
+            ? Linkix_Shortlinks_Qr_Engine::default_size()
             : 240;
 
         $qrDashboard = class_exists('Linkix_Shortlinks_Qr_Engine')
@@ -141,10 +132,8 @@ class Linkix_Admin_Shortlinks_Page {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only GET params for UI display; no state changes.
         $get = [
             'shortlink_id'  => absint( Linkix_Security::safe_get( 'shortlink_id', 0 ) ),
-            // linkix_notice is set by wp_safe_redirect after rawurlencode(); decode before sanitizing.
-            'linkix_notice' => sanitize_text_field( rawurldecode( (string) ( isset( $_GET['linkix_notice'] ) ? wp_unslash( $_GET['linkix_notice'] ) : '' ) ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only display param; sanitized immediately after decode.
-            'linkix_error'  => (string) Linkix_Security::safe_get( 'linkix_error', '' ),
         ];
+        $flashed = Linkix_Admin_Request::take_notice();
         $edit_id = absint($get['shortlink_id'] ?? 0);
         $editing = $edit_id > 0 ? Linkix_Shortlinks_Repository::get($edit_id) : null;
 
@@ -155,10 +144,8 @@ class Linkix_Admin_Shortlinks_Page {
 
         if ($notice !== '') {
             echo '<div class="notice notice-' . esc_attr($notice_type === 'error' ? 'error' : 'success') . ' is-dismissible"><p>' . esc_html($notice) . '</p></div>';
-        } elseif (!empty($get['linkix_error'])) {
-            echo '<div class="notice notice-error is-dismissible"><p>' . esc_html(rawurldecode((string) $get['linkix_error'])) . '</p></div>';
-        } elseif (!empty($get['linkix_notice'])) {
-            echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $get['linkix_notice'] ) . '</p></div>';
+        } elseif ($flashed) {
+            echo '<div class="notice notice-' . esc_attr($flashed['type'] === 'error' ? 'error' : 'success') . ' is-dismissible"><p>' . esc_html($flashed['message']) . '</p></div>';
         }
         self::render_qr_maintenance_notice();
 
@@ -166,10 +153,10 @@ class Linkix_Admin_Shortlinks_Page {
         echo '<div class="linkix-shortlinks-summary">';
 
         Linkix_Admin_UI::render_cards([
-            __('Total Links', 'arnsmart-url-manager')    => count($rows),
-            __('Active', 'arnsmart-url-manager')         => $active,
-            __('Disabled', 'arnsmart-url-manager')       => $disabled,
-            __('Total Hits', 'arnsmart-url-manager')     => $hits,
+            __('Total Links', 'arnsmart-url-manager')    => $summary['total'],
+            __('Active', 'arnsmart-url-manager')         => $summary['active'],
+            __('Disabled', 'arnsmart-url-manager')       => $summary['disabled'],
+            __('Total Hits', 'arnsmart-url-manager')     => $summary['hits'],
             __('Total QR Codes', 'arnsmart-url-manager') => (int) $qrDashboard['total_qr_codes'],
             __('Missing QR', 'arnsmart-url-manager')     => (int) $qrDashboard['missing_qr'],
         ]);
@@ -180,6 +167,7 @@ class Linkix_Admin_Shortlinks_Page {
         echo '<div class="linkix-shortlinks-toolbar__left">';
         echo '<h2>' . esc_html__('Shortlink workspace', 'arnsmart-url-manager') . '</h2>';
         echo '<p>' . esc_html__('Bulk generate, regenerate, export PNG, and maintain QR assets from one screen.', 'arnsmart-url-manager') . '</p>';
+        Linkix_Admin_Layout::list_search('linkix-shortlinks', $search, __('Search all short links', 'arnsmart-url-manager'));
         echo '</div>';
 
         echo '<div class="linkix-shortlinks-toolbar__right">';
@@ -227,7 +215,7 @@ class Linkix_Admin_Shortlinks_Page {
         if ($editing) {
             echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="linkix-smart-delete-form" data-confirm="' . esc_attr(__('Delete this short link?', 'arnsmart-url-manager')) . '">';
             echo '<input type="hidden" name="action" value="linkix_shortlink_manage" />';
-            wp_nonce_field('linkix_shortlink_manage', 'linkix_shortlink_nonce');
+            wp_nonce_field('linkix_shortlink_delete_' . (int) $row_id, 'linkix_shortlink_nonce');
             echo '<input type="hidden" name="linkix_shortlink_action" value="delete" />';
             echo '<input type="hidden" name="shortlink_id" value="' . esc_attr((string) $row_id) . '" />';
             echo '<p><button type="submit" class="button-link-delete">' . esc_html__('Delete short link', 'arnsmart-url-manager') . '</button></p>';
@@ -282,6 +270,7 @@ class Linkix_Admin_Shortlinks_Page {
         }
 
         echo '</form>';
+        Linkix_Admin_Layout::list_pagination('linkix-shortlinks', $search, $paged, $total_pages, $total);
         echo '</div>';
         echo '</div>';
         echo '</div>';
@@ -296,6 +285,11 @@ class Linkix_Admin_Shortlinks_Page {
      */
     protected static function render_qr_maintenance_notice() {
         $job = Linkix_Scan_Jobs::state(Linkix_Scan_Jobs::QR_MAINTENANCE);
+        if ($job !== null && !Linkix_Scan_Jobs::is_running(Linkix_Scan_Jobs::QR_MAINTENANCE)) {
+            // A job that has not moved for ten minutes stopped (WP-Cron does not run, or a step was cut short).
+            echo '<div class="notice notice-warning inline"><p>' . esc_html__('The last background scan stopped before it finished. Run it again; if it stops again, check that WP-Cron runs on this site.', 'arnsmart-url-manager') . '</p></div>';
+            return;
+        }
         if ($job !== null) {
             if (($job['mode'] ?? '') === 'cleanup_orphans') {
                 /* translators: %d: number of QR files checked so far. */

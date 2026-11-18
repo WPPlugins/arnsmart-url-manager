@@ -37,13 +37,17 @@ class Linkix_Shortlinks_Service {
             return new WP_Error('invalid_target', __('Please enter a valid target URL.', 'arnsmart-url-manager'));
         }
         $status = $status === 'disabled' ? 'disabled' : 'active';
-        return Linkix_Shortlinks_Repository::create([
+        $row = Linkix_Shortlinks_Repository::create([
             'slug' => self::unique_slug($slug),
             'target_url' => $target_url,
             'status' => $status,
             'object_type' => (string) $object_type,
             'object_id' => $object_id ? (int) $object_id : null,
         ]);
+        if (!$row) {
+            return new WP_Error('create_failed', __('The short link could not be saved. Use a shorter slug and try again.', 'arnsmart-url-manager'));
+        }
+        return $row;
     }
 
     public static function update_manual($id, $slug, $target_url, $status = 'active') {
@@ -55,8 +59,12 @@ class Linkix_Shortlinks_Service {
         if ($target_url === '') {
             return new WP_Error('invalid_target', __('Please enter a valid target URL.', 'arnsmart-url-manager'));
         }
+        // An empty or unchanged Slug field keeps the link's address (and its printed QR codes);
+        // only create_manual() makes a random slug.
+        $slug = trim((string) $slug);
+        $slug = ($slug === '' || $slug === (string) $row->slug) ? (string) $row->slug : self::unique_slug($slug, (int) $id);
         $ok = Linkix_Shortlinks_Repository::update_row((int) $id, [
-            'slug' => self::unique_slug($slug, (int) $id),
+            'slug' => $slug,
             'target_url' => $target_url,
             'status' => $status === 'disabled' ? 'disabled' : 'active',
         ]);
@@ -87,15 +95,19 @@ class Linkix_Shortlinks_Service {
         return get_permalink($post_id);
     }
 
-    public static function resolve_target_for_row($row) {
-        if (!$row) return '';
-        if (!empty($row->object_id) && !empty($row->object_type)) {
-            $post = get_post((int) $row->object_id);
-            if ($post && $post->post_status === 'publish') {
-                return self::effective_target_for_post((int) $row->object_id);
-            }
-        }
-        return (string) ($row->target_url ?? '');
+    /**
+     * The address of the post a short link was made for, while the post is published; '' when the link
+     * follows no post. The object ID is read with its object type: the bridge link of a Smart App Link
+     * that ARN Smart Linkix left ('smart_app') or a manual link whose ID is also a post's ID never goes
+     * to that post.
+     */
+    public static function post_target_for_row($row) {
+        if (!$row || empty($row->object_id) || empty($row->object_type)) return '';
+        $object_type = (string) $row->object_type;
+        if (!post_type_exists($object_type)) return '';
+        $post = get_post((int) $row->object_id);
+        if (!$post || $post->post_type !== $object_type || $post->post_status !== 'publish') return '';
+        return (string) self::effective_target_for_post((int) $row->object_id);
     }
 
     public static function get_or_create_for_post($post_id) {

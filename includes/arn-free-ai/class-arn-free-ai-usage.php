@@ -412,6 +412,24 @@ final class ARN_Free_AI_Usage { // phpcs:ignore WordPress.NamingConventions.Pref
 	}
 
 	/**
+	 * Adds the ledger table of a site being deleted from a network to the tables WordPress drops with it (1.0.6).
+	 * Only while an ARN Free plugin is loaded in that request (network-active, or active on the main site); the table
+	 * of a plugin active only on the deleted sub-site stays.
+	 *
+	 * @param string[] $tables  Tables WordPress drops.
+	 * @param int      $site_id The site being deleted.
+	 * @return string[]
+	 */
+	public static function drop_tables( $tables, $site_id ) {
+		global $wpdb;
+
+		$tables   = (array) $tables;
+		$tables[] = $wpdb->get_blog_prefix( (int) $site_id ) . 'arn_free_ai_usage';
+
+		return $tables;
+	}
+
+	/**
 	 * An empty totals row.
 	 *
 	 * @return array

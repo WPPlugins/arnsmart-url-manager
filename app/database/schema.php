@@ -4,6 +4,8 @@ class Linkix_Schema {
     private const HEALTH_CHECK_INTERVAL = 6 * HOUR_IN_SECONDS;
     private const LOCK_OPTION = 'linkix_schema_lock';
     private const LOCK_TTL = MINUTE_IN_SECONDS;
+    // The Linkix tables of a site, after its prefix and "linkix_"; ARN Smart Linkix keeps the first two.
+    private const SITE_TABLE_NAMES = ['permalinks', 'smart_app_links', 'shortlinks', 'redirects', 'clicks', 'url_health', 'analytics_events', 'analytics_stats', 'bio_stats'];
     private static $checked_blogs = [];
 
     public static function install() {
@@ -141,6 +143,7 @@ class Linkix_Schema {
         // Bio page counts that earlier versions kept in the pages option move to their table.
         Linkix_Bio_Pages_Repository::migrate_option_counters();
         self::sync_pro_redirect_types();
+        self::encode_redirect_paths();
 
         add_option('linkix_settings', ['prefix' => 's']);
         add_option('linkix_analytics_settings', self::safe_defaults('Linkix_Analytics_Module', [
@@ -185,6 +188,35 @@ class Linkix_Schema {
         update_option('linkix_redirect_types_synced', 1, false);
     }
 
+    /**
+     * Source Paths that 1.1.4 and earlier stored with raw UTF-8 ("café") get the percent-encoded form
+     * Linkix_Security::redirect_path() stores now, the form a visitor's path is looked up in (by this
+     * plugin and by ARN Smart Linkix). Raw, the table's collation made "café" catch the page /cafe/.
+     * A path whose new form another rule already has stays as it is.
+     */
+    private static function encode_redirect_paths(): void {
+        global $wpdb;
+        $table = $wpdb->prefix . 'linkix_redirects';
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Data update of the plugin's own table during install.
+        $rows = $wpdb->get_results("SELECT id, source_path FROM {$table}");
+        foreach ((array) $rows as $row) {
+            $path = (string) $row->source_path;
+            if (!preg_match('/[\x80-\xff]/', $path)) {
+                continue;
+            }
+            $encoded = Linkix_Security::redirect_path($path);
+            if ($encoded === '' || $encoded === $path) {
+                continue;
+            }
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Data update of the plugin's own table during install.
+            $taken = $wpdb->get_var($wpdb->prepare("SELECT id FROM {$table} WHERE source_path=%s AND id<>%d LIMIT 1", $encoded, (int) $row->id));
+            if (!$taken) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Data update of the plugin's own table during install.
+                $wpdb->update($table, ['source_path' => $encoded], ['id' => (int) $row->id], ['%s'], ['%d']);
+            }
+        }
+    }
+
     public static function required_tables(): array {
         global $wpdb;
         $tables = [
@@ -206,6 +238,64 @@ class Linkix_Schema {
         }
 
         return $tables;
+    }
+
+    /**
+     * wpmu_drop_tables: a network site that is deleted takes its Linkix tables with it, this plugin's
+     * and those ARN Smart Linkix keeps in the same database. Left behind, they kept the site's click log
+     * and analytics events, and a new site that got the same ID took over its short links and redirects.
+     *
+     * @param string[] $tables  Tables WordPress drops with the site.
+     * @param int      $site_id ID of the deleted site.
+     */
+    public static function drop_site_tables($tables, $site_id): array {
+        global $wpdb;
+        $tables = (array) $tables;
+        $prefix = $wpdb->get_blog_prefix((int) $site_id);
+        foreach (self::SITE_TABLE_NAMES as $name) {
+            if (!in_array($prefix . 'linkix_' . $name, $tables, true)) {
+                $tables[] = $prefix . 'linkix_' . $name;
+            }
+        }
+        return $tables;
+    }
+
+    /**
+     * Linkix tables of network sites that no longer exist, this plugin's and ARN Smart Linkix's. A site
+     * is deleted from the network admin or WP-CLI in the main site's context, so where the plugin is
+     * active only on single sites it is not loaded then and drop_site_tables() does not run: the
+     * six-hourly table check of any site it runs on removes the tables. A table stays while its site ID
+     * is still in the network, or while that ID still has an options table (another WordPress with the
+     * same database and prefix).
+     */
+    public static function drop_deleted_sites_tables(): void {
+        global $wpdb;
+        if (!is_multisite()) {
+            return;
+        }
+        $pattern = '/^' . preg_quote($wpdb->base_prefix, '/') . '([0-9]+)_linkix_(' . implode('|', self::SITE_TABLE_NAMES) . ')$/';
+        $like = $wpdb->esc_like($wpdb->base_prefix) . '%' . $wpdb->esc_like('_linkix_') . '%';
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The live table list; runs only in the periodic table check.
+        $found = (array) $wpdb->get_col($wpdb->prepare('SHOW TABLES LIKE %s', $like));
+        $site_gone = [];
+        foreach ($found as $table) {
+            if (!preg_match($pattern, (string) $table, $match)) {
+                continue;
+            }
+            $site_id = (int) $match[1];
+            if (!isset($site_gone[$site_id])) {
+                $site_gone[$site_id] = $site_id > 1 && !get_site($site_id);
+                if ($site_gone[$site_id]) {
+                    $options_table = $wpdb->get_blog_prefix($site_id) . 'options';
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Whether the site's options table still exists; runs only in the periodic table check.
+                    $site_gone[$site_id] = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $options_table)) !== $options_table;
+                }
+            }
+            if ($site_gone[$site_id]) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- A Linkix table of a deleted network site; the name matched the pattern above.
+                $wpdb->query("DROP TABLE IF EXISTS `{$table}`");
+            }
+        }
     }
 
     public static function has_required_tables(): bool {
@@ -269,6 +359,9 @@ class Linkix_Schema {
             // install() has already stored the new version, so an older check time must not skip the retry.
             delete_option('linkix_schema_checked_at');
             update_option('linkix_schema_retry_at', time() + 10 * MINUTE_IN_SECONDS, false);
+        }
+        if (self::is_maintenance_request()) {
+            self::drop_deleted_sites_tables();
         }
         delete_option(self::LOCK_OPTION);
     }

@@ -124,9 +124,15 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 		}
 
 		$request  = self::payload( $info['kind'], $route, $key, $messages, $options );
-		$response = self::post( $url, $request['headers'], $request['body'], $options );
+		$attempts = 0;
+		$response = self::open(
+			$url,
+			static function () use ( $url, $request, $options, &$attempts ) {
+				return self::post( $url, $request['headers'], $request['body'], $options, $attempts );
+			}
+		);
 
-		return self::parse( $info['kind'], $route, $response );
+		return self::parse( $info['kind'], $route, $response, $attempts );
 	}
 
 	/**
@@ -143,16 +149,20 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 			return new WP_Error( 'arn_free_ai_setup', __( 'Choose a provider first.', 'arnsmart-url-manager' ) );
 		}
 
+		// The compatible list address comes from the endpoint, so the site's trust is asked for the chat-completions
+		// endpoint the administrator entered (typed in the form, or the saved one when the field is empty).
 		if ( 'compatible' === $provider ) {
 			if ( false === strpos( (string) $endpoint, '/chat/completions' ) ) {
 				return new WP_Error( 'arn_free_ai_endpoint', __( 'Enter the full chat-completions address first (it ends with /chat/completions).', 'arnsmart-url-manager' ) );
 			}
-			$url = str_replace( '/chat/completions', '/models', (string) $endpoint );
+			$url   = str_replace( '/chat/completions', '/models', (string) $endpoint );
+			$trust = (string) $endpoint;
 		} else {
-			$url = $info['models'];
+			$url   = $info['models'];
+			$trust = $url;
 		}
 
-		$checked = self::check_url( $url );
+		$checked = self::check_url( $url, $trust );
 		if ( is_wp_error( $checked ) ) {
 			return $checked;
 		}
@@ -168,14 +178,20 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 			$headers = array( 'Authorization' => 'Bearer ' . $key );
 		}
 
-		$response = wp_safe_remote_get(
+		$response = self::open(
 			$url,
-			array(
-				'timeout'             => 20,
-				'redirection'         => 0,
-				'limit_response_size' => 2 * 1024 * 1024,
-				'headers'             => $headers,
-			)
+			static function () use ( $url, $headers ) {
+				return wp_safe_remote_get(
+					$url,
+					array(
+						'timeout'             => 20,
+						'redirection'         => 0,
+						'limit_response_size' => 2 * 1024 * 1024,
+						'headers'             => $headers,
+					)
+				);
+			},
+			$trust
 		);
 		if ( is_wp_error( $response ) ) {
 			return new WP_Error( 'arn_free_ai_unreachable', __( 'The AI provider could not be reached.', 'arnsmart-url-manager' ) );
@@ -220,20 +236,80 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 	}
 
 	/**
-	 * A provider address must be public HTTPS (local HTTP only through the filter).
+	 * A provider address must be public HTTPS. An address the site trusts through the
+	 * arn_free_ai_allow_insecure_endpoint filter (a self-hosted model on this server or the
+	 * local network) may also use HTTP, a local address and another port. Load models asks
+	 * the filter for the chat-completions endpoint the administrator entered (in the form or
+	 * saved), not for the /models address it derives. WordPress itself refuses an IPv6 literal
+	 * host ([::1], [fd00::1]) before any filter, so a local model is reached by localhost or IPv4.
 	 *
-	 * @param string $url Address.
+	 * @param string $url   Address.
+	 * @param string $trust Address the filter is asked about; empty means $url.
 	 * @return true|WP_Error
 	 */
-	public static function check_url( $url ) {
+	public static function check_url( $url, $trust = '' ) {
 		$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
-		$allow  = 'https' === $scheme || (bool) apply_filters( 'arn_free_ai_allow_insecure_endpoint', false, $url ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared ARN Free AI library: the filter is the same for every ARN Free plugin that bundles it.
+		$valid  = '' !== (string) $url && ( 'https' === $scheme || self::trusted( '' !== (string) $trust ? $trust : $url ) ) && self::open(
+			$url,
+			static function () use ( $url ) {
+				return wp_http_validate_url( $url );
+			},
+			$trust
+		);
 
-		if ( '' === (string) $url || ! $allow || ! wp_http_validate_url( $url ) ) {
+		if ( ! $valid ) {
 			return new WP_Error( 'arn_free_ai_endpoint', __( 'The provider address must be a public HTTPS address.', 'arnsmart-url-manager' ) );
 		}
 
 		return true;
+	}
+
+	/**
+	 * Whether the site trusts this provider address as its own (insecure or local) endpoint.
+	 *
+	 * @param string $url Address.
+	 * @return bool
+	 */
+	private static function trusted( $url ) {
+		return (bool) apply_filters( 'arn_free_ai_allow_insecure_endpoint', false, $url ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared ARN Free AI library: the filter is the same for every ARN Free plugin that bundles it.
+	}
+
+	/**
+	 * Runs a check or a request for the address. For a trusted address WordPress' local
+	 * host and port checks are opened for that address alone, during this call only (1.0.6).
+	 *
+	 * @param string   $url   Address.
+	 * @param callable $run   The check or request.
+	 * @param string   $trust Address the filter is asked about; empty means $url.
+	 * @return mixed What $run returns.
+	 */
+	private static function open( $url, callable $run, $trust = '' ) {
+		if ( ! self::trusted( '' !== (string) $trust ? $trust : $url ) ) {
+			return $run();
+		}
+
+		$same = static function ( $requested ) use ( $url ) {
+			return strtolower( (string) $requested ) === strtolower( (string) $url );
+		};
+		$host = static function ( $external, $host, $requested ) use ( $same ) {
+			return $same( $requested ) ? true : $external;
+		};
+		$port = static function ( $ports, $host, $requested ) use ( $same, $url ) {
+			if ( $same( $requested ) && is_array( $ports ) ) {
+				$ports[] = (int) wp_parse_url( $url, PHP_URL_PORT );
+			}
+
+			return $ports;
+		};
+
+		add_filter( 'http_request_host_is_external', $host, 10, 3 );
+		add_filter( 'http_allowed_safe_ports', $port, 10, 3 );
+		try {
+			return $run();
+		} finally {
+			remove_filter( 'http_request_host_is_external', $host, 10 );
+			remove_filter( 'http_allowed_safe_ports', $port, 10 );
+		}
 	}
 
 	/**
@@ -337,7 +413,7 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 			if ( ! empty( $options['json'] ) ) {
 				$body['response_format'] = array( 'type' => 'json_object' );
 			}
-			if ( isset( $options['temperature'] ) ) {
+			if ( isset( $options['temperature'] ) && self::takes_temperature( $route['provider'], $route['model'] ) ) {
 				$body['temperature'] = (float) $options['temperature'];
 			}
 			if ( 'off' === ( $options['reasoning'] ?? '' ) && self::can_disable_thinking( $route['provider'], $route['model'] ) ) {
@@ -349,6 +425,19 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 			'headers' => $headers,
 			'body'    => $body,
 		);
+	}
+
+	/**
+	 * Whether the request may carry the product's temperature (1.0.6). OpenAI's reasoning models (the o series and
+	 * the GPT-5 family) refuse any temperature but their default with HTTP 400, so they get none; the model's
+	 * default works for every task.
+	 *
+	 * @param string $provider Provider id.
+	 * @param string $model    Model id.
+	 * @return bool
+	 */
+	private static function takes_temperature( $provider, $model ) {
+		return 'openai' !== $provider || ! preg_match( '/^(?:o[0-9]|gpt-5)/i', (string) $model );
 	}
 
 	/**
@@ -425,7 +514,7 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 	 * @param array  $options Request options.
 	 * @return array|WP_Error
 	 */
-	private static function post( $url, array $headers, array $body, array $options ) {
+	private static function post( $url, array $headers, array $body, array $options, &$attempts = 0 ) {
 		$args = array(
 			'timeout'             => min( 120, max( 5, (int) ( $options['timeout'] ?? 45 ) ) ),
 			'redirection'         => 0,
@@ -439,6 +528,7 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 		$delays  = array_slice( array_values( (array) apply_filters( 'arn_free_ai_retry_delays', array( 2, 5 ) ) ), 0, $retries ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared ARN Free AI library: the filter is the same for every ARN Free plugin that bundles it.
 
 		$response = wp_safe_remote_post( $url, $args );
+		$attempts = 1;
 		foreach ( $delays as $wait ) {
 			if ( is_wp_error( $response ) || ! in_array( (int) wp_remote_retrieve_response_code( $response ), array( 429, 500, 502, 503, 504 ), true ) ) {
 				break;
@@ -449,6 +539,7 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 				sleep( $wait );
 			}
 			$response = wp_safe_remote_post( $url, $args );
+			++$attempts;
 		}
 
 		return $response;
@@ -460,9 +551,10 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 	 * @param string         $kind     Provider kind.
 	 * @param array          $route    provider, model, endpoint.
 	 * @param array|WP_Error $response HTTP answer.
+	 * @param int            $attempts How many times the request was sent (1.0.6: the 429 and 5xx messages say it).
 	 * @return array|WP_Error
 	 */
-	private static function parse( $kind, array $route, $response ) {
+	private static function parse( $kind, array $route, $response, $attempts = 1 ) {
 		if ( is_wp_error( $response ) ) {
 			$message = $response->get_error_message();
 			if ( false !== stripos( $message, 'timed out' ) || false !== stripos( $message, 'cURL error 28' ) ) {
@@ -503,6 +595,17 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 			$input   = $usage['prompt_tokens'] ?? null;
 			$output  = $usage['completion_tokens'] ?? null;
 			$content = $data['choices'][0]['message']['content'] ?? '';
+			if ( is_array( $content ) ) {
+				// Some compatible providers (Mistral's reasoning models) send a list of chunks: keep the text
+				// chunks and skip the thinking ones, as for Gemini and Anthropic above (1.0.6).
+				$parts   = $content;
+				$content = '';
+				foreach ( $parts as $part ) {
+					if ( 'text' === ( $part['type'] ?? '' ) && is_string( $part['text'] ?? null ) ) {
+						$content .= $part['text'];
+					}
+				}
+			}
 			$finish  = empty( $data['choices'][0]['message']['refusal'] ) ? self::finish( 'openai', (string) ( $data['choices'][0]['finish_reason'] ?? '' ) ) : 'refusal';
 		}
 
@@ -513,12 +616,14 @@ final class ARN_Free_AI_Providers { // phpcs:ignore WordPress.NamingConventions.
 			'model'         => $route['model'],
 		);
 
+		$attempts = max( 1, (int) $attempts );
 		if ( 429 === $status ) {
-			return new WP_Error( 'arn_free_ai_rate_limit', __( 'The AI provider refused the request because of a rate limit or quota (HTTP 429). It was tried 3 times. Wait a minute, check the plan or quota in your provider account, or choose another model.', 'arnsmart-url-manager' ), $result );
+			/* translators: %d: how many times the request was sent. */
+			return new WP_Error( 'arn_free_ai_rate_limit', sprintf( _n( 'The AI provider refused the request because of a rate limit or quota (HTTP 429). It was tried %d time. Wait a minute, check the plan or quota in your provider account, or choose another model.', 'The AI provider refused the request because of a rate limit or quota (HTTP 429). It was tried %d times. Wait a minute, check the plan or quota in your provider account, or choose another model.', $attempts, 'arnsmart-url-manager' ), $attempts ), $result );
 		}
 		if ( in_array( $status, array( 500, 502, 503, 504 ), true ) ) {
-			/* translators: %d: HTTP status code. */
-			return new WP_Error( 'arn_free_ai_busy', sprintf( __( 'The AI provider is busy right now (HTTP %d). It was tried 3 times. Try again in a few minutes, or choose another model.', 'arnsmart-url-manager' ), $status ), $result );
+			/* translators: 1: HTTP status code, 2: how many times the request was sent. */
+			return new WP_Error( 'arn_free_ai_busy', sprintf( _n( 'The AI provider is busy right now (HTTP %1$d). It was tried %2$d time. Try again in a few minutes, or choose another model.', 'The AI provider is busy right now (HTTP %1$d). It was tried %2$d times. Try again in a few minutes, or choose another model.', $attempts, 'arnsmart-url-manager' ), $status, $attempts ), $result );
 		}
 		if ( $status < 200 || $status >= 300 ) {
 			return new WP_Error( 'arn_free_ai_provider', self::refusal_message( $status, $data ), $result );

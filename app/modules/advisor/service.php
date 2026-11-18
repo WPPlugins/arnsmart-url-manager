@@ -479,15 +479,36 @@ class Linkix_Advisor_Service {
         return ['level' => 'Info', 'hints' => array_slice(array_values(array_unique($hints)), 0, 5)];
     }
 
-    public static function scan_posts($limit = 100, $offset = 0) {
-        $posts = get_posts([
+    /**
+     * IDs of the posts URL Health checks, newest first, at most $limit.
+     *
+     * @return int[]
+     */
+    public static function scan_post_ids($limit = 100) {
+        return array_map('intval', get_posts([
             'post_type' => get_post_types(['public' => true], 'names'),
             'post_status' => ['publish','future','draft','pending','private'],
             'numberposts' => max(1, min(1000, (int)$limit)),
-            'offset' => max(0, (int)$offset),
-            // ID breaks ties between equal dates so consecutive chunks neither repeat nor skip posts.
+            // ID breaks ties between equal dates.
             'orderby' => ['date' => 'DESC', 'ID' => 'DESC'],
-        ]);
+            'fields' => 'ids',
+        ]));
+    }
+
+    /**
+     * URL Health rows of the given posts (scan_post_ids()), in that order; a post deleted or no longer public is skipped.
+     *
+     * @param int[] $post_ids
+     */
+    public static function scan_posts(array $post_ids) {
+        $post_ids = array_values(array_filter(array_map('intval', $post_ids)));
+        $posts = $post_ids ? get_posts([
+            'post__in' => $post_ids,
+            'post_type' => get_post_types(['public' => true], 'names'),
+            'post_status' => ['publish','future','draft','pending','private'],
+            'numberposts' => count($post_ids),
+            'orderby' => 'post__in',
+        ]) : [];
         $rows = [];
         foreach ($posts as $post) {
             $path = wp_parse_url((string) get_permalink($post->ID), PHP_URL_PATH);

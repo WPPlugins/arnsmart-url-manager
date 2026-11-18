@@ -9,9 +9,8 @@ if (!defined('ABSPATH')) {
 class Linkix_Admin_QR_Studio_Page {
 
 public static function render() {
-        $get = [
-            'linkix_notice' => sanitize_text_field((string) Linkix_Security::safe_get('linkix_notice', '')),
-        ];
+        $notice = Linkix_Admin_Request::take_notice();
+
         $items = array_values(Linkix_Admin_Custom_QR_Store::items());
         
         usort($items, static function($a, $b) {
@@ -29,8 +28,8 @@ public static function render() {
         );
         
         // Show notice if exists
-        if (!empty($get['linkix_notice'])) {
-            echo '<div class="notice notice-success is-dismissible"><p>' . esc_html((string) $get['linkix_notice']) . '</p></div>';
+        if ($notice) {
+            echo '<div class="notice notice-' . esc_attr($notice['type'] === 'error' ? 'error' : 'success') . ' is-dismissible"><p>' . esc_html($notice['message']) . '</p></div>';
         }
         
         Linkix_Admin_UI::render_cards([

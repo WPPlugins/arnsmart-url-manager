@@ -69,7 +69,9 @@ class Linkix_Shortlinks_Repository {
         global $wpdb;
 
         $now = current_time('mysql');
-        $wpdb->insert(
+        // A slug or address the columns cannot hold (too long, invalid characters) is not saved: the
+        // caller reports the failure instead of "Short link created.".
+        $inserted = $wpdb->insert(
             self::table(),
             [
                 'object_id'  => !empty($data['object_id']) ? (int) $data['object_id'] : null,
@@ -82,8 +84,11 @@ class Linkix_Shortlinks_Repository {
             ],
             ['%d', '%s', '%s', '%s', '%s', '%s', '%s']
         );
+        if (false === $inserted || (int) $wpdb->insert_id <= 0) {
+            return false;
+        }
 
-        $row = self::get_by_slug($data['slug']);
+        $row = self::get((int) $wpdb->insert_id);
         Linkix_Shortlinks_Qr_Engine::maybe_generate_for_shortlink($row);
 
         return $row;
@@ -179,6 +184,70 @@ class Linkix_Shortlinks_Repository {
         $table = self::table();
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
         return (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table}");
+    }
+
+    /**
+     * WHERE clause and values of the Short Links search: the slug or the destination contains the term.
+     *
+     * @return array{0:string,1:array<int,string>}
+     */
+    protected static function search_clause($term) {
+        global $wpdb;
+        $term = trim((string) $term);
+        if ($term === '') {
+            return ['', []];
+        }
+        $like = '%' . $wpdb->esc_like($term) . '%';
+        $slug_like = '%' . $wpdb->esc_like(sanitize_title($term)) . '%';
+        return [' WHERE (slug LIKE %s OR slug LIKE %s OR target_url LIKE %s)', [$like, $slug_like, $like]];
+    }
+
+    /**
+     * One page of short links, newest first, matching the search term ('' for all). The Short Links
+     * screen pages through every link instead of showing only the latest 120.
+     */
+    public static function search($term, $per_page, $page) {
+        global $wpdb;
+        $table = self::table();
+        list($where, $values) = self::search_clause($term);
+        $per_page = max(1, (int) $per_page);
+        $values[] = $per_page;
+        $values[] = max(0, ((int) $page - 1) * $per_page);
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where holds one %s placeholder per search value (search_clause()).
+        return $wpdb->get_results($wpdb->prepare("SELECT id, object_id, object_type, slug, target_url, status, expires_at, click_count, created_at, updated_at FROM {$table}{$where} ORDER BY id DESC LIMIT %d OFFSET %d", $values)) ?: [];
+    }
+
+    /**
+     * Number of short links matching the search term ('' for all).
+     */
+    public static function count_matching($term) {
+        global $wpdb;
+        $table = self::table();
+        list($where, $values) = self::search_clause($term);
+        if (!$values) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            return (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table}");
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $where holds one %s placeholder per search value (search_clause()).
+        return (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$table}{$where}", $values));
+    }
+
+    /**
+     * Counts of all short links for the Short Links screen, from one query.
+     *
+     * @return array{total:int,active:int,disabled:int,hits:int}
+     */
+    public static function summary() {
+        global $wpdb;
+        $table = self::table();
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $row = $wpdb->get_row($wpdb->prepare("SELECT COUNT(*) AS total, SUM(CASE WHEN status = %s THEN 1 ELSE 0 END) AS active, COALESCE(SUM(click_count), 0) AS hits FROM {$table}", 'active'), ARRAY_A);
+        $total = (int) ($row['total'] ?? 0);
+        $active = (int) ($row['active'] ?? 0);
+        return ['total' => $total, 'active' => $active, 'disabled' => $total - $active, 'hits' => (int) ($row['hits'] ?? 0)];
     }
 
     public static function recent($limit = 50) {

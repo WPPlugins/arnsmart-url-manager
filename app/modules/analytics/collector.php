@@ -25,7 +25,9 @@ class Linkix_Analytics_Collector {
     public static function log_event($event_type, array $args = []) {
         if (!self::enabled_for($event_type)) return;
         $settings = Linkix_Analytics_Module::settings();
-        $referrer = !empty($settings['collect_referrer_data']) ? (string) ($args['referrer'] ?? (Linkix_Security::safe_referrer())) : '';
+        // Kept only as far as the statistics need them: the referrer and the request without their
+        // query strings, the user agent only as the device type.
+        $referrer = !empty($settings['collect_referrer_data']) ? Linkix_Security::address_without_query((string) ($args['referrer'] ?? (Linkix_Security::safe_referrer()))) : '';
         $user_agent = !empty($settings['collect_device_data']) ? (string) (Linkix_Security::safe_user_agent()) : '';
         $ip = sanitize_text_field((string) Linkix_Security::server_value('REMOTE_ADDR', ''));
         $ip_hash = $ip !== '' ? hash('sha256', wp_salt('auth') . '|' . $ip) : '';
@@ -33,7 +35,7 @@ class Linkix_Analytics_Collector {
         $group_key = (string) ($args['group_key'] ?? ($args['path'] ?? ($args['request_uri'] ?? '')));
         if ($group_key === '') $group_key = $event_type;
         $created = current_time('mysql');
-        $request_uri = Linkix_Security::safe_request_uri($args['request_uri'] ?? null);
+        $request_uri = Linkix_Security::address_without_query(Linkix_Security::safe_request_uri($args['request_uri'] ?? null));
         $target_url = !empty($args['target_url']) ? Linkix_Security::validate_redirect_url((string) $args['target_url']) : '';
         $event = [
             'event_type' => $event_type,
@@ -49,7 +51,6 @@ class Linkix_Analytics_Collector {
             'source_type' => Linkix_Analytics_Source_Classifier::classify($referrer),
             'device_type' => Linkix_Analytics_Device_Detector::detect($user_agent),
             'ip_hash' => $ip_hash,
-            'user_agent' => $user_agent,
             'created_at' => $created,
             'is_unique' => false,
         ];
@@ -67,6 +68,18 @@ class Linkix_Analytics_Collector {
             Linkix_Analytics_Repository::insert_event($event);
         }
         Linkix_Analytics_Repository::update_stat($event);
+    }
+
+    /**
+     * Request and referrer of a row in the click log (short links, redirects): without query
+     * strings, and the referrer only while "Store referrer classification" is on.
+     */
+    public static function click_fields() {
+        $settings = Linkix_Analytics_Module::settings();
+        return [
+            'request_uri' => Linkix_Security::address_without_query(Linkix_Security::safe_request_uri()),
+            'referrer' => !empty($settings['collect_referrer_data']) ? Linkix_Security::address_without_query(Linkix_Security::safe_referrer()) : '',
+        ];
     }
 
     public static function maybe_log_unresolved() {

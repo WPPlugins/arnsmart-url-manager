@@ -87,7 +87,8 @@ class Linkix_Shortlinks_Qr_Engine {
 
     /** "Default QR size" of Settings → QR & branding (512 px in this edition). */
     public static function default_size(): int {
-        return self::normalized_size((int) (self::settings()['default_size'] ?? 512));
+        // Always 512 px in this edition: a stored size belongs to ARN Smart Linkix when the site used it.
+        return 512;
     }
 
     /** Build PNG file path and URL for a given slug and size. */
@@ -106,7 +107,7 @@ class Linkix_Shortlinks_Qr_Engine {
     // -------------------------------------------------------------------------
 
     public static function download_url(int $id, string $format = 'png', int $size = 0): string {
-        $size = $size > 0 ? $size : (int) (self::settings()['default_size'] ?? 512);
+        $size = $size > 0 ? $size : self::default_size();
         return wp_nonce_url(
             admin_url('admin-post.php?action=linkix_qr_download&shortlink_id=' . $id . '&size=' . $size),
             'linkix_qr_download_' . $id

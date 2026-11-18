@@ -38,6 +38,7 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 		add_action( 'wp_ajax_arn_free_ai_models', array( __CLASS__, 'ajax_models' ) );
 		add_action( 'wp_ajax_arn_free_ai_remove_key', array( __CLASS__, 'ajax_remove_key' ) );
 		add_action( 'wp_ajax_arn_free_ai_clear_usage', array( __CLASS__, 'ajax_clear_usage' ) );
+		add_filter( 'wpmu_drop_tables', array( 'ARN_Free_AI_Usage', 'drop_tables' ), 10, 2 );
 	}
 
 	/**
@@ -103,6 +104,10 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 					'failed'      => __( 'The request failed. Reload the page and try again.', 'arnsmart-url-manager' ),
 					'removeKey'   => __( 'Remove the saved key for this provider?', 'arnsmart-url-manager' ),
 					'clearUsage'  => __( 'Delete the whole AI usage history of this site?', 'arnsmart-url-manager' ),
+					'keySource'   => array(
+						'none'     => __( 'No key yet', 'arnsmart-url-manager' ),
+						'constant' => __( 'Key from wp-config.php', 'arnsmart-url-manager' ),
+					),
 					'modelsFound' => __( 'Pick a model from the list in the Model ID box.', 'arnsmart-url-manager' ),
 				),
 			)
@@ -223,7 +228,20 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 			self::back( 'arn_free_ai_confirm' );
 		}
 
-		delete_option( ARN_Free_AI::OPTION );
+		// Each plugin's migration record stays (1.0.6): a migration that finished, or that keeps the plugin's old key
+		// because of a key conflict, does not run again on the next admin screen, so it cannot bring the old key and
+		// route back right after the deletion. AI stays off until an administrator sets it up.
+		$deleted = ARN_Free_AI::update(
+			static function ( $settings ) {
+				return array_merge( ARN_Free_AI::defaults(), array( 'migrated' => (array) $settings['migrated'] ) );
+			}
+		);
+		if ( is_wp_error( $deleted ) ) {
+			self::back( $deleted->get_error_code() );
+		}
+		if ( ! $deleted['migrated'] ) {
+			delete_option( ARN_Free_AI::OPTION );
+		}
 		ARN_Free_AI_Usage::drop();
 		ARN_Free_AI::forget();
 		self::back( 'deleted' );
@@ -355,6 +373,7 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 			array(
 				'message'  => $message,
 				'revision' => $saved['revision'],
+				'source'   => ARN_Free_AI_Vault::key_source( $provider, $saved ),
 			)
 		);
 	}
@@ -419,8 +438,15 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 				if ( '' !== $entered_endpoint && ( '' === $endpoint || is_wp_error( ARN_Free_AI_Providers::check_url( $endpoint ) ) ) ) {
 					return new WP_Error( 'arn_free_ai_endpoint', '' );
 				}
-				if ( $endpoint !== ( $current['endpoint'] ?? '' ) && ! empty( $current['secret'] ) && '' === $key ) {
-					return new WP_Error( 'arn_free_ai_endpoint_key', '' );
+				if ( $endpoint !== ( $current['endpoint'] ?? '' ) ) {
+					// A key in wp-config.php goes only to the address it was saved with (1.0.6): while the constant is
+					// defined, a saved address is not changed from here, also when a key is typed (the constant wins).
+					if ( '' !== ( $current['endpoint'] ?? '' ) && 'constant' === ARN_Free_AI_Vault::key_source( $id, $settings ) ) {
+						return new WP_Error( 'arn_free_ai_endpoint_constant', '' );
+					}
+					if ( ! empty( $current['secret'] ) && '' === $key ) {
+						return new WP_Error( 'arn_free_ai_endpoint_key', '' );
+					}
 				}
 				$current['endpoint'] = $endpoint;
 			}
@@ -630,6 +656,8 @@ final class ARN_Free_AI_Admin { // phpcs:ignore WordPress.NamingConventions.Pref
 			'arn_free_ai_endpoint'   => array( 'error', __( 'The compatible provider address must be a public HTTPS address. Nothing was saved.', 'arnsmart-url-manager' ) ),
 			'arn_free_ai_wordpress'  => array( 'error', __( 'WordPress AI needs WordPress 7.0 or later. Nothing was saved.', 'arnsmart-url-manager' ) ),
 			'arn_free_ai_endpoint_key' => array( 'error', __( 'Enter the API key again or remove the saved key before changing the compatible provider address. Nothing was saved.', 'arnsmart-url-manager' ) ),
+			/* translators: %s: constant name. */
+			'arn_free_ai_endpoint_constant' => array( 'error', sprintf( __( 'The compatible provider key comes from wp-config.php (%s), so it is sent only to the saved address. To use another address, remove that line from wp-config.php, change the address, then add the key for the new address. Nothing was saved.', 'arnsmart-url-manager' ), ARN_Free_AI_Vault::constant_name( 'compatible' ) ) ),
 			'arn_free_ai_confirm'    => array( 'error', __( 'Tick the confirmation box to delete all ARN Free AI data.', 'arnsmart-url-manager' ) ),
 			'arn_free_ai_migration'  => array( 'error', __( 'The old AI settings could not be removed. Try again, or contact support.', 'arnsmart-url-manager' ) ),
 		);

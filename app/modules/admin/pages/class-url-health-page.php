@@ -128,7 +128,10 @@ public static function render() {
         }
 
         $job_state = Linkix_Scan_Jobs::state(Linkix_Scan_Jobs::URL_HEALTH);
-        if ($job_state !== null) {
+        if ($job_state !== null && !Linkix_Scan_Jobs::is_running(Linkix_Scan_Jobs::URL_HEALTH)) {
+            // A job that has not moved for ten minutes stopped (WP-Cron does not run, or a step was cut short).
+            echo '<div class="notice notice-warning inline"><p>' . esc_html__('The last background scan stopped before it finished. Run it again; if it stops again, check that WP-Cron runs on this site.', 'arnsmart-url-manager') . '</p></div>';
+        } elseif ($job_state !== null) {
             echo '<div class="notice notice-info inline"><p>' .
                  esc_html(sprintf(
                      /* translators: %d: number of URLs refreshed so far. */

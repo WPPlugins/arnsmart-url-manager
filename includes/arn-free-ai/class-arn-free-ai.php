@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Shared ARN Free AI library: every ARN Free plugin bundles the same copy and only the newest one loads, so the name must be identical in all of them.
 
-	const VERSION      = '1.0.5';
+	const VERSION      = '1.0.6';
 	const OPTION       = 'arn_free_ai_settings';
 	const TEST_PRODUCT = 'settings';
 	const MAX_MESSAGES = 50;
@@ -110,7 +110,7 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- A named lock cannot be cached.
-		$result = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $name, $timeout ) );
+		$result = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', self::lock_name( $name ), $timeout ) );
 
 		return null !== $result && '0' !== (string) $result && '' !== (string) $result;
 	}
@@ -124,7 +124,23 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- A named lock cannot be cached.
-		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $name ) );
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', self::lock_name( $name ) ) );
+	}
+
+	/**
+	 * The lock's name on the database server (1.0.6). MySQL lock names are shared by every database on the server,
+	 * so the name carries a hash of this site's database name and table prefix: other WordPress installations on the
+	 * same server do not wait for this one. At most 64 characters, MySQL's limit.
+	 *
+	 * @param string $name Lock name.
+	 * @return string
+	 */
+	private static function lock_name( $name ) {
+		global $wpdb;
+
+		$database = defined( 'DB_NAME' ) ? (string) DB_NAME : '';
+
+		return substr( (string) $name, 0, 47 ) . '_' . substr( md5( $database . '|' . $wpdb->base_prefix ), 0, 16 );
 	}
 
 	/**

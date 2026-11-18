@@ -1,112 +1,205 @@
 === ARN Smart URL Manager ===
 Contributors: arnsmart
-Tags: url, redirect, short link, qr code, link manager
+Tags: redirect, short links, qr code, link tracking, 301 redirect
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage, optimize, and track your links — all in one powerful URL management system for WordPress.
+Short links, 301 redirects and QR codes with click tracking and URL health checks - all managed from one dashboard in WordPress.
 
 == Description ==
 
-ARN Smart URL Manager is a modern, lightweight, and scalable URL management system built for WordPress.
+**ARN Smart URL Manager** is a free WordPress plugin that keeps all your links in one place: 301 and 302 redirects, short links on your own domain, 512 px PNG QR codes, a link-in-bio page and local click tracking - managed from one dashboard, with no external link service, no account and no license key.
 
-It goes beyond simple short links by providing a complete link workflow: creation, redirection, tracking, and URL review — all inside a clean and fast interface.
+Instead of scattering links across plugins, outside shortening services, QR generators and bio platforms, URL Manager keeps them on your own site: redirects and short links in a few fields, a QR code for every short link that keeps working when its destination changes, and click counts for each link. The URL Health scan checks your post and page URLs in the background for routing conflicts and duplicate risks.
 
-Whether you're managing campaigns, improving user experience, or building link-in-bio pages, this plugin gives you full control over your URLs.
+= ✨ Why URL Manager? =
 
----
+* **One plugin for your links** - redirects, short links, QR codes, a bio page, URL Health and analytics in one menu and one settings screen.
+* **Your own domain** - short links like `example.com/s/abc12/` and the bio page at `example.com/bio/your-name/`.
+* **Turn on only what you use** - any of the six modules can be switched off under Settings.
+* **Your data stays on your site** - links, QR files and click data stay in your WordPress database and uploads folder; no ARN server is contacted.
+* **Privacy-minded tracking** - no cookies, no stored IP addresses or full user agents; you choose what is collected and for how long.
+* **Ready for Pro, never forced** - ARN Smart Linkix Pro uses the same data; Free keeps working on its own.
 
-### 🚀 Core Features
+= 🔁 301 and 302 redirects =
 
-#### 🔗 Short Link Engine
-Create clean, trackable short URLs in seconds with a structured and scalable system.
+Send old, moved or deleted addresses to the right place under **ARN Smart Linkix → Redirects**.
 
-#### 🔁 Smart Redirect System
-Manage 301 and 302 redirects with precision and reliability.
+* **Simple rules:** a source path, a target URL on your site or another website, and **301 Permanent** or **302 Temporary**; edit or delete rules at any time.
+* **Pages that no longer exist:** a rule works even when WordPress has no page at the source path, such as a deleted page's old address.
+* **Subdirectory and non-Latin paths:** on a subdirectory site (example.com/blog) source paths can be relative to the site; accented and non-Latin paths are stored percent-encoded, so "café" and "cafe" stay separate rules.
+* **Overview and search:** redirect and hit totals, a hit counter per rule and search across source paths and targets.
 
-#### 📊 Lightweight Analytics
-Track clicks and link performance without external services — fully local and privacy-friendly.
+= 🔗 Short links on your own domain =
 
-#### 🛡️ URL Health Review
-Review the URLs of your posts and pages for routing conflicts, duplicate risks, readability, and title alignment. Scans run in the background in small steps, so large sites are not checked in one long request.
+Create clean, trackable short URLs under **ARN Smart Linkix → Short Links**.
 
-#### 📱 QR Code Generator
-Generate QR codes (PNG) for your short links and custom content in QR Studio. Requires the PHP GD extension.
+* **Custom or random slugs:** your own slug or a random 5-character one; set any short link Active or Disabled.
+* **Editable destinations:** change the target URL at any time - the short link and its QR code stay the same.
+* **Posts and pages:** use the **Create Short Link** action in the Posts, Pages and other content lists, or the **Linkix URL Panel** in the editor with Copy, Open and Regenerate buttons and a QR preview. A post's short link follows the post's current address while it is published.
+* **Your own prefix:** `/s/<slug>/` by default, changeable under Settings; with "Plain" permalinks, short links use query addresses (see FAQ).
+* **Safe routing:** a real page under the prefix (a child page of a page named "s") still opens, and a short link pointing to its own address answers 404 instead of looping.
+* **Workspace:** totals for links, active and disabled links, hits, QR codes and missing QR codes; search by slug, target or content type and filter by status.
 
-#### 🌐 Bio Page Builder
-Create simple and effective link-in-bio pages for social media profiles.
+= 📱 QR codes and QR Studio =
 
----
+Print-ready QR codes for short links and anything else.
 
-### ⚡ Why ARN Smart URL Manager?
+* **QR for every short link:** a 512 px PNG with the standard four-module quiet zone, on the short link card and in the editor panel, with a PNG download. It encodes the short link, so it survives destination changes.
+* **QR colors:** foreground and background under **Settings → QR & branding**.
+* **Automatic or on demand:** with "Generate QR output automatically when a shortlink exists" on, the QR is drawn right away; otherwise only downloads, bulk actions and maintenance tools draw it. Visitor requests never draw QR images.
+* **Bulk actions:** generate, regenerate or export the selected QR codes as PNG files in one ZIP archive.
+* **QR maintenance tools:** Missing QR scan, Regenerate missing QR, Cleanup orphan QR files and Rebuild all QR run in short background steps with progress.
+* **QR Studio:** standalone QR codes for a URL or plain text with a label and scan text, in a saved library to copy, download or delete - no short link needed.
+* **Local QR engine:** a bundled pure PHP engine draws QR codes on your server (PHP GD extension required) and stores them in your uploads folder.
 
-- Built for performance — lightweight and fast
-- Clean and modern admin interface
-- Works independently from WordPress permalinks
-- WordPress Multisite support with separate data for each site
-- No external services required
-- Includes Settings > ARN Free AI, the shared screen where ARN Free plugins that use AI get their provider, your own API key, model and usage limits; this plugin itself sends no AI requests
+= 📊 Click tracking and analytics =
 
----
+Local click statistics under **ARN Smart Linkix → Analytics**, without an outside analytics service.
 
-### 🔒 Privacy First
+* **Clicks and unique clicks:** total events, clicks and unique clicks (a visitor's first visit to the same link within 24 hours) for short links and redirects.
+* **Top links:** the most used short links and redirects with hits, unique hits, last hit, source and device.
+* **Breakdowns and trend:** recent activity, source and device breakdowns and the last 14 days.
+* **Unresolved requests:** 404 visitor requests are counted, without crawlers and at most 30 entries per visitor every 10 minutes, so random addresses cannot fill the tables.
+* **You decide what is collected:** switches for short link hits, redirect hits, unresolved requests, referrer classification, device classification and raw event logs, plus raw log retention (90 days by default, at least 7). Per-link click totals survive log cleanup.
 
-- No external tracking
-- No API connections of its own; only the optional "Test connection" and "Load models" buttons of the shared Settings > ARN Free AI screen contact an AI provider, when an administrator clicks them (see External services)
-- All analytics stored locally in your WordPress database
+= 🌐 Link-in-bio page =
 
----
+Build one public link-in-bio page for your social profiles under **ARN Smart Linkix → Bio Pages**.
 
-### ⭐ Pro Version
+* **Identity:** title, slug, description, intro text and an image or logo from the Media Library; the page opens at `/bio/<slug>/`.
+* **Buttons and social links:** one per line (`Label | URL`, `Platform | URL`); a click goes only to a link saved on that page.
+* **Visual settings:** primary, button and text colors, a solid, gradient or custom CSS background, title, description and intro font sizes, logo width and an effect (Fade, Side fade, Up fade, Glow or Heart).
+* **Local fonts:** System, Inter, Roboto, Open Sans, Lato or Poppins, bundled with the plugin; no request goes to a font service.
+* **Preview, QR and counters:** a live phone-style preview, a QR code of the page address with a PNG download, and view and click counters. Right-to-left sites draw the page right to left.
 
-ARN Smart Linkix is the Pro version, available on arnsmart.com. It uses the same data, so your links, redirects, QR settings, and analytics stay in place when you switch. It adds, among others:
+= 🛡️ URL Health and Smart URL Advisor =
 
-- Custom permalinks and canonical safety tools
-- Smart App Links with device-based app and store routing
-- Branded QR tools with SVG output
-- Broken link checks for redirects
-- Advanced analytics and reporting
+Review your post and page URLs for routing conflicts, duplicate risks, readability and title alignment under **ARN Smart Linkix → URL Health**.
 
-The free version works on its own and does not require the Pro version or a license.
+* **Background scan:** WP-Cron checks the latest 500 posts, pages and other public content in steps of 50, never in one long request.
+* **Routing safety:** flags paths that touch a reserved WordPress or system route or are already an active redirect source.
+* **Duplicate candidates:** content URLs very close to another path family.
+* **Readability and alignment:** scores slug length, path depth and repeated terms and checks how closely the URL matches the title; commercial product URLs may stay descriptive.
+* **Filters:** content type, risk (Low, Medium, High), readability and issue (hard conflict, duplicate candidate, long but valid, weak alignment).
+* **Smart URL Advisor in the editor:** a suggested path, readability score and title alignment for the post you are editing.
 
-Learn more: https://arnsmart.com
+= ⚙️ Dashboard and settings =
 
----
+* **Dashboard:** totals for short links, redirects and QR Studio items, QR and routing status, the latest short links, recent redirects and quick actions.
+* **Module control:** switch Short Links, Redirects, URL Health, Analytics, QR Studio and Bio Pages on or off; a module that is off leaves the menu.
+* **Settings tabs:** General (short link prefix and modules), QR & branding, Analytics, Language and Maintenance (uninstall cleanup).
+
+= 🤝 WordPress, Multisite and ARN Free AI =
+
+* **WordPress Multisite:** network activation sets up every site; each site keeps its own links, redirects and analytics (see FAQ).
+* **Translations:** text domain `arnsmart-url-manager`; translations load from WordPress.org language packs.
+* **ARN Free AI:** includes **Settings → ARN Free AI**, the shared screen where ARN Free plugins that use AI get their provider, your own API key, model and usage limits. URL Manager itself sends no AI requests.
+
+= 🔒 Privacy, performance and your data =
+
+* No external tracking or cookies; analytics are stored locally in your WordPress database.
+* No stored IP addresses: unique clicks use a salted hash in the raw event log. Requests and referrers are stored without query strings (the referrer only while "Store referrer classification" is on), with the device type instead of the full user agent.
+* No API connections of its own; only the optional "Test connection" and "Load models" buttons of Settings > ARN Free AI contact an AI provider, when clicked (see External services).
+* Light on visitor requests: table checks and QR drawing never run on visitor requests, background jobs run in short WP-Cron steps, and /favicon.ico and /robots.txt skip the redirect lookup.
+* Deactivation keeps all data; it is removed only when "Enable cleanup on uninstall" is on and the plugin is deleted.
+
+= ⭐ Go further with ARN Smart Linkix Pro =
+
+[ARN Smart Linkix Pro](https://arnsmart.com/linkix/) includes everything in Free and adds:
+
+* Custom permalinks for posts and pages, canonical policy and query parameter rules.
+* Smart App Links that open the selected app on mobile with a web fallback, ready-made presets and a shortcode.
+* Advanced redirect rules: device routing (mobile, iOS, Android), scheduled redirects with start, end and fallback URL, and link rotation for A/B or affiliate splits.
+* Broken link checks for redirect targets.
+* Branded QR tools: SVG output, a QR Template Editor with drag-and-drop layout and live preview, PNG cards and shareable asset URLs.
+* Several bio pages and branded splash pages with a countdown, a call-to-action button and Facebook Pixel, Google Tag and LinkedIn Insight IDs; Google Fonts with language subsets and device previews.
+* Settings import and export, license management, private Pro updates and priority support.
+
+Your links, redirects, QR settings and analytics stay in place when you switch; URL Manager never requires Linkix Pro or a license.
+
+= 🔗 More from ARN Smart =
+
+Free on WordPress.org, usable alone or together:
+
+* **[ARN Smart AI-Powered Site Utilities for Elementor](https://wordpress.org/plugins/arn-smart-site-utilities-for-elementor/)** - Elementor widgets, header & footer builder, SEO and schema.
+* **[ARN Smart AI-Powered Visitor Intent](https://wordpress.org/plugins/arn-smart-visitor-intent/)** - visitor-intent capture, triggers, analytics and contact actions.
+* **[ARN Smart Image Optimizer](https://wordpress.org/plugins/arn-smart-image-optimizer/)** - local WebP and AVIF image optimization.
+* **[ARN Smart Duplicate Post & Content Toolkit](https://wordpress.org/plugins/arn-smart-content-toolkit/)** - controlled draft preparation, duplication and find and replace.
+
+Pro editions with more power and priority support: [Vendix](https://arnsmart.com/vendix/), [Visioix](https://arnsmart.com/visioix/), [WebPix](https://arnsmart.com/webpix/), [Clonex](https://arnsmart.com/clonex/), [Linkix](https://arnsmart.com/linkix/), [SiteWatch](https://arnsmart.com/sitewatch/), [Contix](https://arnsmart.com/contix/) and [DualFix](https://arnsmart.com/dualfix/). Explore all products at [ARN Smart](https://arnsmart.com/).
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/`
-2. Activate the plugin
-3. Open the **ARN Smart Linkix** menu (ARN Smart URL Manager) in your WordPress admin panel
-
----
+1. In WordPress, go to **Plugins → Add New**, search for **ARN Smart URL Manager**, then install and activate it. You can also upload the ZIP under **Plugins → Add New → Upload Plugin**.
+2. Open the **ARN Smart Linkix** menu in your WordPress admin and check **Settings**: the short link prefix (`s` by default) and the modules you want to use.
+3. Add your first redirect under **Redirects**, or your first short link under **Short Links** (or with **Create Short Link** in the Posts or Pages list).
+4. Download the QR code from the short link card, and set up your link-in-bio page under **Bio Pages** if you need one.
 
 == Frequently Asked Questions ==
 
-= Does this plugin modify my existing WordPress URLs? =
-No. It works independently and does not modify your existing WordPress URLs.
+= Do I need ARN Smart Linkix Pro or a license key? =
 
-= Is there a Pro version? =
-Yes. ARN Smart Linkix is the Pro version and is available on arnsmart.com. The free version is fully usable on its own.
+No. ARN Smart URL Manager is free, works on its own and has no license key; updates come from WordPress.org. ARN Smart Linkix Pro is optional, available on arnsmart.com, and uses the same data, so your links, redirects, QR settings and analytics stay in place when you switch.
+
+= Will it slow down my site? =
+
+It is built to add as little as possible to visitor requests. Database table checks and QR drawing never run on visitor requests, admin code loads only in the admin, URL Health and QR maintenance run in short background steps, requests for /favicon.ico and /robots.txt skip the redirect lookup, and counters are written with single atomic queries.
+
+= Does it work on WordPress Multisite? =
+
+Yes. Network activation sets up every site, each site keeps its own links, redirects, QR files and analytics, and a site added to the network later gets its own tables and rules.
+
+= What happens to my data when I delete the plugin? =
+
+Nothing is removed by default. With "Enable cleanup on uninstall" on (Settings, Maintenance tab), the plugin's own data is removed (generated QR files only if "Also delete generated QR files" is on too); on a network every site follows its own choice, and sites where ARN Smart Linkix (Pro) is active are left untouched. The shared ARN Free AI settings, saved API keys and usage history of the cleaned sites are removed too, but only when no other installed ARN Free plugin (active or not) still uses them. Deactivation never removes data.
+
+= Does it send data to external services or AI? =
+
+No. Links, redirects, QR codes and analytics work entirely on your own site, and the plugin sends no site content to an AI provider and contacts no ARN server. Only the optional "Test connection" and "Load models" buttons of the shared Settings > ARN Free AI screen contact the AI provider an administrator chose, when clicked; see External services.
+
+= Does this plugin modify my existing WordPress URLs? =
+
+No. It works independently and does not modify your existing WordPress URLs. Short links, redirects and the bio page use their own addresses, and URL Health only reports; it changes nothing.
 
 = Where is analytics data stored? =
-All analytics data is stored locally in your WordPress database.
+
+All analytics data is stored locally in your WordPress database. Raw event logs are kept for the retention period you set (90 days by default) and removed in small batches, while the click totals of each link are kept.
 
 = Why does the URL Health scan show "running in the background"? =
+
 The scan runs through WP-Cron in short steps. If WP-Cron is disabled on your site (DISABLE_WP_CRON), make sure a server cron job calls wp-cron.php; otherwise the scan waits until WP-Cron runs.
 
-= What is removed when I delete the plugin? =
-Nothing, unless "Enable cleanup on uninstall" is on (Linkix settings, Maintenance tab). With it on, the plugin's own data is removed (generated QR files only if "Also delete generated QR files" is on too); on a network every site follows its own choice, and sites where ARN Smart Linkix (Pro) is active are left untouched. The shared ARN Free AI settings, saved API keys and usage history of the cleaned sites are removed too, but only when no other installed ARN Free plugin (active or not) still uses them.
+= Can I change a short link's destination without reprinting its QR code? =
 
----
+Yes. The QR code encodes the short link, not the destination, so you can change the target URL at any time and printed codes keep working. Short links send visitors with a 302 redirect, so browsers always ask for the current destination.
+
+= Do short links work with the "Plain" permalink structure? =
+
+Yes. With "Plain" permalinks, short links and the bio page use query addresses such as `?linkix_slug=abc12`, so they open on every web server; with pretty permalinks they use `/s/<slug>/` and `/bio/<slug>/`.
+
+== Screenshots ==
+
+1. **Redirects** — 301 and 302 redirect rules with the overview, hit counters, origin and search.
+2. **Short Links** — the short link workspace with totals, the add form, QR maintenance tools and short link cards with QR codes and hit counts.
+3. **Editor panels** — the Linkix URL Panel with the short link, Copy, Open and Regenerate and its QR code, and the Smart URL Advisor while editing a post.
+4. **QR Studio** — standalone QR codes for URLs or plain text and the saved QR library with PNG downloads.
+5. **Analytics** — total events, clicks, unique clicks and unresolved requests, with the top short links and redirects by source and device.
+6. **Bio Page editor** — identity, buttons, social links and visual settings with the live phone preview, the library card with its QR code and the view and click counters.
+7. **Public bio page** — the link-in-bio page as visitors see it on a phone, with its buttons and social links.
+8. **URL Health** — the scan results with routing safety, readability, title alignment, conflict status and filters.
+9. **Dashboard** — link and QR totals, QR and routing status, the latest short links and quick actions.
+10. **Settings** — analytics collection switches and the retention period.
 
 == External services ==
 
 ARN Smart URL Manager does not send any site content to an AI provider and does not contact any ARN server. Links, redirects, QR codes and analytics work entirely on your own site.
+
+**Bio page fonts.** The Bio page font families Inter, Roboto, Open Sans, Lato and Poppins are bundled with the plugin (assets/fonts) and load from your own site; no request goes to Google Fonts or any other font service. The fonts are licensed under the SIL Open Font License 1.1; each family's license and copyright notice is next to its files.
 
 **ARN Free AI (Settings > ARN Free AI).** The plugin bundles ARN Free AI, the shared AI settings screen of ARN Free plugins. Only when a site administrator chooses a provider on that screen and clicks "Test connection" (one short fixed test prompt, no site content) or "Load models" (the provider's model list) is a request sent, with the administrator's own API key, to that provider only, at that moment. The API key is stored encrypted in the WordPress database. No data is sent to any other provider.
 
@@ -121,147 +214,31 @@ ARN Smart URL Manager does not send any site content to an AI provider and does 
 
 If WordPress AI is chosen instead, the test request goes through the provider connected in WordPress (Settings > Connectors) under that provider's terms.
 
----
+== Upgrade Notice ==
 
-== Screenshots ==
+= 1.1.5 =
 
-1. Central dashboard for managing all links and performance
-2. Create and manage short links with full control
-3. Redirect manager for 301 and 302 redirects
-4. URL Health review of post and page URLs
-5. Built-in QR code generator with instant preview
-6. Bio Pages builder for link-in-bio use cases
-
----
-
+Multisite rewrite rules, pages under the short link and Bio prefixes, non-Latin short links and redirects, Bio links and fonts, QR content, background scans and privacy of the click log fixed; Redirects and Short Links show every record.
 
 == Changelog ==
 
-= 1.1.4 =
-* Fixed external redirects with matching paths and percent-encoded source paths.
-* Updated the shared ARN Free AI module to 1.0.5.
+= 1.1.5 =
+* Fixed: network activation writes the short link and Bio rules on every site of a multisite network; deactivation removes them and each site's cleanup event, and a new network site gets its own rules.
+* Fixed: a real page under the short link or Bio prefix (a child page of a page named "s" or "bio") opens instead of answering 404.
+* Fixed: short links with non-Latin slugs open; a short link whose destination is its own address answers 404 instead of looping; editing a short link with an empty Slug keeps its address; destinations keep percent-encoded characters.
+* Fixed: redirect source paths with accents or non-Latin letters are stored percent-encoded, so "café" no longer catches the page /cafe/ and "cafe" is no longer refused as a duplicate; rules saved by ARN Smart Linkix keep working after the site returns here; a redirect that cannot be saved says so.
+* Fixed: visitor destinations are checked without a DNS lookup on every visit, and private addresses or other ports accepted by the screens work.
+* Fixed: Bio buttons and social links with percent-encoded addresses (spaces, non-Latin paths, WhatsApp text) redirect; the intro text and description keep their line breaks; labels keep their backslashes; the live preview shows every button; right-to-left sites draw the page right to left.
+* Fixed: the Bio page font families Inter, Roboto, Open Sans, Lato and Poppins load font files bundled with the plugin, on the page and in the live preview; before, the page was drawn in the visitor's system font. No request goes to a font service.
+* Fixed: QR Studio content keeps its line breaks, backslashes and percent signs.
+* Fixed: URL Health and QR maintenance run with ALTERNATE_WP_CRON, a scan that stopped says so, and a post added or deleted during a scan no longer shifts the others.
+* Fixed: Settings no longer reset the modules, QR size and Bio prefix that ARN Smart Linkix keeps in the same options; changing the short link prefix redraws the QR codes and drops the old prefix's rule.
+* Fixed: Redirects and Short Links page through and search every record, and the totals count all links.
+* Fixed: analytics retention and report ranges use the site's time zone; deleting the plugin with "delete data" also removes the data ARN Smart Linkix left in the same tables and options.
+* Security: the plugin's screens answer 400 to a field sent as a list; only the exact button value runs an action; Delete takes a nonce bound to its row; short link AJAX needs the manage_options capability; notices no longer travel in the address; list values in visitor query strings no longer log PHP warnings.
+* Privacy: the click log and raw analytics store the request and referrer without query strings, the referrer only while "Store referrer classification" is on, and the device type instead of the full user agent.
+* Changed: Settings → Language describes where translations load from.
+* Fixed: after a site returns from ARN Smart Linkix, short link and Bio addresses work without saving the permalinks, rules saved there with a time window, device addresses or rotation go where Linkix sent visitors, a post with a Linkix custom permalink opens at its own address, and a Smart App Link's bridge short link no longer goes to the post with the same ID; deleting a network site removes its Linkix tables (where the plugin is active only on single sites, at the next table check of another site running it or when the plugin is deleted).
+* Fixed: Shared ARN Free AI 1.0.6: the retry message shows the real number of attempts; the screen updates after "Remove saved key" and "Clear usage history"; a key set in wp-config.php is not sent to a changed endpoint; reasoning models get no temperature setting; deleting a network site removes its usage table.
 
-= 1.1.3 =
-* Changed: new Linkix logo in the admin header; its tagline reads "Smart Link Infrastructure for WordPress".
-
-= 1.1.2 =
-* Fixed: on a site in a subdirectory (example.com/blog, or a subdirectory site of a multisite network), a redirect rule whose Source Path is entered relative to the site ("summer-sale" for example.com/blog/summer-sale) redirects; before, only the full path ("blog/summer-sale") matched. Rules saved with the full path keep working; when both exist for the same address, the relative one is used.
-* Changed: QR codes have the standard quiet zone of four modules around the code (was one), so printed codes scan reliably. The image keeps its size and the code inside is a little smaller. Codes created before the update keep the narrow border until they are drawn again: "Rebuild all QR" on the Short Links screen draws every code again.
-
-= 1.1.1 =
-* Fixed: redirect rules saved as "302 Temporary" answer with 302; before, every rule answered with 301.
-* Fixed: redirect rules saved as 302 in ARN Smart Linkix (Pro) stay 302 when the site uses ARN Smart URL Manager again.
-* Fixed: a redirect rule whose target is on another website goes to that website; before, the visitor was sent to the WordPress admin address instead.
-* Fixed: when ARN Smart Linkix (Pro) is installed as well, ARN Smart URL Manager no longer stops the site with a PHP fatal error. With Linkix Pro 2.0.1 or later it keeps running until the Linkix licence is active; Linkix then takes over with the same data.
-* Fixed: after creating or regenerating a short link, the editor URL panel no longer shows a Custom Permalink field that the free plugin does not support.
-* Fixed: the Copy button of the editor URL panel shows its result message also right after the page loads.
-* Fixed: on screens up to 960 pixels wide the admin header, the small statistics and the QR download form stack as designed; on phones the header text is no longer cut off. A broken style rule had switched these off and also limited the short link form to two columns on wide screens.
-* Fixed: PHP 8.1 and later no longer write "Implicit conversion from float" notices when a QR code needs more than one error correction block (for example a long bio page address).
-* Fixed: On a multisite network, ARN Smart URL Manager sets up a new site through the wp_initialize_site hook, after WordPress has created the site's tables, instead of the deprecated wpmu_new_blog hook, so adding a site no longer logs a deprecation notice.
-* Fixed: Kimi models that always think (kimi-k2.7-code, kimi-k2-thinking, kimi-k3) no longer receive the "thinking disabled" setting they reject. The bundled ARN Free AI module is updated to 1.0.2.
-* Fixed: "Generate QR output automatically when a shortlink exists" works: when it is on, a new short link gets its QR image right away in the admin; when it is off, QR images are drawn only by downloads, bulk actions and the QR maintenance tools. Visitor requests never draw QR images.
-* Fixed: The QR maintenance tools of the Short Links screen cover every short link, not only the newest 200, and run in short background steps; the screen shows the progress and the result. "Cleanup orphan QR files" keeps every file a short link, QR Studio item or Bio page uses.
-* Fixed: The short link cards and the editor URL panel show the 512 px QR file the downloads use, and the cards fill in "QR Exists", "Format", "Print Ready" and "Last Generated".
-* Fixed: With the "Plain" permalink structure, short links and Bio pages use query addresses (for example ?linkix_slug=abc12), so they open on every web server instead of showing the front page.
-* Changed: The short slug of the Short Links form is optional; an empty slug gets a random 5-character slug.
-* Bio page view and click counters are kept in their own table and updated with a single atomic query; a visit no longer rewrites the bio page settings, and simultaneous visits are no longer lost. Existing counts move to the new table on the first request after the update.
-* 404 entries are limited to 30 per visitor every 10 minutes (with raw logging on), so requests to random addresses can no longer fill the analytics tables.
-* Requests for /favicon.ico and /robots.txt no longer look up redirect rules.
-* Database table checks no longer run on visitor, AJAX, or REST requests: after an update the tables are checked once, and the regular check runs only on admin pages and scheduled tasks.
-* The admin header logo has a white background and is loaded again after each update.
-
-= 1.1.0 =
-* New: Settings > ARN Free AI, the shared AI connection screen of ARN Free plugins (provider, your own API key stored encrypted, model, prices, usage and monthly limits). ARN Smart URL Manager itself sends no AI requests.
-* Fixed: a Bio page button or social icon that links to another site took the visitor to the WordPress login screen instead of that site. A click now goes to the link saved for it on that page, and a link without its address opens the saved link at its position.
-* Security: a Bio click goes only to one of the links saved on that page; any other address in the link is ignored.
-* Fixed: redirects now also work when WordPress has no page at the source path, such as the old address of a deleted page; before, only paths that still opened something were redirected.
-* Fixed: the bulk QR actions of the Short Links screen (generate, regenerate, PNG export) use the selected short links again; before, they always answered "No shortlinks were selected".
-* Fixed: saving or deleting the Bio page returns to the Bio page screen with its notice; before, the screen stopped empty and a "headers already sent" PHP warning was logged.
-* Fixed: QR generation no longer tries to write a cache into the plugin folder, which wrote PHP warnings for every QR code.
-* PHP 8.5: drawing QR images no longer writes "imagedestroy() is deprecated" notices to the PHP error log.
-* Analytics counters are now written with a single atomic query, so simultaneous hits are no longer lost.
-* Unique hits now count the first visit of a visitor to the same link within 24 hours.
-* Bot and crawler requests are no longer recorded as 404 entries.
-* Raw click logs and 404 path statistics now follow the analytics retention period (90 days by default) and are removed in small batches; per-link click totals are kept. The Dashboard "Clicks" card shows the all-time total from the short link, redirect and bio page counters.
-* Old analytics events are removed in small batches instead of one large delete.
-* Bio page view and click counters no longer overwrite newer bio page edits.
-* URL Health scans now run in the background in small steps (WP-Cron) instead of one long admin request.
-* Database table checks no longer run on every request; plugin files load only when needed, and admin code no longer loads for unrelated AJAX requests.
-* Hardened the editor URL panel against HTML injection.
-* Uninstall with data cleanup now also removes bio pages, custom QR items, and the plugin's remaining options; "delete QR files" also removes bio page and custom QR images and the emptied uploads/linkix folder.
-* Uninstall on multisite cleans every site according to that site's own cleanup choice, and leaves sites where ARN Smart Linkix (Pro) is active untouched.
-* Uninstall: when "Enable cleanup on uninstall" is on and no other ARN Free plugin is installed, the shared ARN Free AI settings and usage of the cleaned sites are removed as well.
-
-= 1.0.4 =
-* Declared and reviewed compatibility with WordPress 7.1.
-* Added matching WordPress requirements to the plugin header and readme.
-* Fixed network activation so all sites are processed in bounded batches.
-* Standardized the installable plugin folder and ARN Smart product discovery section.
-
-= 1.0.3 =
-- Tested compatibility with WordPress 7.0
-- Improvements for the updated WordPress admin interface
-- Minor stability and UI consistency improvements
-
-= 1.0.2 =
-- Fixed: Shortlink creation issues in WordPress Multisite environments
-- Fixed: Missing database tables on sub-sites causing functionality failures
-- Fixed: Redirect issues with external URLs
-- Fixed: "Headers already sent" warnings across admin actions and forms
-- Fixed: Settings not saving due to validation and form handling issues
-- Fixed: QR generation issues and cache directory handling
-- Fixed: Bulk actions and select-all checkbox behavior
-
-- Improved: Multisite compatibility across all core features
-- Improved: Plugin activation and database initialization process
-- Improved: Rewrite and redirect handling stability
-- Improved: Admin request handling using admin-post.php
-- Improved: QR storage system using WordPress uploads directory
-
-- Security: Replaced wp_redirect() with wp_safe_redirect()
-- Security: Added allowed redirect hosts validation
-- Security: Improved nonce handling for admin actions
-
-- Dev: Replaced unlink() with wp_delete_file()
-- Dev: Added caching layer for schema checks
-- Dev: Cleaned up Plugin Check (PHPCS) warnings and standards compliance
-
-- Minor: General stability, performance, and UI consistency improvements
-
-
-= 1.0.1 =
-- Improved readme structure and content clarity
-- Optimized plugin tags for better discoverability
-
-= 1.0.0 =
-- Initial release
-
-== Upgrade Notice ==
-
-= 1.1.4 =
-The shared Settings > ARN Free AI screen sanitizes its form fields when they are read.
-
-= 1.1.3 =
-New admin header logo.
-
-= 1.1.2 =
-Redirects entered relative to a site in a subdirectory work. QR codes get the standard four-module quiet zone; Rebuild all QR on the Short Links screen redraws existing codes.
-
-= 1.1.1 =
-302 redirects and redirects to other websites work, bio page counters move to their own table, 404 entries are rate limited, and table checks no longer run on visitor requests.
-
-= 1.1.0 =
-Bio links to other sites open those sites again, redirects from deleted pages work, background URL Health scans, atomic analytics counters, PHP 8.5 compatibility and the shared Settings > ARN Free AI screen.
-
-= 1.0.4 =
-WordPress 7.1 compatibility, complete multisite activation, and package consistency improvements.
-
-== Other ARN Smart Products ==
-
-* ARN Smart Linkix — professional link operations with custom permalinks, canonical safety, smart routing, branded QR tools, and advanced analytics.
-* ARN Smart Visitor Intent — free visitor-intent capture, contact actions, consent tools, analytics, and CSV export.
-* ARN Smart Visioix — professional visitor and website intelligence, forms, automations, experiments, reporting, and AI-guided action planning.
-* ARN Smart Site Utilities for Elementor — free Elementor components and site utilities.
-* ARN Smart Image Optimizer — lightweight image optimization and modern image delivery for WordPress.
-
-Learn more at https://arnsmart.com
+Earlier versions: [changelog.txt](https://plugins.svn.wordpress.org/arnsmart-url-manager/trunk/changelog.txt)

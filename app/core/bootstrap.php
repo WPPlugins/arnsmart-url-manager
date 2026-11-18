@@ -100,6 +100,10 @@ class Linkix_Bootstrap {
 
         Linkix_Schema::maybe_install();
 
+        if (is_multisite()) {
+            add_filter('wpmu_drop_tables', ['Linkix_Schema', 'drop_site_tables'], 10, 2);
+        }
+
         if (Linkix_Module_Manager::is_enabled('shortlinks')) {
             Linkix_Shortlinks_Resolver::init();
         }
@@ -115,10 +119,10 @@ class Linkix_Bootstrap {
         // Retention also covers the click log that the short link and redirect resolvers write
         // while analytics is switched off, so the cleanup callback does not depend on that module.
         add_action('linkix_analytics_cleanup', ['Linkix_Analytics_Retention', 'run']);
-        // Only cron requests run scan steps; elsewhere this is a hook registration and the class is not loaded.
-        if (wp_doing_cron()) {
-            Linkix_Scan_Jobs::init();
-        }
+        // The scan step event (Linkix_Scan_Jobs::HOOK) is handled on every request: with ALTERNATE_WP_CRON
+        // and on WP-CLI, cron runs after plugins_loaded, when wp_doing_cron() was still false. The class
+        // loads only when a step runs.
+        add_action('linkix_scan_job_step', ['Linkix_Scan_Jobs', 'run_step'], 10, 1);
 
         add_action('init', [__CLASS__, 'maybe_refresh_rewrite_rules'], 99);
 

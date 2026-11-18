@@ -45,7 +45,11 @@ class Linkix_Redirects_Repository {
             if ($duplicate && (int) $duplicate->id !== $id) {
                 return new WP_Error('linkix_redirect_duplicate', __('A redirect with the same source path already exists.', 'arnsmart-url-manager'));
             }
-            $wpdb->update($table, $payload, ['id' => $id], $formats, ['%d']);
+            // A path or address the column cannot hold (too long, invalid characters) is not saved:
+            // say so instead of "Redirect updated.".
+            if (false === $wpdb->update($table, $payload, ['id' => $id], $formats, ['%d'])) {
+                return new WP_Error('linkix_redirect_save_failed', __('The redirect could not be saved. Shorten the source path or the destination and try again.', 'arnsmart-url-manager'));
+            }
             return $id;
         }
         $payload['hits'] = 0;
@@ -54,7 +58,9 @@ class Linkix_Redirects_Repository {
         if ($duplicate) {
             return new WP_Error('linkix_redirect_duplicate', __('A redirect with the same source path already exists.', 'arnsmart-url-manager'));
         }
-        $wpdb->insert($table, $payload, array_merge($formats, ['%d','%s']));
+        if (false === $wpdb->insert($table, $payload, array_merge($formats, ['%d','%s'])) || (int) $wpdb->insert_id <= 0) {
+            return new WP_Error('linkix_redirect_save_failed', __('The redirect could not be saved. Shorten the source path or the destination and try again.', 'arnsmart-url-manager'));
+        }
         return (int) $wpdb->insert_id;
     }
 
@@ -113,6 +119,33 @@ class Linkix_Redirects_Repository {
         );
     }
 
+    /**
+     * The first active rule found for the candidate paths, in their order (the visitor's path in
+     * this plugin's form and in the form ARN Smart Linkix stores), with one query.
+     */
+    public static function get_by_source_paths(array $paths) {
+        global $wpdb;
+        $table = self::table();
+        $paths = array_values(array_unique(array_filter(array_map('strval', $paths), 'strlen')));
+        if (!$paths) {
+            return null;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $rows = $wpdb->get_results(
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $wpdb->prepare("SELECT * FROM {$table} WHERE source_path IN (" . implode(',', array_fill(0, count($paths), '%s')) . ") AND status='active'", $paths)
+        );
+        foreach ($paths as $path) {
+            foreach ((array) $rows as $row) {
+                if (strtolower((string) $row->source_path) === strtolower($path)) {
+                    return $row;
+                }
+            }
+        }
+        return null;
+    }
+
     public static function increment_hit($id) {
         global $wpdb;
         $table = self::table();
@@ -137,6 +170,54 @@ class Linkix_Redirects_Repository {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
             $wpdb->prepare("SELECT * FROM {$table} WHERE status=%s ORDER BY id DESC", 'active')
         ) ?: [];
+    }
+
+    /**
+     * WHERE clause and values of the Redirects search: the Source Path (compared in its stored form)
+     * or the destination contains the term.
+     *
+     * @return array{0:string,1:array<int,string>}
+     */
+    protected static function search_clause($term) {
+        global $wpdb;
+        $term = trim((string) $term);
+        if ($term === '') {
+            return ['', []];
+        }
+        $path = Linkix_Security::redirect_path($term);
+        return [' WHERE (source_path LIKE %s OR target_url LIKE %s)', ['%' . $wpdb->esc_like($path !== '' ? $path : $term) . '%', '%' . $wpdb->esc_like($term) . '%']];
+    }
+
+    /**
+     * One page of rules, newest first, matching the search term ('' for all rules). The Redirects
+     * screen pages through every rule instead of showing only the latest 100.
+     */
+    public static function search($term, $per_page, $page) {
+        global $wpdb;
+        $table = self::table();
+        list($where, $values) = self::search_clause($term);
+        $per_page = max(1, (int) $per_page);
+        $values[] = $per_page;
+        $values[] = max(0, ((int) $page - 1) * $per_page);
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where holds one %s placeholder per search value (search_clause()).
+        return $wpdb->get_results($wpdb->prepare("SELECT * FROM {$table}{$where} ORDER BY id DESC LIMIT %d OFFSET %d", $values)) ?: [];
+    }
+
+    /**
+     * Number of rules matching the search term ('' for all rules).
+     */
+    public static function count_matching($term) {
+        global $wpdb;
+        $table = self::table();
+        list($where, $values) = self::search_clause($term);
+        if (!$values) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+            return (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table}");
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $where holds one %s placeholder per search value (search_clause()).
+        return (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$table}{$where}", $values));
     }
 
     public static function recent($limit = 50) {

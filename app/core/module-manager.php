@@ -38,9 +38,11 @@ class Linkix_Module_Manager {
     }
 
     public static function save_from_request($request) {
-        $current = self::defaults();
-        $next = [];
-        foreach ($current as $key => $default) {
+        // The option is shared with ARN Smart Linkix: its own modules (Permalinks, Canonical, Smart App
+        // Links) keep the values set there, so they do not switch back on when the site returns to Linkix.
+        $saved = get_option('linkix_modules', []);
+        $next = is_array($saved) ? $saved : [];
+        foreach (self::defaults() as $key => $default) {
             $next[$key] = !empty($request['modules'][$key]) ? 1 : 0;
         }
         update_option('linkix_modules', $next, false);
