@@ -1,0 +1,2283 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ARN Smart URL Manager 1.1.5\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-11-18 23:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: ARN çeviri aracı (Claude API)\n"
+
+#: app/core/module-manager.php:31
+msgid "Shortlinks"
+msgstr "短縮リンク"
+
+#: app/core/module-manager.php:32
+#: app/modules/admin/pages/class-dashboard-page.php:33
+#: app/modules/admin/pages/class-redirects-page.php:48
+#: app/modules/admin/support/class-admin-assets.php:154
+#: app/modules/admin/support/class-admin-assets.php:155
+msgid "Redirects"
+msgstr "リダイレクト"
+
+#: app/core/module-manager.php:33
+#: app/modules/admin/support/class-admin-assets.php:178
+#: app/modules/admin/support/class-admin-assets.php:179
+msgid "URL Health"
+msgstr "URL ヘルス"
+
+#: app/core/module-manager.php:34
+#: app/modules/admin/pages/class-analytics-page.php:19
+#: app/modules/admin/pages/class-settings-page.php:171
+#: app/modules/admin/support/class-admin-assets.php:166
+#: app/modules/admin/support/class-admin-assets.php:167
+msgid "Analytics"
+msgstr "アナリティクス"
+
+#: app/core/module-manager.php:35
+#: app/modules/admin/support/class-admin-assets.php:189
+#: app/modules/admin/support/class-admin-assets.php:190
+msgid "QR Studio"
+msgstr "QR Studio"
+
+#: app/core/module-manager.php:36
+#: app/modules/admin/support/class-admin-assets.php:200
+#: app/modules/admin/support/class-admin-assets.php:201
+msgid "Bio Pages"
+msgstr "プロフィールページ"
+
+#: app/core/security.php:190
+msgid "The request was malformed. Nothing was changed."
+msgstr "リクエストの形式が正しくありません。何も変更されていません。"
+
+#: app/core/security.php:194
+msgid "Bad request"
+msgstr "不正なリクエスト"
+
+#: app/core/security.php:356
+msgid "Requested file is not available."
+msgstr "要求されたファイルは利用できません。"
+
+#: app/core/security.php:434
+msgid "Download file could not be read."
+msgstr "ダウンロードファイルを読み込めませんでした。"
+
+#: app/modules/admin/actions/class-qr-actions.php:27
+#: app/modules/admin/actions/class-qr-actions.php:213
+#: app/modules/admin/actions/class-qr-actions.php:257
+#: app/modules/admin/actions/class-qr-actions.php:285
+#: app/modules/admin/support/class-admin-assets.php:37
+msgid "Unauthorized request."
+msgstr "許可されていないリクエストです。"
+
+#: app/modules/admin/actions/class-qr-actions.php:41
+msgid "Shortlink not found."
+msgstr "短縮リンクが見つかりません。"
+
+#: app/modules/admin/actions/class-qr-actions.php:104
+#: app/modules/admin/actions/class-qr-actions.php:189
+msgid "Forbidden."
+msgstr "アクセスが禁止されています。"
+
+#: app/modules/admin/actions/class-qr-actions.php:112
+msgid "No shortlinks were selected."
+msgstr "短縮リンクが選択されていません。"
+
+#: app/modules/admin/actions/class-qr-actions.php:127
+msgid "ZipArchive is not available on this server."
+msgstr "このサーバーでは ZipArchive が利用できません。"
+
+#: app/modules/admin/actions/class-qr-actions.php:154
+msgid "Could not prepare the bulk export archive."
+msgstr "一括エクスポート用アーカイブを準備できませんでした。"
+
+#. translators: %d: number of processed shortlinks.
+#: app/modules/admin/actions/class-qr-actions.php:184
+#, php-format
+msgid "Bulk QR action completed for %d shortlinks."
+msgstr "%d 件の短縮リンクに対して QR 一括操作が完了しました。"
+
+#: app/modules/admin/actions/class-qr-actions.php:203
+msgid "QR maintenance is already running. Reload the page later to see the result."
+msgstr "QR メンテナンスはすでに実行中です。後でページを再読み込みして結果を確認してください。"
+
+#: app/modules/admin/actions/class-qr-actions.php:226
+msgid "Label and content are required."
+msgstr "ラベルとコンテンツは必須です。"
+
+#: app/modules/admin/actions/class-qr-actions.php:252
+msgid "Custom QR code created."
+msgstr "カスタム QR コードを作成しました。"
+
+#: app/modules/admin/actions/class-qr-actions.php:266
+#: app/modules/admin/actions/class-qr-actions.php:293
+msgid "Saved QR item could not be found."
+msgstr "保存された QR 項目が見つかりませんでした。"
+
+#: app/modules/admin/actions/class-qr-actions.php:279
+msgid "Custom QR code deleted."
+msgstr "カスタム QR コードを削除しました。"
+
+#: app/modules/admin/actions/class-qr-actions.php:312
+msgid "QR asset file is missing."
+msgstr "QR アセットファイルがありません。"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:20
+#: app/modules/admin/editor/class-admin-meta-boxes.php:48
+msgid "Short Link"
+msgstr "短縮リンク"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:22
+#: app/modules/admin/editor/class-admin-meta-boxes.php:71
+msgid "Create Short Link"
+msgstr "短縮リンクを作成"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:29
+msgid "Linkix URL Panel"
+msgstr "Linkix URL パネル"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:30
+msgid "Smart URL Advisor"
+msgstr "スマート URL アドバイザー"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:37
+msgid "Panel unavailable."
+msgstr "パネルを利用できません。"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:45
+msgid "Main URL"
+msgstr "メイン URL"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:50
+#: app/modules/admin/pages/class-bio-pages-page.php:256
+#: app/modules/admin/pages/class-bio-pages-page.php:281
+#: app/modules/admin/pages/class-shortlinks-page.php:426
+msgid "Copy"
+msgstr "コピー"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:51
+#: app/modules/admin/pages/class-bio-pages-page.php:286
+#: app/modules/admin/pages/class-shortlinks-page.php:427
+msgid "Open"
+msgstr "開く"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:52
+msgid "Regenerate"
+msgstr "再生成"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:60
+msgid "QR Preview"
+msgstr "QR プレビュー"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:62
+#: app/modules/admin/pages/class-bio-pages-page.php:276
+#: app/modules/admin/pages/class-shortlinks-page.php:382
+msgid "QR code preview"
+msgstr "QR コードのプレビュー"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:65
+#: app/modules/admin/pages/class-shortlinks-page.php:386
+msgid "QR not generated yet"
+msgstr "QR はまだ生成されていません"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:70
+msgid "No short link created yet."
+msgstr "短縮リンクはまだ作成されていません。"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:89
+msgid "Suggested path"
+msgstr "推奨パス"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:90
+#: app/modules/admin/pages/class-url-health-page.php:317
+msgid "Readability"
+msgstr "読みやすさ"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:91
+msgid "Alignment"
+msgstr "整合性"
+
+#: app/modules/admin/pages/class-analytics-page.php:20
+msgid "Reporting & Analytics shows usage and technical activity across short links, redirects, blocked conflicts, and unresolved requests."
+msgstr "レポートとアナリティクスでは、短縮リンク、リダイレクト、ブロックされた競合、未解決のリクエストにわたる利用状況と技術的なアクティビティを表示します。"
+
+#: app/modules/admin/pages/class-analytics-page.php:26
+msgid "Total Events"
+msgstr "イベント合計"
+
+#: app/modules/admin/pages/class-analytics-page.php:27
+#: app/modules/admin/pages/class-bio-pages-page.php:136
+msgid "Total Clicks"
+msgstr "クリック合計"
+
+#: app/modules/admin/pages/class-analytics-page.php:28
+msgid "Unique Clicks"
+msgstr "ユニーククリック"
+
+#: app/modules/admin/pages/class-analytics-page.php:29
+msgid "Unresolved Requests"
+msgstr "未解決のリクエスト"
+
+#: app/modules/admin/pages/class-analytics-page.php:36
+#: app/modules/admin/pages/class-url-health-page.php:359
+#: app/modules/admin/support/class-admin-ui.php:26
+msgid "No records yet."
+msgstr "まだ記録がありません。"
+
+#: app/modules/admin/pages/class-analytics-page.php:69
+msgid "Top short links"
+msgstr "上位の短縮リンク"
+
+#: app/modules/admin/pages/class-analytics-page.php:80
+#: app/modules/admin/pages/class-bio-pages-page.php:197
+msgid "Slug"
+msgstr "スラッグ"
+
+#: app/modules/admin/pages/class-analytics-page.php:81
+#: app/modules/admin/pages/class-analytics-page.php:102
+#: app/modules/admin/pages/class-dashboard-page.php:87
+#: app/modules/admin/pages/class-dashboard-page.php:134
+#: app/modules/admin/pages/class-redirects-page.php:110
+#: app/modules/admin/pages/class-shortlinks-page.php:395
+msgid "Hits"
+msgstr "ヒット数"
+
+#: app/modules/admin/pages/class-analytics-page.php:82
+#: app/modules/admin/pages/class-analytics-page.php:103
+msgid "Unique"
+msgstr "ユニーク"
+
+#: app/modules/admin/pages/class-analytics-page.php:83
+#: app/modules/admin/pages/class-analytics-page.php:104
+msgid "Last hit"
+msgstr "最終ヒット"
+
+#: app/modules/admin/pages/class-analytics-page.php:84
+#: app/modules/admin/pages/class-analytics-page.php:105
+#: app/modules/admin/pages/class-analytics-page.php:129
+#: app/modules/admin/pages/class-analytics-page.php:139
+#: app/modules/admin/pages/class-redirects-page.php:106
+msgid "Source"
+msgstr "ソース"
+
+#: app/modules/admin/pages/class-analytics-page.php:85
+#: app/modules/admin/pages/class-analytics-page.php:106
+#: app/modules/admin/pages/class-analytics-page.php:130
+#: app/modules/admin/pages/class-analytics-page.php:144
+msgid "Device"
+msgstr "デバイス"
+
+#: app/modules/admin/pages/class-analytics-page.php:90
+msgid "Top redirects"
+msgstr "上位のリダイレクト"
+
+#: app/modules/admin/pages/class-analytics-page.php:101
+msgid "Source path"
+msgstr "ソースパス"
+
+#: app/modules/admin/pages/class-analytics-page.php:115
+msgid "Recent activity"
+msgstr "最近のアクティビティ"
+
+#: app/modules/admin/pages/class-analytics-page.php:126
+msgid "Event"
+msgstr "イベント"
+
+#: app/modules/admin/pages/class-analytics-page.php:127
+msgid "Group"
+msgstr "グループ"
+
+#: app/modules/admin/pages/class-analytics-page.php:128
+#: app/modules/admin/pages/class-redirects-page.php:107
+#: app/modules/admin/pages/class-shortlinks-page.php:431
+msgid "Target"
+msgstr "ターゲット"
+
+#: app/modules/admin/pages/class-analytics-page.php:131
+msgid "Time"
+msgstr "時刻"
+
+#: app/modules/admin/pages/class-analytics-page.php:136
+msgid "Breakdowns"
+msgstr "内訳"
+
+#: app/modules/admin/pages/class-analytics-page.php:138
+msgid "Source breakdown"
+msgstr "ソース別内訳"
+
+#: app/modules/admin/pages/class-analytics-page.php:139
+#: app/modules/admin/pages/class-analytics-page.php:144
+#: app/modules/admin/pages/class-analytics-page.php:149
+msgid "Events"
+msgstr "イベント"
+
+#: app/modules/admin/pages/class-analytics-page.php:143
+msgid "Device breakdown"
+msgstr "デバイス別内訳"
+
+#: app/modules/admin/pages/class-analytics-page.php:148
+msgid "Last 14 days"
+msgstr "過去14日間"
+
+#: app/modules/admin/pages/class-analytics-page.php:149
+msgid "Day"
+msgstr "日"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:55
+msgid "Bio page updated."
+msgstr "プロフィールページを更新しました。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:55
+msgid "Bio page saved."
+msgstr "プロフィールページを保存しました。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:63
+msgid "Bio page deleted."
+msgstr "プロフィールページを削除しました。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:129
+#: app/modules/admin/pages/class-bio-pages-page.php:168
+#: app/modules/admin/pages/class-bio-pages-page.php:195
+msgid "Bio Page"
+msgstr "プロフィールページ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:130
+msgid "Set up a single public bio page with links, socials, and QR support."
+msgstr "リンク、SNS、QR に対応した公開プロフィールページを 1 つ設定します。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:134
+msgid "Page"
+msgstr "固定ページ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:135
+msgid "Total Views"
+msgstr "総閲覧数"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:168
+msgid "Create one clean public bio page for your profile and important links."
+msgstr "プロフィールと重要なリンクをまとめた、すっきりした公開プロフィールページを 1 つ作成します。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:168
+msgid "Use the tabs below to manage identity details, links, and visual settings."
+msgstr "下のタブで、基本情報、リンク、表示設定を管理します。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:170
+msgid "Open public preview"
+msgstr "公開プレビューを開く"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:180
+#: app/modules/admin/pages/class-dashboard-page.php:62
+msgid "Edit Bio Page"
+msgstr "プロフィールページを編集"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:180
+msgid "Set Up Bio Page"
+msgstr "プロフィールページを設定"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:187
+msgid "Bio page sections"
+msgstr "プロフィールページのセクション"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:188
+#: app/modules/admin/pages/class-settings-page.php:169
+msgid "General"
+msgstr "一般"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:189
+msgid "Buttons & Social"
+msgstr "ボタンとSNS"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:190
+msgid "Visual Settings"
+msgstr "表示設定"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:195
+msgid "Page type"
+msgstr "ページタイプ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:196
+msgid "Title"
+msgstr "タイトル"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:198
+msgid "Description"
+msgstr "説明"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:199
+msgid "Intro text"
+msgstr "紹介文"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:200
+msgid "Image or logo URL"
+msgstr "画像またはロゴの URL"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:200
+msgid "Choose image"
+msgstr "画像を選択"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:206
+msgid "Buttons"
+msgstr "ボタン"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:207
+msgid "One button per line: Label | URL"
+msgstr "1 行に 1 つのボタン: ラベル | URL"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:208
+msgid "Social links"
+msgstr "SNS リンク"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:209
+msgid "One social link per line: Platform | URL"
+msgstr "1 行に 1 つの SNS リンク: プラットフォーム | URL"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:215
+msgid "Primary color"
+msgstr "メインカラー"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:216
+msgid "Button color"
+msgstr "ボタンの色"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:217
+msgid "Text color"
+msgstr "文字色"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:218
+msgid "Background mode"
+msgstr "背景モード"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:218
+msgid "Solid"
+msgstr "単色"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:218
+msgid "Gradient"
+msgstr "グラデーション"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:219
+msgid "Background color 1"
+msgstr "背景色 1"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:220
+msgid "Background color 2"
+msgstr "背景色 2"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:221
+msgid "Font family"
+msgstr "フォントファミリー"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:226
+msgid "Effect"
+msgstr "エフェクト"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:227
+msgid "None"
+msgstr "なし"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:228
+msgid "Fade"
+msgstr "フェード"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:229
+msgid "Side fade"
+msgstr "横からフェード"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:230
+msgid "Up fade"
+msgstr "上へフェード"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:231
+msgid "Glow"
+msgstr "グロー"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:232
+msgid "Heart"
+msgstr "ハート"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:234
+msgid "Custom background CSS (optional)"
+msgstr "カスタム背景 CSS (任意)"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:235
+msgid "Title font size"
+msgstr "タイトルのフォントサイズ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:236
+msgid "Description font size"
+msgstr "説明のフォントサイズ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:237
+msgid "Intro text font size"
+msgstr "紹介文のフォントサイズ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:238
+msgid "Logo width"
+msgstr "ロゴの幅"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:240
+msgid "Each bio page keeps its own colors, font, and effect. Use solid or gradient background colors, or override them with custom CSS when needed."
+msgstr "各プロフィールページは独自の色、フォント、エフェクトを保持します。単色またはグラデーションの背景色を使用するか、必要に応じてカスタム CSS で上書きしてください。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:244
+msgid "Create one editable bio page with basic link blocks and QR support."
+msgstr "基本的なリンクブロックと QR に対応した編集可能なプロフィールページを 1 つ作成します。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:245
+msgid "Update Bio Page"
+msgstr "プロフィールページを更新"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:245
+msgid "Save Bio Page"
+msgstr "プロフィールページを保存"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:248
+msgid "Preview"
+msgstr "プレビュー"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:249
+msgid "A live phone-style preview of the saved bio page. Save changes, then refresh the preview if needed."
+msgstr "保存済みプロフィールページのスマートフォン風ライブプレビューです。変更を保存し、必要に応じてプレビューを更新してください。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:251
+msgid "Phone mockup"
+msgstr "スマートフォンのモックアップ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:253
+msgid "Bio page preview"
+msgstr "プロフィールページのプレビュー"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:256
+#: app/modules/admin/pages/class-bio-pages-page.php:281
+msgid "Public URL"
+msgstr "公開 URL"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:258
+msgid "Library"
+msgstr "ライブラリ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:260
+msgid "Bio page not configured yet."
+msgstr "プロフィールページはまだ設定されていません。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:260
+msgid "Set up your bio page from the form on the left."
+msgstr "左側のフォームからプロフィールページを設定してください。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:268
+#: app/modules/admin/pages/class-dashboard-page.php:88
+#: app/modules/admin/pages/class-redirects-page.php:108
+#: app/modules/admin/pages/class-shortlinks-page.php:203
+#: app/modules/admin/pages/class-shortlinks-page.php:396
+msgid "Type"
+msgstr "タイプ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:269
+msgid "Views"
+msgstr "閲覧数"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:270
+#: app/modules/admin/pages/class-dashboard-page.php:35
+msgid "Clicks"
+msgstr "クリック数"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:278
+msgid "Bio page destination."
+msgstr "プロフィールページのリンク先。"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:282
+msgid "Visual"
+msgstr "ビジュアル"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:285
+#: app/modules/admin/pages/class-redirects-page.php:129
+#: app/modules/admin/pages/class-shortlinks-page.php:428
+msgid "Edit"
+msgstr "編集"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:288
+msgid "QR PNG"
+msgstr "QR PNG"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:290
+msgid "Delete this Bio Page?"
+msgstr "このプロフィールページを削除しますか?"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:293
+#: app/modules/admin/pages/class-qr-studio-page.php:161
+#: app/modules/admin/pages/class-redirects-page.php:136
+msgid "Delete"
+msgstr "削除"
+
+#: app/modules/admin/pages/class-dashboard-page.php:27
+#: app/modules/admin/support/class-admin-assets.php:132
+#: app/modules/admin/support/class-admin-assets.php:133
+msgid "Dashboard"
+msgstr "ダッシュボード"
+
+#: app/modules/admin/pages/class-dashboard-page.php:28
+msgid "Linkix command center for smart links, QR assets, redirects, and recent platform activity."
+msgstr "スマートリンク、QR アセット、リダイレクト、最近のアクティビティを管理する Linkix コマンドセンター。"
+
+#: app/modules/admin/pages/class-dashboard-page.php:32
+#: app/modules/admin/pages/class-shortlinks-page.php:141
+#: app/modules/admin/support/class-admin-assets.php:142
+#: app/modules/admin/support/class-admin-assets.php:143
+msgid "Short Links"
+msgstr "短縮リンク"
+
+#: app/modules/admin/pages/class-dashboard-page.php:34
+msgid "QR Studio Items"
+msgstr "QR Studio アイテム"
+
+#: app/modules/admin/pages/class-dashboard-page.php:41
+#: app/modules/admin/support/class-admin-assets.php:121
+msgid "ARN Smart Linkix"
+msgstr "ARN Smart Linkix"
+
+#: app/modules/admin/pages/class-dashboard-page.php:42
+msgid "Advanced QR templates, more Google Fonts, enhanced bio preview devices, deeper customization options, and extended analytics tools are available in the standalone Pro version."
+msgstr "高度な QR テンプレート、追加の Google Fonts、強化されたプレビューデバイス、詳細なカスタマイズオプション、拡張分析ツールは、単体の Pro 版でご利用いただけます。"
+
+#: app/modules/admin/pages/class-dashboard-page.php:44
+msgid "Learn More"
+msgstr "詳細を見る"
+
+#: app/modules/admin/pages/class-dashboard-page.php:49
+msgid "QR and routing status"
+msgstr "QR とルーティングの状態"
+
+#: app/modules/admin/pages/class-dashboard-page.php:51
+#: app/modules/admin/pages/class-qr-studio-page.php:36
+msgid "Saved custom QR"
+msgstr "保存済みカスタム QR"
+
+#: app/modules/admin/pages/class-dashboard-page.php:52
+msgid "Share-ready assets"
+msgstr "共有可能なアセット"
+
+#: app/modules/admin/pages/class-dashboard-page.php:53
+msgid "Latest QR update"
+msgstr "最新の QR 更新"
+
+#: app/modules/admin/pages/class-dashboard-page.php:54
+msgid "Resolver mode"
+msgstr "リゾルバーモード"
+
+#: app/modules/admin/pages/class-dashboard-page.php:54
+#: app/modules/admin/pages/class-shortlinks-page.php:157
+#: app/modules/admin/pages/class-shortlinks-page.php:181
+#: app/modules/admin/pages/class-shortlinks-page.php:202
+msgid "Active"
+msgstr "有効"
+
+#: app/modules/admin/pages/class-dashboard-page.php:59
+msgid "Quick actions"
+msgstr "クイックアクション"
+
+#: app/modules/admin/pages/class-dashboard-page.php:61
+msgid "Manage Short Links"
+msgstr "短縮リンクを管理"
+
+#: app/modules/admin/pages/class-dashboard-page.php:63
+msgid "Run URL Health"
+msgstr "URL ヘルスチェックを実行"
+
+#: app/modules/admin/pages/class-dashboard-page.php:64
+#: app/modules/admin/pages/class-dashboard-page.php:112
+msgid "Open QR Studio"
+msgstr "QR Studio を開く"
+
+#: app/modules/admin/pages/class-dashboard-page.php:66
+msgid "Free-safe shortcuts for the main workflow."
+msgstr "主要なワークフロー向けの無料版ショートカット。"
+
+#: app/modules/admin/pages/class-dashboard-page.php:73
+msgid "Latest short links"
+msgstr "最新の短縮リンク"
+
+#: app/modules/admin/pages/class-dashboard-page.php:89
+#: app/modules/admin/pages/class-qr-studio-page.php:138
+#: app/modules/admin/pages/class-shortlinks-page.php:404
+msgid "Updated"
+msgstr "更新日時"
+
+#: app/modules/admin/pages/class-dashboard-page.php:95
+#: app/modules/admin/pages/class-shortlinks-page.php:269
+msgid "No short links yet."
+msgstr "短縮リンクはまだありません。"
+
+#: app/modules/admin/pages/class-dashboard-page.php:103
+msgid "QR quick workspace"
+msgstr "QR クイックワークスペース"
+
+#: app/modules/admin/pages/class-dashboard-page.php:105
+msgid "Short links ready"
+msgstr "準備済みの短縮リンク"
+
+#: app/modules/admin/pages/class-dashboard-page.php:106
+#: app/modules/admin/pages/class-shortlinks-page.php:161
+msgid "Missing QR"
+msgstr "QR 未作成"
+
+#: app/modules/admin/pages/class-dashboard-page.php:107
+msgid "Bio page"
+msgstr "プロフィールページ"
+
+#: app/modules/admin/pages/class-dashboard-page.php:107
+msgid "Ready"
+msgstr "準備完了"
+
+#: app/modules/admin/pages/class-dashboard-page.php:107
+msgid "Empty"
+msgstr "空"
+
+#: app/modules/admin/pages/class-dashboard-page.php:108
+msgid "Next step"
+msgstr "次のステップ"
+
+#: app/modules/admin/pages/class-dashboard-page.php:108
+msgid "Generate or review assets"
+msgstr "アセットを生成または確認"
+
+#: app/modules/admin/pages/class-dashboard-page.php:111
+msgid "Generate QR from Short Links"
+msgstr "短縮リンクから QR を生成"
+
+#: app/modules/admin/pages/class-dashboard-page.php:114
+msgid "This fills the right side with a real workflow block instead of leaving the dashboard visually empty."
+msgstr "ダッシュボードを空のままにせず、右側に実際のワークフローブロックを表示します。"
+
+#: app/modules/admin/pages/class-dashboard-page.php:118
+msgid "Recent redirects"
+msgstr "最近のリダイレクト"
+
+#: app/modules/admin/pages/class-dashboard-page.php:135
+#: app/modules/admin/pages/class-redirects-page.php:109
+msgid "Origin"
+msgstr "送信元"
+
+#: app/modules/admin/pages/class-dashboard-page.php:136
+#: app/modules/admin/pages/class-qr-studio-page.php:137
+#: app/modules/admin/pages/class-redirects-page.php:111
+#: app/modules/admin/pages/class-shortlinks-page.php:403
+msgid "Created"
+msgstr "作成日時"
+
+#: app/modules/admin/pages/class-dashboard-page.php:142
+msgid "No redirects yet."
+msgstr "リダイレクトはまだありません。"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:26
+msgid "Create your own QR code"
+msgstr "独自の QR コードを作成"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:27
+msgid "Create standalone QR assets in one studio, keep them listed, then download or delete them without creating a smartlink record."
+msgstr "1 つのスタジオで単独の QR アセットを作成して一覧で管理し、スマートリンクのレコードを作成せずにダウンロードまたは削除できます。"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:37
+msgid "PNG assets"
+msgstr "PNG アセット"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:38
+msgid "Default size"
+msgstr "デフォルトサイズ"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:39
+msgid "Provider"
+msgstr "プロバイダー"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:39
+msgid "Pure PHP"
+msgstr "純粋な PHP"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:44
+msgid "QR generate"
+msgstr "QR 生成"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:45
+msgid "QR list"
+msgstr "QR 一覧"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:53
+msgid "QR Studio composer"
+msgstr "QR Studio 作成ツール"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:54
+msgid "Build one-off QR codes for URLs or plain text and generate a fixed 512px PNG output."
+msgstr "URL またはプレーンテキスト用の単発 QR コードを作成し、512px 固定の PNG を出力します。"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:56
+msgid "Back to Short Links"
+msgstr "短縮リンクに戻る"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:63
+msgid "Preview area"
+msgstr "プレビューエリア"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:64
+msgid "New QR items appear below after saving. Use this panel as a clean one-line workspace instead of a tall stacked layout."
+msgstr "保存後、新しい QR アイテムが下に表示されます。縦長のレイアウトではなく、すっきりした 1 行のワークスペースとしてこのパネルをご利用ください。"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:74
+msgid "Label"
+msgstr "ラベル"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:74
+msgid "Summer menu QR"
+msgstr "夏メニュー QR"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:75
+msgid "QR Size"
+msgstr "QR サイズ"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:76
+msgid "Text for scan"
+msgstr "スキャン用テキスト"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:76
+msgid "Scan me"
+msgstr "スキャンしてください"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:79
+msgid "Content to encode"
+msgstr "エンコードするコンテンツ"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:82
+msgid "Create QR code"
+msgstr "QR コードを作成"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:83
+msgid "PNG output is generated at 512px."
+msgstr "PNG は 512px で出力されます。"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:95
+msgid "Saved custom QR codes"
+msgstr "保存済みのカスタム QR コード"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:96
+msgid "Manage your standalone QR library from one place."
+msgstr "単独の QR ライブラリを一か所で管理します。"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:120
+msgid "Custom QR preview"
+msgstr "カスタム QR プレビュー"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:143
+msgid "Copy content"
+msgstr "コンテンツをコピー"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:151
+#: app/modules/admin/pages/class-shortlinks-page.php:435
+msgid "Download PNG"
+msgstr "PNG をダウンロード"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:154
+msgid "Scan text"
+msgstr "スキャンテキスト"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:170
+msgid "No custom QR codes saved yet."
+msgstr "保存済みのカスタム QR コードはまだありません。"
+
+#: app/modules/admin/pages/class-redirects-page.php:49
+msgid "Manage manual redirects from one place."
+msgstr "手動リダイレクトを一か所で管理します。"
+
+#: app/modules/admin/pages/class-redirects-page.php:56
+msgid "Edit Redirect"
+msgstr "リダイレクトを編集"
+
+#: app/modules/admin/pages/class-redirects-page.php:56
+msgid "Add Redirect"
+msgstr "リダイレクトを追加"
+
+#: app/modules/admin/pages/class-redirects-page.php:63
+msgid "Source Path"
+msgstr "ソースパス"
+
+#: app/modules/admin/pages/class-redirects-page.php:66
+#: app/modules/admin/pages/class-shortlinks-page.php:201
+msgid "Target URL"
+msgstr "ターゲット URL"
+
+#: app/modules/admin/pages/class-redirects-page.php:70
+msgid "Redirect Type"
+msgstr "リダイレクトの種類"
+
+#: app/modules/admin/pages/class-redirects-page.php:72
+msgid "301 Permanent"
+msgstr "301 恒久的"
+
+#: app/modules/admin/pages/class-redirects-page.php:73
+msgid "302 Temporary"
+msgstr "302 一時的"
+
+#: app/modules/admin/pages/class-redirects-page.php:77
+msgid "Update Redirect"
+msgstr "リダイレクトを更新"
+
+#: app/modules/admin/pages/class-redirects-page.php:77
+msgid "Save Redirect"
+msgstr "リダイレクトを保存"
+
+#: app/modules/admin/pages/class-redirects-page.php:79
+msgid "Add New"
+msgstr "新規追加"
+
+#: app/modules/admin/pages/class-redirects-page.php:86
+msgid "Redirect Overview"
+msgstr "リダイレクトの概要"
+
+#. translators: %d: total number of redirects.
+#: app/modules/admin/pages/class-redirects-page.php:89
+#, php-format
+msgid "Total redirects: %d"
+msgstr "リダイレクト総数: %d"
+
+#. translators: %d: number of manually created redirects.
+#: app/modules/admin/pages/class-redirects-page.php:91
+#, php-format
+msgid "Manual redirects: %d"
+msgstr "手動リダイレクト: %d"
+
+#. translators: %d: total number of redirect hits.
+#: app/modules/admin/pages/class-redirects-page.php:93
+#, php-format
+msgid "Total hits: %d"
+msgstr "総ヒット数: %d"
+
+#: app/modules/admin/pages/class-redirects-page.php:99
+msgid "Redirect Records"
+msgstr "リダイレクト記録"
+
+#: app/modules/admin/pages/class-redirects-page.php:100
+msgid "Search source path or target…"
+msgstr "ソースパスまたはターゲットを検索…"
+
+#: app/modules/admin/pages/class-redirects-page.php:102
+msgid "No redirect records found yet."
+msgstr "リダイレクト記録はまだありません。"
+
+#: app/modules/admin/pages/class-redirects-page.php:112
+msgid "Actions"
+msgstr "操作"
+
+#: app/modules/admin/pages/class-redirects-page.php:120
+msgid "Auto"
+msgstr "自動"
+
+#: app/modules/admin/pages/class-redirects-page.php:120
+msgid "Manual"
+msgstr "手動"
+
+#: app/modules/admin/pages/class-redirects-page.php:171
+msgid "Redirect deleted."
+msgstr "リダイレクトを削除しました。"
+
+#: app/modules/admin/pages/class-redirects-page.php:185
+msgid "Please provide a valid source path, target URL, and redirect type."
+msgstr "有効なソースパス、ターゲット URL、リダイレクトの種類を指定してください。"
+
+#: app/modules/admin/pages/class-redirects-page.php:205
+msgid "Redirect updated."
+msgstr "リダイレクトを更新しました。"
+
+#: app/modules/admin/pages/class-redirects-page.php:205
+msgid "Redirect saved."
+msgstr "リダイレクトを保存しました。"
+
+#: app/modules/admin/pages/class-settings-page.php:21
+msgid "You are not allowed to save Linkix settings."
+msgstr "Linkix の設定を保存する権限がありません。"
+
+#: app/modules/admin/pages/class-settings-page.php:25
+#: app/modules/admin/support/class-admin-request.php:42
+msgid "Security check failed."
+msgstr "セキュリティチェックに失敗しました。"
+
+#: app/modules/admin/pages/class-settings-page.php:140
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:648
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+#: app/modules/admin/pages/class-settings-page.php:161
+#: app/modules/admin/support/class-admin-assets.php:214
+#: app/modules/admin/support/class-admin-assets.php:215
+msgid "Settings"
+msgstr "設定"
+
+#: app/modules/admin/pages/class-settings-page.php:161
+msgid "Configure shortlink behavior, QR defaults, routing rules, analytics collection, language loading, and maintenance preferences."
+msgstr "短縮リンクの動作、QR の既定値、ルーティングルール、アナリティクス収集、言語の読み込み、メンテナンス設定を構成します。"
+
+#: app/modules/admin/pages/class-settings-page.php:170
+msgid "QR & branding"
+msgstr "QR とブランディング"
+
+#: app/modules/admin/pages/class-settings-page.php:172
+#: app/modules/admin/pages/class-settings-page.php:224
+msgid "Language"
+msgstr "言語"
+
+#: app/modules/admin/pages/class-settings-page.php:173
+msgid "Maintenance"
+msgstr "メンテナンス"
+
+#: app/modules/admin/pages/class-settings-page.php:185
+msgid "Shortlink settings"
+msgstr "短縮リンク設定"
+
+#: app/modules/admin/pages/class-settings-page.php:186
+msgid "Shortlink prefix"
+msgstr "短縮リンクのプレフィックス"
+
+#: app/modules/admin/pages/class-settings-page.php:187
+msgid "After changing the prefix, save settings once so rewrite rules update."
+msgstr "プレフィックスを変更した後は、リライトルールを更新するために一度設定を保存してください。"
+
+#: app/modules/admin/pages/class-settings-page.php:189
+msgid "Module control"
+msgstr "モジュール管理"
+
+#: app/modules/admin/pages/class-settings-page.php:199
+msgid "QR defaults"
+msgstr "QR の既定値"
+
+#: app/modules/admin/pages/class-settings-page.php:200
+msgid "Enable QR previews and downloads for shortlinks"
+msgstr "短縮リンクの QR プレビューとダウンロードを有効化"
+
+#: app/modules/admin/pages/class-settings-page.php:201
+msgid "Generate QR output automatically when a shortlink exists"
+msgstr "短縮リンクが存在する場合に QR を自動生成"
+
+#: app/modules/admin/pages/class-settings-page.php:202
+msgid "Default QR size"
+msgstr "既定の QR サイズ"
+
+#: app/modules/admin/pages/class-settings-page.php:203
+msgid "Default QR format"
+msgstr "既定の QR 形式"
+
+#: app/modules/admin/pages/class-settings-page.php:204
+msgid "PNG output is generated at 512px. SVG, HTML and card exports are not included in this edition."
+msgstr "PNG は 512px で出力されます。SVG、HTML、カードのエクスポートはこのエディションには含まれていません。"
+
+#: app/modules/admin/pages/class-settings-page.php:206
+msgid "QR branding"
+msgstr "QR ブランディング"
+
+#: app/modules/admin/pages/class-settings-page.php:207
+msgid "Foreground color"
+msgstr "前景色"
+
+#: app/modules/admin/pages/class-settings-page.php:208
+msgid "Background color"
+msgstr "背景色"
+
+#: app/modules/admin/pages/class-settings-page.php:209
+msgid "Transparent background"
+msgstr "透明な背景"
+
+#: app/modules/admin/pages/class-settings-page.php:214
+msgid "Analytics collection"
+msgstr "アナリティクス収集"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Enable analytics module"
+msgstr "アナリティクスモジュールを有効化"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Collect shortlink hits"
+msgstr "短縮リンクのヒットを収集"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Collect redirect hits"
+msgstr "リダイレクトのヒットを収集"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Collect blocked conflicts"
+msgstr "ブロックされた競合を収集"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Collect unresolved requests"
+msgstr "未解決のリクエストを収集"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Store referrer classification"
+msgstr "リファラー分類を保存"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Store device classification"
+msgstr "デバイス分類を保存"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Keep raw event logs"
+msgstr "生のイベントログを保持"
+
+#: app/modules/admin/pages/class-settings-page.php:219
+msgid "Retention days"
+msgstr "保持日数"
+
+#: app/modules/admin/pages/class-settings-page.php:225
+msgid "Text domain"
+msgstr "テキストドメイン"
+
+#: app/modules/admin/pages/class-settings-page.php:225
+msgid "Translations load automatically from wp-content/languages/plugins (WordPress.org language packs); on WordPress 6.7 or later the plugin's /languages folder is also used."
+msgstr "翻訳は wp-content/languages/plugins (WordPress.org 言語パック) から自動的に読み込まれます。WordPress 6.7 以降ではプラグインの /languages フォルダーも使用されます。"
+
+#: app/modules/admin/pages/class-settings-page.php:230
+msgid "Uninstall cleanup"
+msgstr "アンインストール時のクリーンアップ"
+
+#: app/modules/admin/pages/class-settings-page.php:231
+msgid "Enable cleanup on uninstall"
+msgstr "アンインストール時のクリーンアップを有効化"
+
+#: app/modules/admin/pages/class-settings-page.php:232
+msgid "Also delete generated QR files"
+msgstr "生成された QR ファイルも削除"
+
+#: app/modules/admin/pages/class-settings-page.php:233
+msgid "Cleanup runs only when the plugin is deleted from WordPress. Normal deactivation keeps all data intact."
+msgstr "クリーンアップはプラグインを WordPress から削除したときにのみ実行されます。通常の無効化ではすべてのデータが保持されます。"
+
+#: app/modules/admin/pages/class-settings-page.php:236
+msgid "Save Settings"
+msgstr "設定を保存"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:53
+msgid "You do not have permission to manage Linkix short links."
+msgstr "Linkix の短縮リンクを管理する権限がありません。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:86
+msgid "Short link updated."
+msgstr "短縮リンクを更新しました。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:86
+#: app/modules/admin/support/class-admin-assets.php:93
+msgid "Short link created."
+msgstr "短縮リンクを作成しました。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:91
+msgid "Short link deleted."
+msgstr "短縮リンクを削除しました。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:142
+msgid "Short links now include a managed QR subsystem with bulk actions, status tracking, maintenance tools, and local pure PHP generation."
+msgstr "短縮リンクには、一括操作、ステータス追跡、メンテナンスツール、ローカルの純粋な PHP 生成を備えた QR 管理サブシステムが含まれるようになりました。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:156
+msgid "Total Links"
+msgstr "リンク総数"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:158
+#: app/modules/admin/pages/class-shortlinks-page.php:182
+#: app/modules/admin/pages/class-shortlinks-page.php:202
+msgid "Disabled"
+msgstr "無効"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:159
+msgid "Total Hits"
+msgstr "総ヒット数"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:160
+msgid "Total QR Codes"
+msgstr "QR コード総数"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:168
+msgid "Shortlink workspace"
+msgstr "短縮リンクワークスペース"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:169
+msgid "Bulk generate, regenerate, export PNG, and maintain QR assets from one screen."
+msgstr "QR アセットの一括生成、再生成、PNG エクスポート、メンテナンスを一つの画面で行えます。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:170
+msgid "Search all short links"
+msgstr "すべての短縮リンクを検索"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:175
+msgid "Search short links"
+msgstr "短縮リンクを検索"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:176
+msgid "Search slug, target, or object type…"
+msgstr "スラッグ、ターゲット、オブジェクトタイプを検索…"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:179
+msgid "Filter short links by status"
+msgstr "ステータスで短縮リンクを絞り込み"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:180
+msgid "All statuses"
+msgstr "すべてのステータス"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:185
+msgid "Open content list"
+msgstr "コンテンツ一覧を開く"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:191
+msgid "Edit short link"
+msgstr "短縮リンクを編集"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:191
+#: app/modules/admin/pages/class-shortlinks-page.php:207
+msgid "Add short link"
+msgstr "短縮リンクを追加"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:192
+msgid "Create direct short links or adjust an existing slug and target from here."
+msgstr "ここで直接短縮リンクを作成したり、既存のスラッグとターゲットを調整したりできます。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:200
+msgid "Short slug (optional)"
+msgstr "短縮スラッグ (任意)"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:202
+msgid "Status"
+msgstr "ステータス"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:207
+msgid "Update short link"
+msgstr "短縮リンクを更新"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:209
+msgid "Add new"
+msgstr "新規追加"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:212
+msgid "Leave the short slug empty for a random 5-character slug."
+msgstr "短縮スラッグを空欄にすると、ランダムな5文字のスラッグが使用されます。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:213
+msgid "Smart App bridge rows can be edited here too. Their target should normally point to the related /app/ link."
+msgstr "Smart App ブリッジの行もここで編集できます。ターゲットは通常、関連する /app/ リンクを指す必要があります。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:216
+msgid "Delete this short link?"
+msgstr "この短縮リンクを削除しますか？"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:221
+msgid "Delete short link"
+msgstr "短縮リンクを削除"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:227
+msgid "QR maintenance tools"
+msgstr "QR メンテナンスツール"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:234
+msgid "Select all"
+msgstr "すべて選択"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:236
+msgid "Bulk QR generate"
+msgstr "QR を一括生成"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:237
+msgid "Bulk regenerate"
+msgstr "一括再生成"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:238
+msgid "Bulk PNG export"
+msgstr "PNG を一括エクスポート"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:240
+msgid "Run bulk action"
+msgstr "一括操作を実行"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:248
+msgid "Missing QR scan"
+msgstr "不足している QR をスキャン"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:249
+msgid "Regenerate missing QR"
+msgstr "不足している QR を再生成"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:250
+msgid "Cleanup orphan QR files"
+msgstr "孤立した QR ファイルをクリーンアップ"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:251
+msgid "Rebuild all QR"
+msgstr "すべての QR を再構築"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:255
+msgid "Pure PHP QR engine is active."
+msgstr "純粋な PHP QR エンジンが有効です。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:290
+#: app/modules/admin/pages/class-url-health-page.php:133
+msgid "The last background scan stopped before it finished. Run it again; if it stops again, check that WP-Cron runs on this site."
+msgstr "前回のバックグラウンドスキャンは完了前に停止しました。もう一度実行してください。再び停止する場合は、このサイトで WP-Cron が動作しているか確認してください。"
+
+#. translators: %d: number of QR files checked so far.
+#: app/modules/admin/pages/class-shortlinks-page.php:296
+#, php-format
+msgid "QR maintenance is running in the background: %d QR files checked so far. Reload this page to see the result."
+msgstr "QR メンテナンスをバックグラウンドで実行中です: これまでに %d 件の QR ファイルを確認しました。このページを再読み込みして結果を確認してください。"
+
+#. translators: %d: number of short links checked so far.
+#: app/modules/admin/pages/class-shortlinks-page.php:299
+#, php-format
+msgid "QR maintenance is running in the background: %d short links checked so far. Reload this page to see the result."
+msgstr "QR メンテナンスをバックグラウンドで実行中です: これまでに %d 件の短縮リンクを確認しました。このページを再読み込みして結果を確認してください。"
+
+#. translators: %d: number of regenerated shortlinks.
+#: app/modules/admin/pages/class-shortlinks-page.php:312
+#, php-format
+msgid "Regenerated missing QR assets for %d shortlinks."
+msgstr "%d 件の短縮リンクの欠落 QR アセットを再生成しました。"
+
+#. translators: %d: number of removed files.
+#: app/modules/admin/pages/class-shortlinks-page.php:315
+#, php-format
+msgid "Removed %d orphan QR files."
+msgstr "孤立した QR ファイルを %d 件削除しました。"
+
+#. translators: %d: number of rebuilt shortlinks.
+#: app/modules/admin/pages/class-shortlinks-page.php:318
+#, php-format
+msgid "Rebuilt QR assets for %d shortlinks."
+msgstr "%d 件の短縮リンクの QR アセットを再構築しました。"
+
+#. translators: %d: number of shortlinks missing QR assets.
+#: app/modules/admin/pages/class-shortlinks-page.php:321
+#, php-format
+msgid "Missing QR scan completed. %d shortlinks need regeneration."
+msgstr "欠落 QR のスキャンが完了しました。%d 件の短縮リンクで再生成が必要です。"
+
+#. translators: 1: number of QR files checked, 2: date and time the maintenance
+#. finished.
+#: app/modules/admin/pages/class-shortlinks-page.php:325
+#, php-format
+msgid "QR files checked: %1$d. Finished: %2$s."
+msgstr "確認した QR ファイル: %1$d 件。完了: %2$s。"
+
+#. translators: 1: number of short links checked, 2: date and time the
+#. maintenance finished.
+#: app/modules/admin/pages/class-shortlinks-page.php:328
+#, php-format
+msgid "Short links checked: %1$d. Finished: %2$s."
+msgstr "確認した短縮リンク: %1$d 件。完了: %2$s。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:348
+msgid "No target URL stored yet."
+msgstr "ターゲット URL はまだ保存されていません。"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:370
+msgid "Short slug"
+msgstr "短縮スラッグ"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:397
+msgid "Format"
+msgstr "形式"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:398
+msgid "Print Ready"
+msgstr "印刷対応"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:398
+#: app/modules/admin/pages/class-shortlinks-page.php:399
+msgid "Yes"
+msgstr "はい"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:398
+#: app/modules/admin/pages/class-shortlinks-page.php:399
+msgid "No"
+msgstr "いいえ"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:399
+msgid "QR Exists"
+msgstr "QR あり"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:405
+msgid "Last Generated"
+msgstr "最終生成日時"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:415
+msgid "Target:"
+msgstr "ターゲット:"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:420
+msgid "Link:"
+msgstr "リンク:"
+
+#. translators: %d: number of URLs refreshed so far.
+#: app/modules/admin/pages/class-url-health-page.php:138
+#, php-format
+msgid "URL Health scan is running in the background: %d URLs refreshed so far. Reload this page to see the latest results."
+msgstr "URL ヘルススキャンをバックグラウンドで実行中です: これまでに %d 件の URL を更新しました。最新の結果を確認するにはこのページを再読み込みしてください。"
+
+#: app/modules/admin/pages/class-url-health-page.php:300
+msgid "Untitled"
+msgstr "無題"
+
+#: app/modules/admin/pages/class-url-health-page.php:311
+msgid "Safety"
+msgstr "安全性"
+
+#: app/modules/admin/pages/class-url-health-page.php:329
+msgid "Type / Intent"
+msgstr "タイプ / 意図"
+
+#: app/modules/admin/pages/class-url-health-page.php:332
+msgid "Title Alignment"
+msgstr "タイトルの整合性"
+
+#: app/modules/admin/pages/class-url-health-page.php:333
+#: app/modules/admin/pages/class-url-health-page.php:341
+msgid "Conflict Status"
+msgstr "競合ステータス"
+
+#: app/modules/admin/pages/class-url-health-page.php:334
+msgid "Depth"
+msgstr "階層"
+
+#: app/modules/admin/pages/class-url-health-page.php:335
+msgid "Issues"
+msgstr "問題"
+
+#: app/modules/admin/support/class-admin-assets.php:94
+msgid "Copied to clipboard."
+msgstr "クリップボードにコピーしました。"
+
+#: app/modules/admin/support/class-admin-assets.php:95
+msgid "Copy failed. Please copy it manually."
+msgstr "コピーに失敗しました。手動でコピーしてください。"
+
+#: app/modules/admin/support/class-admin-assets.php:96
+msgid "Action failed."
+msgstr "操作に失敗しました。"
+
+#: app/modules/admin/support/class-admin-assets.php:97
+msgid "Generate a new short link and disable the current active one?"
+msgstr "新しい短縮リンクを生成し、現在有効なリンクを無効にしますか？"
+
+#: app/modules/admin/support/class-admin-assets.php:98
+msgid "Delete this redirect?"
+msgstr "このリダイレクトを削除しますか？"
+
+#: app/modules/admin/support/class-admin-assets.php:99
+msgid "Changes will be analyzed live."
+msgstr "変更はリアルタイムで分析されます。"
+
+#: app/modules/admin/support/class-admin-assets.php:100
+msgid "Analyzing…"
+msgstr "分析中…"
+
+#: app/modules/admin/support/class-admin-assets.php:101
+msgid "Unsaved changes"
+msgstr "未保存の変更"
+
+#: app/modules/admin/support/class-admin-assets.php:102
+msgid "Saved"
+msgstr "保存しました"
+
+#: app/modules/admin/support/class-admin-assets.php:103
+msgid "QR preview is ready."
+msgstr "QR プレビューの準備ができました。"
+
+#: app/modules/admin/support/class-admin-assets.php:104
+msgid "Local QR print view is ready."
+msgstr "ローカル QR 印刷ビューの準備ができました。"
+
+#: app/modules/admin/support/class-admin-assets.php:105
+msgid "Branded QR card export is ready."
+msgstr "ブランド QR カードのエクスポートの準備ができました。"
+
+#: app/modules/admin/support/class-admin-assets.php:106
+msgid "Live bio preview could not be updated."
+msgstr "ライブプロフィールプレビューを更新できませんでした。"
+
+#. Plugin Name of the plugin
+#: app/modules/admin/support/class-admin-assets.php:120
+#: app/modules/admin/views/layout/page-header.php:23 arnsmart-url-manager.php
+msgid "ARN Smart URL Manager"
+msgstr "ARN Smart URL Manager"
+
+#: app/modules/admin/support/class-admin-custom-qr-store.php:95
+msgid "QR engine is not available."
+msgstr "QR エンジンを利用できません。"
+
+#: app/modules/admin/support/class-admin-custom-qr-store.php:121
+msgid "Custom QR generation failed."
+msgstr "カスタム QR の生成に失敗しました。"
+
+#: app/modules/admin/support/class-admin-layout.php:45
+msgid "Search"
+msgstr "検索"
+
+#. translators: %s: number of records.
+#: app/modules/admin/support/class-admin-layout.php:66
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s 件"
+
+#: app/modules/admin/support/class-admin-layout.php:68
+msgid "Previous page"
+msgstr "前のページ"
+
+#. translators: 1: current page, 2: number of pages.
+#: app/modules/admin/support/class-admin-layout.php:71
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr "%1$s / %2$s ページ"
+
+#: app/modules/admin/support/class-admin-layout.php:73
+msgid "Next page"
+msgstr "次のページ"
+
+#: app/modules/admin/support/class-admin-request.php:34
+msgid "You are not allowed to perform this action."
+msgstr "この操作を実行する権限がありません。"
+
+#: app/modules/admin/views/layout/page-header.php:17
+msgid "Linkix by ARN Smart"
+msgstr "Linkix by ARN Smart"
+
+#: app/modules/bio-pages/service.php:140
+msgid "Please choose a valid page type."
+msgstr "有効なページタイプを選択してください。"
+
+#: app/modules/bio-pages/service.php:144
+msgid "Please enter a title."
+msgstr "タイトルを入力してください。"
+
+#: app/modules/bio-pages/service.php:148
+msgid "Please enter a valid image or logo URL."
+msgstr "有効な画像またはロゴの URL を入力してください。"
+
+#: app/modules/bio-pages/service.php:153
+msgid "Please add at least intro text, one button, or one social link."
+msgstr "紹介文、ボタン、ソーシャルリンクのいずれかを少なくとも1つ追加してください。"
+
+#: app/modules/redirects/repository.php:42
+msgid "Redirect record not found."
+msgstr "リダイレクトのレコードが見つかりません。"
+
+#: app/modules/redirects/repository.php:46
+#: app/modules/redirects/repository.php:59
+msgid "A redirect with the same source path already exists."
+msgstr "同じソースパスのリダイレクトがすでに存在します。"
+
+#: app/modules/redirects/repository.php:51
+#: app/modules/redirects/repository.php:62
+msgid "The redirect could not be saved. Shorten the source path or the destination and try again."
+msgstr "リダイレクトを保存できませんでした。ソースパスまたはリダイレクト先を短くして、もう一度お試しください。"
+
+#: app/modules/shortlinks/qr-engine.php:183
+msgid "QR generation requires GD extension and phpqrcode library."
+msgstr "QR の生成には GD 拡張と phpqrcode ライブラリが必要です。"
+
+#: app/modules/shortlinks/qr-engine.php:190
+msgid "Could not write PNG file."
+msgstr "PNG ファイルを書き込めませんでした。"
+
+#: app/modules/shortlinks/service.php:37 app/modules/shortlinks/service.php:60
+msgid "Please enter a valid target URL."
+msgstr "有効なターゲット URL を入力してください。"
+
+#: app/modules/shortlinks/service.php:48
+msgid "The short link could not be saved. Use a shorter slug and try again."
+msgstr "短縮リンクを保存できませんでした。より短いスラッグを使用して、もう一度お試しください。"
+
+#: app/modules/shortlinks/service.php:56
+msgid "Short link not found."
+msgstr "短縮リンクが見つかりません。"
+
+#: app/modules/shortlinks/service.php:72
+msgid "Could not update short link."
+msgstr "短縮リンクを更新できませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:103
+msgid "Working…"
+msgstr "処理中…"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:104
+msgid "The request failed. Reload the page and try again."
+msgstr "リクエストに失敗しました。ページを再読み込みして、もう一度お試しください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:105
+msgid "Remove the saved key for this provider?"
+msgstr "このプロバイダーの保存済みキーを削除しますか？"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:106
+msgid "Delete the whole AI usage history of this site?"
+msgstr "このサイトの AI 使用履歴をすべて削除しますか？"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:108
+#: includes/arn-free-ai/view-admin.php:22
+msgid "No key yet"
+msgstr "キー未設定"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:109
+#: includes/arn-free-ai/view-admin.php:23
+msgid "Key from wp-config.php"
+msgstr "wp-config.php のキー"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:111
+msgid "Pick a model from the list in the Model ID box."
+msgstr "モデル ID ボックスの一覧からモデルを選択してください。"
+
+#. translators: 1: milliseconds, 2: provider and model.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:279
+#, php-format
+msgid "Connection works. The AI answered in %1$d ms (%2$s)."
+msgstr "接続は正常です。AI は %1$d ミリ秒で応答しました (%2$s)。"
+
+#. translators: 1: input tokens, 2: output tokens.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:285
+#, php-format
+msgid "Tokens: %1$s in / %2$s out."
+msgstr "トークン: 入力 %1$s / 出力 %2$s。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:290
+msgid "(estimated)"
+msgstr "(推定)"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:321
+#: includes/arn-free-ai/class-arn-free-ai.php:245
+msgid "Enter the API key again to use it with a new endpoint."
+msgstr "新しいエンドポイントで使用するには、API キーを再入力してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:326
+msgid "Enter the API key for this provider first."
+msgstr "まずこのプロバイダーの API キーを入力してください。"
+
+#. translators: %d: number of models.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:338
+#, php-format
+msgid "%d model found."
+msgid_plural "%d models found."
+msgstr[0] "%d 個のモデルが見つかりました。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:352
+msgid "Unknown provider."
+msgstr "不明なプロバイダーです。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:363
+msgid "The saved key could not be removed."
+msgstr "保存済みキーを削除できませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:366
+msgid "The saved key was removed."
+msgstr "保存済みキーを削除しました。"
+
+#. translators: %s: constant name.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:369
+#, php-format
+msgid "The key in wp-config.php (%s) is still used; remove that line to stop it."
+msgstr "wp-config.php のキー (%s) は引き続き使用されます。停止するにはその行を削除してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:388
+msgid "The usage history could not be deleted."
+msgstr "使用履歴を削除できませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:391
+msgid "The usage history was deleted."
+msgstr "使用履歴を削除しました。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:592
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:606
+msgid "You do not have permission to do this."
+msgstr "この操作を行う権限がありません。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:603
+msgid "The page has expired. Reload it and try again."
+msgstr "ページの有効期限が切れました。再読み込みして、もう一度お試しください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:618
+msgid "The request contained unexpected values. Reload the page and try again."
+msgstr "リクエストに予期しない値が含まれていました。ページを再読み込みして、もう一度お試しください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:649
+msgid "The old AI settings of the plugin were removed."
+msgstr "プラグインの古い AI 設定を削除しました。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:650
+msgid "All ARN Free AI settings, keys and usage were deleted."
+msgstr "ARN Free AI のすべての設定、キー、使用状況を削除しました。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:651
+msgid "The settings were changed in another window. Nothing was saved; check the values below and save again."
+msgstr "設定が別のウィンドウで変更されました。何も保存されていません。以下の値を確認して、もう一度保存してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:652
+#: includes/arn-free-ai/class-arn-free-ai.php:79
+msgid "The settings are being saved elsewhere. Try again in a moment."
+msgstr "設定が別の場所で保存中です。しばらくしてからもう一度お試しください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:653
+msgid "This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing). Nothing was saved. You can put the key in wp-config.php instead."
+msgstr "このサーバーでは API キーを暗号化できません (AES-256-GCM 対応の OpenSSL がありません)。何も保存されていません。代わりにキーを wp-config.php に記述できます。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:654
+msgid "An API key has an unexpected form (spaces, characters other than letters, digits and symbols, or more than 1024 characters). Nothing was saved."
+msgstr "API キーの形式が想定外です (空白、英数字・記号以外の文字、または 1024 文字超)。何も保存されていません。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:655
+msgid "The form contained unexpected values. Nothing was saved; reload the page and save again."
+msgstr "フォームに予期しない値が含まれていました。何も保存されていません。ページを再読み込みして、もう一度保存してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:656
+msgid "The compatible provider address must be a public HTTPS address. Nothing was saved."
+msgstr "互換プロバイダーのアドレスは公開 HTTPS アドレスである必要があります。何も保存されていません。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:657
+msgid "WordPress AI needs WordPress 7.0 or later. Nothing was saved."
+msgstr "WordPress AI には WordPress 7.0 以降が必要です。何も保存されていません。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:658
+msgid "Enter the API key again or remove the saved key before changing the compatible provider address. Nothing was saved."
+msgstr "互換プロバイダーのアドレスを変更する前に、API キーを再入力するか保存済みキーを削除してください。何も保存されていません。"
+
+#. translators: %s: constant name.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:660
+#, php-format
+msgid "The compatible provider key comes from wp-config.php (%s), so it is sent only to the saved address. To use another address, remove that line from wp-config.php, change the address, then add the key for the new address. Nothing was saved."
+msgstr "互換プロバイダーのキーは wp-config.php (%s) から取得されるため、保存済みのアドレスにのみ送信されます。別のアドレスを使用するには、wp-config.php からその行を削除し、アドレスを変更してから、新しいアドレス用のキーを追加してください。何も保存されていません。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:661
+msgid "Tick the confirmation box to delete all ARN Free AI data."
+msgstr "ARN Free AI のすべてのデータを削除するには、確認ボックスにチェックを入れてください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:662
+msgid "The old AI settings could not be removed. Try again, or contact support."
+msgstr "古い AI 設定を削除できませんでした。もう一度お試しいただくか、サポートにお問い合わせください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-media.php:29
+msgid "The image could not be found in the media library."
+msgstr "メディアライブラリに画像が見つかりませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-media.php:34
+msgid "Only JPEG, PNG, WebP and GIF images can be sent to the AI."
+msgstr "AI に送信できるのは JPEG、PNG、WebP、GIF 画像のみです。"
+
+#: includes/arn-free-ai/class-arn-free-ai-media.php:79
+msgid "No readable copy of this image up to 4 MB was found, so nothing was sent."
+msgstr "この画像の 4 MB 以下の読み取り可能なコピーが見つからなかったため、何も送信されませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:48
+msgid "The old AI settings could not be read."
+msgstr "古い AI 設定を読み込めませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:164
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:186
+msgid "The migration is already running in another window."
+msgstr "移行は別のウィンドウですでに実行中です。"
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:243
+msgid "An old API key could not be stored safely, so nothing was changed."
+msgstr "古い API キーを安全に保存できなかったため、何も変更されていません。"
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:323
+msgid "AI usage storage is not ready yet."
+msgstr "AI 使用状況の保存領域はまだ準備できていません。"
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:333
+msgid "Old AI usage could not be imported."
+msgstr "古い AI 使用状況をインポートできませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:341
+msgid "The imported AI usage does not match the old totals, so the old data was kept."
+msgstr "インポートした AI 使用状況が古い合計と一致しないため、古いデータを保持しました。"
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:400
+msgid "An old API key could not be removed from the plugin settings."
+msgstr "プラグイン設定から古い API キーを削除できませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:408
+msgid "Old AI usage could not be removed from the plugin settings."
+msgstr "プラグイン設定から古い AI 使用状況を削除できませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:79
+msgid "OpenAI-compatible / self-hosted"
+msgstr "OpenAI 互換 / セルフホスト"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:113
+msgid "Choose an AI provider under Settings → ARN Free AI."
+msgstr "設定 → ARN Free AI で AI プロバイダーを選択してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:149
+#: includes/arn-free-ai/class-arn-free-ai.php:236
+msgid "Choose a provider first."
+msgstr "まずプロバイダーを選択してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:156
+msgid "Enter the full chat-completions address first (it ends with /chat/completions)."
+msgstr "まず chat-completions の完全なアドレスを入力してください (末尾は /chat/completions)。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:197
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:564
+msgid "The AI provider could not be reached."
+msgstr "AI プロバイダーに接続できませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:232
+msgid "The provider returned no chat models for this key."
+msgstr "このキーに対してプロバイダーからチャットモデルが返されませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:261
+msgid "The provider address must be a public HTTPS address."
+msgstr "プロバイダーのアドレスは公開 HTTPS アドレスである必要があります。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:561
+msgid "The AI provider did not answer in time. Try again, or choose a faster model."
+msgstr "AI プロバイダーが時間内に応答しませんでした。もう一度お試しいただくか、より高速なモデルを選択してください。"
+
+#. translators: %d: how many times the request was sent.
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:622
+#, php-format
+msgid "The AI provider refused the request because of a rate limit or quota (HTTP 429). It was tried %d time. Wait a minute, check the plan or quota in your provider account, or choose another model."
+msgid_plural "The AI provider refused the request because of a rate limit or quota (HTTP 429). It was tried %d times. Wait a minute, check the plan or quota in your provider account, or choose another model."
+msgstr[0] "レート制限またはクォータにより、AI プロバイダーがリクエストを拒否しました (HTTP 429)。%d 回試行しました。少し待つか、プロバイダーアカウントのプランやクォータを確認するか、別のモデルを選択してください。"
+
+#. translators: 1: HTTP status code, 2: how many times the request was sent.
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:626
+#, php-format
+msgid "The AI provider is busy right now (HTTP %1$d). It was tried %2$d time. Try again in a few minutes, or choose another model."
+msgid_plural "The AI provider is busy right now (HTTP %1$d). It was tried %2$d times. Try again in a few minutes, or choose another model."
+msgstr[0] "AI プロバイダーは現在混雑しています (HTTP %1$d)。%2$d 回試行しました。数分後にもう一度お試しいただくか、別のモデルを選択してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:634
+msgid "The model used up its output budget before returning text. Choose a model without long reasoning, or try again."
+msgstr "モデルがテキストを返す前に出力上限を使い切りました。長い推論を行わないモデルを選択するか、もう一度お試しください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:636
+msgid "The model refused to answer this request."
+msgstr "モデルがこのリクエストへの応答を拒否しました。"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:638
+msgid "The model returned no usable text. Check that this is a chat model your account can use."
+msgstr "モデルから使用可能なテキストが返されませんでした。お使いのアカウントで利用できるチャットモデルか確認してください。"
+
+#. translators: 1: HTTP status code, 2: message from the provider.
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:703
+#, php-format
+msgid "The AI provider rejected the request (HTTP %1$d). Check the key, the model and your account. %2$s"
+msgstr "AI プロバイダーがリクエストを拒否しました (HTTP %1$d)。キー、モデル、アカウントを確認してください。%2$s"
+
+#: includes/arn-free-ai/class-arn-free-ai-usage.php:266
+msgid "The monthly AI limit is reached, so no request was sent. Raise or clear the limit under Settings → ARN Free AI, or wait until next month."
+msgstr "月間 AI 上限に達したため、リクエストは送信されませんでした。設定 → ARN Free AI で上限を引き上げるか解除するか、来月までお待ちください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-vault.php:41
+msgid "This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing), so the key was not saved."
+msgstr "このサーバーでは API キーを暗号化できないため (AES-256-GCM 対応の OpenSSL がありません)、キーは保存されませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-vault.php:47
+msgid "A secure random value could not be created, so the key was not saved."
+msgstr "安全な乱数値を生成できなかったため、キーは保存されませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-vault.php:53
+msgid "The API key could not be encrypted, so it was not saved."
+msgstr "API キーを暗号化できなかったため、保存されませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-wordpress.php:32
+msgid "WordPress AI needs WordPress 7.0 or later. Update WordPress, or choose a direct provider under Settings → ARN Free AI."
+msgstr "WordPress AI には WordPress 7.0 以降が必要です。WordPress を更新するか、設定 → ARN Free AI で直接プロバイダーを選択してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-wordpress.php:89
+msgid "WordPress AI has no connected provider that can answer this request. Connect one under Settings → Connectors, or choose a direct provider."
+msgstr "WordPress AI にこのリクエストに応答できる接続済みプロバイダーがありません。設定 → コネクターで接続するか、直接プロバイダーを選択してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai-wordpress.php:109
+msgid "WordPress AI could not complete the request."
+msgstr "WordPress AI はリクエストを完了できませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai-wordpress.php:113
+msgid "WordPress AI returned no text."
+msgstr "WordPress AI からテキストが返されませんでした。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:211
+msgid "This plugin is not registered with ARN Free AI."
+msgstr "このプラグインは ARN Free AI に登録されていません。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:217
+msgid "AI is turned off for this plugin under Settings → ARN Free AI."
+msgstr "このプラグインの AI は 設定 → ARN Free AI でオフになっています。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:306
+msgid "AI is not set up yet. Choose an engine under Settings → ARN Free AI."
+msgstr "AI はまだ設定されていません。設定 → ARN Free AI でエンジンを選択してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:316
+msgid "AI is not set up yet. Choose a provider under Settings → ARN Free AI."
+msgstr "AI はまだ設定されていません。設定 → ARN Free AI でプロバイダーを選択してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:324
+msgid "The AI provider chosen for images cannot read images. No image was sent. Choose an image provider under Settings → ARN Free AI."
+msgstr "画像用に選択された AI プロバイダーは画像を読み取れません。画像は送信されませんでした。設定 → ARN Free AI で画像プロバイダーを選択してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:331
+msgid "Enter the model ID for the chosen provider under Settings → ARN Free AI."
+msgstr "設定 → ARN Free AI で、選択したプロバイダーのモデル ID を入力してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:369
+msgid "The chosen provider has no usable API key. Enter it again under Settings → ARN Free AI."
+msgstr "選択したプロバイダーに使用可能な API キーがありません。設定 → ARN Free AI で再入力してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:374
+msgid "AI usage storage is not ready, so no request was sent. Open Settings → ARN Free AI once to finish the setup."
+msgstr "AI 使用状況の保存領域が準備できていないため、リクエストは送信されませんでした。設定 → ARN Free AI を一度開いてセットアップを完了してください。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:412
+msgid "The plugin sent an AI request in an unsupported format."
+msgstr "プラグインがサポートされていない形式で AI リクエストを送信しました。"
+
+#: includes/arn-free-ai/class-arn-free-ai.php:460
+msgid "Only one image can be sent in one AI request."
+msgstr "1回の AI リクエストで送信できる画像は1枚のみです。"
+
+#: includes/arn-free-ai/view-admin.php:16
+msgid "Text + Image"
+msgstr "テキスト + 画像"
+
+#: includes/arn-free-ai/view-admin.php:17
+msgid "Text only"
+msgstr "テキストのみ"
+
+#: includes/arn-free-ai/view-admin.php:18
+msgid "Text + Image on some models"
+msgstr "一部のモデルでテキスト + 画像"
+
+#: includes/arn-free-ai/view-admin.php:21
+msgid "Key saved"
+msgstr "キーを保存済み"
+
+#: includes/arn-free-ai/view-admin.php:24
+msgid "Key cannot be read — enter it again"
+msgstr "キーを読み取れません — もう一度入力してください"
+
+#: includes/arn-free-ai/view-admin.php:39
+#: includes/arn-free-ai/view-admin.php:349
+msgid "Connection tests"
+msgstr "接続テスト"
+
+#: includes/arn-free-ai/view-admin.php:40
+msgid "Imported from the plugin"
+msgstr "プラグインからインポート"
+
+#: includes/arn-free-ai/view-admin.php:41
+msgid "Other"
+msgstr "その他"
+
+#: includes/arn-free-ai/view-admin.php:70
+msgid "Requests"
+msgstr "リクエスト"
+
+#: includes/arn-free-ai/view-admin.php:71
+msgid "Failed"
+msgstr "失敗"
+
+#: includes/arn-free-ai/view-admin.php:72
+msgid "Input tokens"
+msgstr "入力トークン"
+
+#: includes/arn-free-ai/view-admin.php:73
+msgid "Output tokens"
+msgstr "出力トークン"
+
+#: includes/arn-free-ai/view-admin.php:74
+msgid "Cost"
+msgstr "コスト"
+
+#: includes/arn-free-ai/view-admin.php:87
+msgid "(part estimated)"
+msgstr "(一部推定)"
+
+#: includes/arn-free-ai/view-admin.php:108
+msgid "One AI connection for the ARN Free plugins on this site. Requests go only to the AI provider you choose here, with your own API key. Nothing is sent to ARN."
+msgstr "このサイトの ARN Free プラグイン共通の AI 接続です。リクエストは、ここで選択した AI プロバイダーにのみ、お客様自身の API キーで送信されます。ARN には何も送信されません。"
+
+#: includes/arn-free-ai/view-admin.php:116
+msgid "This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing), so keys cannot be saved here. Put the key in wp-config.php instead, for example define( 'ARN_FREE_AI_OPENAI_KEY', '…' );"
+msgstr "このサーバーでは API キーを暗号化できないため (AES-256-GCM 対応の OpenSSL がありません)、ここにキーを保存できません。代わりに wp-config.php にキーを記述してください。例: define( 'ARN_FREE_AI_OPENAI_KEY', '…' );"
+
+#. translators: 1: plugin name, 2: provider names.
+#: includes/arn-free-ai/view-admin.php:131
+#, php-format
+msgid "%1$s had its own API key for %2$s, but ARN Free AI already had a different key saved, so the saved key was kept. The plugin still stores its old key. If you want to use that key, enter it below and save. Then remove the old settings of the plugin."
+msgstr "%1$s には %2$s 用の独自の API キーがありましたが、ARN Free AI には別のキーがすでに保存されていたため、保存済みのキーを維持しました。プラグインには古いキーが残っています。そのキーを使用する場合は、下に入力して保存してください。その後、プラグインの古い設定を削除してください。"
+
+#: includes/arn-free-ai/view-admin.php:150
+msgid "Remove the old settings of the plugin"
+msgstr "プラグインの古い設定を削除"
+
+#. translators: %s: plugin name.
+#: includes/arn-free-ai/view-admin.php:158
+#, php-format
+msgid "Moving the old AI settings of %s is not finished yet. It continues when you open another admin page."
+msgstr "%s の古い AI 設定の移行はまだ完了していません。別の管理画面を開くと続行されます。"
+
+#. translators: 1: old constant name, 2: new constant name.
+#: includes/arn-free-ai/view-admin.php:168
+#, php-format
+msgid "wp-config.php still defines %1$s. ARN Free AI does not read it. Rename it to %2$s, or remove the line and save the key below."
+msgstr "wp-config.php でまだ %1$s が定義されています。ARN Free AI はこれを読み込みません。%2$s に名前を変更するか、その行を削除して下でキーを保存してください。"
+
+#: includes/arn-free-ai/view-admin.php:181
+msgid "Connection"
+msgstr "接続"
+
+#: includes/arn-free-ai/view-admin.php:183
+msgid "AI engine"
+msgstr "AI エンジン"
+
+#: includes/arn-free-ai/view-admin.php:186
+msgid "Off — no AI requests are sent"
+msgstr "オフ — AI リクエストは送信されません"
+
+#: includes/arn-free-ai/view-admin.php:190
+msgid "Direct provider — use your own API key with one of the providers below"
+msgstr "直接プロバイダー — 以下のいずれかのプロバイダーでご自身の API キーを使用"
+
+#: includes/arn-free-ai/view-admin.php:194
+msgid "WordPress AI — use the provider connected under Settings → Connectors"
+msgstr "WordPress AI — 設定 → コネクターで接続されたプロバイダーを使用"
+
+#: includes/arn-free-ai/view-admin.php:196
+msgid "(needs WordPress 7.0 or later)"
+msgstr "(WordPress 7.0 以降が必要)"
+
+#: includes/arn-free-ai/view-admin.php:202
+msgid "WordPress keeps the provider key under Settings → Connectors; ARN Free AI does not ask for it or store it. Usage is counted here from what WordPress reports."
+msgstr "プロバイダーのキーは WordPress の設定 → コネクターで管理されます。ARN Free AI はキーを要求も保存もしません。使用量は WordPress の報告に基づいてここで集計されます。"
+
+#: includes/arn-free-ai/view-admin.php:204
+#: includes/arn-free-ai/view-admin.php:289
+msgid "Test connection"
+msgstr "接続をテスト"
+
+#: includes/arn-free-ai/view-admin.php:211
+msgid "Provider for text"
+msgstr "テキスト用プロバイダー"
+
+#: includes/arn-free-ai/view-admin.php:213
+msgid "Choose a provider"
+msgstr "プロバイダーを選択"
+
+#: includes/arn-free-ai/view-admin.php:220
+msgid "Provider for images"
+msgstr "画像用プロバイダー"
+
+#: includes/arn-free-ai/view-admin.php:222
+msgid "Same as text"
+msgstr "テキストと同じ"
+
+#: includes/arn-free-ai/view-admin.php:229
+msgid "Used by features that look at pictures, such as alt text. Each provider keeps its own key and model."
+msgstr "代替テキストなど、画像を解析する機能で使用されます。各プロバイダーは個別のキーとモデルを保持します。"
+
+#: includes/arn-free-ai/view-admin.php:247
+msgid "API key"
+msgstr "API キー"
+
+#: includes/arn-free-ai/view-admin.php:249
+msgid "Leave empty to keep the saved key."
+msgstr "保存済みのキーを維持するには空欄のままにしてください。"
+
+#: includes/arn-free-ai/view-admin.php:251
+msgid "Where do I get a key?"
+msgstr "キーの入手方法"
+
+#: includes/arn-free-ai/view-admin.php:257
+msgid "Endpoint"
+msgstr "エンドポイント"
+
+#: includes/arn-free-ai/view-admin.php:259
+msgid "The full HTTPS chat-completions address of your service."
+msgstr "ご利用サービスの chat-completions の完全な HTTPS アドレス。"
+
+#: includes/arn-free-ai/view-admin.php:264
+msgid "Model ID"
+msgstr "モデル ID"
+
+#: includes/arn-free-ai/view-admin.php:267
+msgid "Model names change often: click \"Load models\" to see the ones your key can use."
+msgstr "モデル名は頻繁に変わります。「モデルを読み込む」をクリックすると、お使いのキーで利用できるモデルが表示されます。"
+
+#: includes/arn-free-ai/view-admin.php:272
+msgid "Image model ID (optional)"
+msgstr "画像モデル ID (任意)"
+
+#: includes/arn-free-ai/view-admin.php:274
+msgid "Leave empty to use the model above for images too."
+msgstr "空欄の場合、画像にも上記のモデルを使用します。"
+
+#: includes/arn-free-ai/view-admin.php:282
+msgid "The image model I entered can read images"
+msgstr "入力した画像モデルは画像を読み取れます"
+
+#: includes/arn-free-ai/view-admin.php:288
+msgid "Load models"
+msgstr "モデルを読み込む"
+
+#: includes/arn-free-ai/view-admin.php:291
+msgid "Remove saved key"
+msgstr "保存済みのキーを削除"
+
+#: includes/arn-free-ai/view-admin.php:301
+msgid "Prices"
+msgstr "料金"
+
+#: includes/arn-free-ai/view-admin.php:302
+msgid "Optional. Copy the price of each model from the provider's pricing page (US dollars per 1 million tokens). Without a price, usage shows tokens only. 0 means free."
+msgstr "任意。各モデルの料金をプロバイダーの料金ページからコピーしてください (100万トークンあたりの米ドル)。料金がない場合、使用量はトークン数のみ表示されます。0 は無料を意味します。"
+
+#: includes/arn-free-ai/view-admin.php:307
+msgid "Provider and model"
+msgstr "プロバイダーとモデル"
+
+#: includes/arn-free-ai/view-admin.php:308
+msgid "Input $ per 1M tokens"
+msgstr "入力 $ / 100万トークン"
+
+#: includes/arn-free-ai/view-admin.php:309
+msgid "Output $ per 1M tokens"
+msgstr "出力 $ / 100万トークン"
+
+#: includes/arn-free-ai/view-admin.php:317
+msgid "Input price"
+msgstr "入力料金"
+
+#: includes/arn-free-ai/view-admin.php:318
+msgid "Output price"
+msgstr "出力料金"
+
+#: includes/arn-free-ai/view-admin.php:324
+msgid "Models appear here after you enter a model ID and save, or after the first requests."
+msgstr "モデル ID を入力して保存するか、最初のリクエスト後にモデルがここに表示されます。"
+
+#: includes/arn-free-ai/view-admin.php:329
+msgid "Usage and limits"
+msgstr "使用量と上限"
+
+#: includes/arn-free-ai/view-admin.php:330
+msgid "Counted from every request the ARN Free plugins send. Token numbers come from the provider; when it reports none they are estimated from the text length. Cost is an estimate from the prices above; your provider bill is the final word."
+msgstr "ARN Free プラグインが送信するすべてのリクエストから集計されます。トークン数はプロバイダーから取得し、報告がない場合はテキストの長さから推定します。コストは上記の料金に基づく推定値であり、最終的な金額はプロバイダーの請求書をご確認ください。"
+
+#: includes/arn-free-ai/view-admin.php:332
+msgid "Requests this month"
+msgstr "今月のリクエスト"
+
+#: includes/arn-free-ai/view-admin.php:333
+msgid "Tokens this month"
+msgstr "今月のトークン"
+
+#: includes/arn-free-ai/view-admin.php:334
+msgid "Cost this month"
+msgstr "今月のコスト"
+
+#: includes/arn-free-ai/view-admin.php:335
+msgid "Failed this month"
+msgstr "今月の失敗"
+
+#: includes/arn-free-ai/view-admin.php:338
+msgid "The monthly limit is reached: AI requests are paused until next month (connection tests still work)."
+msgstr "月間上限に達しました。AI リクエストは来月まで一時停止されます (接続テストは引き続き利用できます)。"
+
+#: includes/arn-free-ai/view-admin.php:346
+msgid "This month by plugin"
+msgstr "今月のプラグイン別"
+
+#: includes/arn-free-ai/view-admin.php:356
+msgid "This month by feature"
+msgstr "今月の機能別"
+
+#: includes/arn-free-ai/view-admin.php:362
+msgid "This month by model"
+msgstr "今月のモデル別"
+
+#: includes/arn-free-ai/view-admin.php:397
+msgid "Last 12 months"
+msgstr "過去12か月"
+
+#: includes/arn-free-ai/view-admin.php:408
+msgid "* Some requests in this row had no price, so the cost covers only part of them."
+msgstr "* この行の一部のリクエストには料金が設定されていないため、コストはその一部のみを対象としています。"
+
+#: includes/arn-free-ai/view-admin.php:410
+msgid "Monthly limit"
+msgstr "月間上限"
+
+#: includes/arn-free-ai/view-admin.php:411
+msgid "Optional. When either limit is reached, no new AI request is sent until next month; connection tests still work. Requests sent at the same moment can go slightly over. Leave empty for no limit."
+msgstr "任意。いずれかの上限に達すると、来月まで新しい AI リクエストは送信されません。接続テストは引き続き利用できます。同時に送信されたリクエストにより、わずかに超過する場合があります。上限なしにするには空欄のままにしてください。"
+
+#: includes/arn-free-ai/view-admin.php:414
+msgid "Tokens per month"
+msgstr "月あたりのトークン"
+
+#: includes/arn-free-ai/view-admin.php:418
+msgid "US dollars per month"
+msgstr "月あたりの米ドル"
+
+#: includes/arn-free-ai/view-admin.php:423
+msgid "Clear usage history"
+msgstr "使用履歴を消去"
+
+#: includes/arn-free-ai/view-admin.php:429
+msgid "Plugins"
+msgstr "プラグイン"
+
+#: includes/arn-free-ai/view-admin.php:434
+msgid "Plugin"
+msgstr "プラグイン"
+
+#: includes/arn-free-ai/view-admin.php:435
+msgid "Version"
+msgstr "バージョン"
+
+#: includes/arn-free-ai/view-admin.php:436
+msgid "AI allowed"
+msgstr "AI 許可"
+
+#. translators: 1: module version, 2: plugin folder name.
+#: includes/arn-free-ai/view-admin.php:459
+#, php-format
+msgid "ARN Free AI %1$s is running from the \"%2$s\" plugin. When several ARN Free plugins are installed, the newest copy runs."
+msgstr "ARN Free AI %1$s は「%2$s」プラグインから実行されています。複数の ARN Free プラグインがインストールされている場合、最新のものが実行されます。"
+
+#: includes/arn-free-ai/view-admin.php:464
+msgid "Save settings"
+msgstr "設定を保存"
+
+#: includes/arn-free-ai/view-admin.php:468
+msgid "Delete all data"
+msgstr "すべてのデータを削除"
+
+#: includes/arn-free-ai/view-admin.php:475
+msgid "Delete every ARN Free AI setting, saved key and usage row on this site."
+msgstr "このサイトの ARN Free AI の設定、保存済みキー、使用量データをすべて削除します。"
+
+#: includes/arn-free-ai/view-admin.php:478
+msgid "Delete all ARN Free AI data"
+msgstr "ARN Free AI のデータをすべて削除"
+
+#. Plugin URI of the plugin
+#: arnsmart-url-manager.php
+msgid "https://arnsmart.com/linkix"
+msgstr "https://arnsmart.com/linkix"
+
+#. Description of the plugin
+#: arnsmart-url-manager.php
+msgid "Smart link management for WordPress. Manage short links, redirects, QR codes, URL health, bio pages, and analytics reporting."
+msgstr "WordPress 向けのスマートなリンク管理。短縮リンク、リダイレクト、QR コード、URL の健全性、プロフィールページ、分析レポートを管理します。"
+
+#. Author of the plugin
+#: arnsmart-url-manager.php
+msgid "ARN Smart"
+msgstr "ARN Smart"
+
+#. Author URI of the plugin
+#: arnsmart-url-manager.php
+msgid "https://arnsmart.com"
+msgstr "https://arnsmart.com"

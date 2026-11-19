@@ -1,0 +1,2287 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ARN Smart URL Manager 1.1.5\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-11-18 23:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: ARN çeviri aracı (Claude API)\n"
+
+#: app/core/module-manager.php:31
+msgid "Shortlinks"
+msgstr "Kurzlinks"
+
+#: app/core/module-manager.php:32
+#: app/modules/admin/pages/class-dashboard-page.php:33
+#: app/modules/admin/pages/class-redirects-page.php:48
+#: app/modules/admin/support/class-admin-assets.php:154
+#: app/modules/admin/support/class-admin-assets.php:155
+msgid "Redirects"
+msgstr "Weiterleitungen"
+
+#: app/core/module-manager.php:33
+#: app/modules/admin/support/class-admin-assets.php:178
+#: app/modules/admin/support/class-admin-assets.php:179
+msgid "URL Health"
+msgstr "URL-Zustand"
+
+#: app/core/module-manager.php:34
+#: app/modules/admin/pages/class-analytics-page.php:19
+#: app/modules/admin/pages/class-settings-page.php:171
+#: app/modules/admin/support/class-admin-assets.php:166
+#: app/modules/admin/support/class-admin-assets.php:167
+msgid "Analytics"
+msgstr "Analysen"
+
+#: app/core/module-manager.php:35
+#: app/modules/admin/support/class-admin-assets.php:189
+#: app/modules/admin/support/class-admin-assets.php:190
+msgid "QR Studio"
+msgstr "QR Studio"
+
+#: app/core/module-manager.php:36
+#: app/modules/admin/support/class-admin-assets.php:200
+#: app/modules/admin/support/class-admin-assets.php:201
+msgid "Bio Pages"
+msgstr "Bio-Seiten"
+
+#: app/core/security.php:190
+msgid "The request was malformed. Nothing was changed."
+msgstr "Die Anfrage war fehlerhaft. Es wurde nichts geändert."
+
+#: app/core/security.php:194
+msgid "Bad request"
+msgstr "Ungültige Anfrage"
+
+#: app/core/security.php:356
+msgid "Requested file is not available."
+msgstr "Die angeforderte Datei ist nicht verfügbar."
+
+#: app/core/security.php:434
+msgid "Download file could not be read."
+msgstr "Die Download-Datei konnte nicht gelesen werden."
+
+#: app/modules/admin/actions/class-qr-actions.php:27
+#: app/modules/admin/actions/class-qr-actions.php:213
+#: app/modules/admin/actions/class-qr-actions.php:257
+#: app/modules/admin/actions/class-qr-actions.php:285
+#: app/modules/admin/support/class-admin-assets.php:37
+msgid "Unauthorized request."
+msgstr "Nicht autorisierte Anfrage."
+
+#: app/modules/admin/actions/class-qr-actions.php:41
+msgid "Shortlink not found."
+msgstr "Kurzlink nicht gefunden."
+
+#: app/modules/admin/actions/class-qr-actions.php:104
+#: app/modules/admin/actions/class-qr-actions.php:189
+msgid "Forbidden."
+msgstr "Zugriff verweigert."
+
+#: app/modules/admin/actions/class-qr-actions.php:112
+msgid "No shortlinks were selected."
+msgstr "Es wurden keine Kurzlinks ausgewählt."
+
+#: app/modules/admin/actions/class-qr-actions.php:127
+msgid "ZipArchive is not available on this server."
+msgstr "ZipArchive ist auf diesem Server nicht verfügbar."
+
+#: app/modules/admin/actions/class-qr-actions.php:154
+msgid "Could not prepare the bulk export archive."
+msgstr "Das Archiv für den Massenexport konnte nicht vorbereitet werden."
+
+#. translators: %d: number of processed shortlinks.
+#: app/modules/admin/actions/class-qr-actions.php:184
+#, php-format
+msgid "Bulk QR action completed for %d shortlinks."
+msgstr "QR-Massenaktion für %d Kurzlinks abgeschlossen."
+
+#: app/modules/admin/actions/class-qr-actions.php:203
+msgid "QR maintenance is already running. Reload the page later to see the result."
+msgstr "Die QR-Wartung läuft bereits. Laden Sie die Seite später neu, um das Ergebnis zu sehen."
+
+#: app/modules/admin/actions/class-qr-actions.php:226
+msgid "Label and content are required."
+msgstr "Bezeichnung und Inhalt sind erforderlich."
+
+#: app/modules/admin/actions/class-qr-actions.php:252
+msgid "Custom QR code created."
+msgstr "Benutzerdefinierter QR-Code erstellt."
+
+#: app/modules/admin/actions/class-qr-actions.php:266
+#: app/modules/admin/actions/class-qr-actions.php:293
+msgid "Saved QR item could not be found."
+msgstr "Das gespeicherte QR-Element wurde nicht gefunden."
+
+#: app/modules/admin/actions/class-qr-actions.php:279
+msgid "Custom QR code deleted."
+msgstr "Benutzerdefinierter QR-Code gelöscht."
+
+#: app/modules/admin/actions/class-qr-actions.php:312
+msgid "QR asset file is missing."
+msgstr "Die QR-Datei fehlt."
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:20
+#: app/modules/admin/editor/class-admin-meta-boxes.php:48
+msgid "Short Link"
+msgstr "Kurzlink"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:22
+#: app/modules/admin/editor/class-admin-meta-boxes.php:71
+msgid "Create Short Link"
+msgstr "Kurzlink erstellen"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:29
+msgid "Linkix URL Panel"
+msgstr "Linkix URL-Panel"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:30
+msgid "Smart URL Advisor"
+msgstr "Smarter URL-Berater"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:37
+msgid "Panel unavailable."
+msgstr "Panel nicht verfügbar."
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:45
+msgid "Main URL"
+msgstr "Haupt-URL"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:50
+#: app/modules/admin/pages/class-bio-pages-page.php:256
+#: app/modules/admin/pages/class-bio-pages-page.php:281
+#: app/modules/admin/pages/class-shortlinks-page.php:426
+msgid "Copy"
+msgstr "Kopieren"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:51
+#: app/modules/admin/pages/class-bio-pages-page.php:286
+#: app/modules/admin/pages/class-shortlinks-page.php:427
+msgid "Open"
+msgstr "Öffnen"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:52
+msgid "Regenerate"
+msgstr "Neu generieren"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:60
+msgid "QR Preview"
+msgstr "QR-Vorschau"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:62
+#: app/modules/admin/pages/class-bio-pages-page.php:276
+#: app/modules/admin/pages/class-shortlinks-page.php:382
+msgid "QR code preview"
+msgstr "QR-Code-Vorschau"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:65
+#: app/modules/admin/pages/class-shortlinks-page.php:386
+msgid "QR not generated yet"
+msgstr "QR-Code noch nicht erzeugt"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:70
+msgid "No short link created yet."
+msgstr "Noch kein Kurzlink erstellt."
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:89
+msgid "Suggested path"
+msgstr "Vorgeschlagener Pfad"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:90
+#: app/modules/admin/pages/class-url-health-page.php:317
+msgid "Readability"
+msgstr "Lesbarkeit"
+
+#: app/modules/admin/editor/class-admin-meta-boxes.php:91
+msgid "Alignment"
+msgstr "Ausrichtung"
+
+#: app/modules/admin/pages/class-analytics-page.php:20
+msgid "Reporting & Analytics shows usage and technical activity across short links, redirects, blocked conflicts, and unresolved requests."
+msgstr "Berichte & Analysen zeigt Nutzung und technische Aktivitäten für Kurzlinks, Weiterleitungen, blockierte Konflikte und unaufgelöste Anfragen."
+
+#: app/modules/admin/pages/class-analytics-page.php:26
+msgid "Total Events"
+msgstr "Ereignisse gesamt"
+
+#: app/modules/admin/pages/class-analytics-page.php:27
+#: app/modules/admin/pages/class-bio-pages-page.php:136
+msgid "Total Clicks"
+msgstr "Klicks gesamt"
+
+#: app/modules/admin/pages/class-analytics-page.php:28
+msgid "Unique Clicks"
+msgstr "Eindeutige Klicks"
+
+#: app/modules/admin/pages/class-analytics-page.php:29
+msgid "Unresolved Requests"
+msgstr "Unaufgelöste Anfragen"
+
+#: app/modules/admin/pages/class-analytics-page.php:36
+#: app/modules/admin/pages/class-url-health-page.php:359
+#: app/modules/admin/support/class-admin-ui.php:26
+msgid "No records yet."
+msgstr "Noch keine Einträge."
+
+#: app/modules/admin/pages/class-analytics-page.php:69
+msgid "Top short links"
+msgstr "Top-Kurzlinks"
+
+#: app/modules/admin/pages/class-analytics-page.php:80
+#: app/modules/admin/pages/class-bio-pages-page.php:197
+msgid "Slug"
+msgstr "Slug"
+
+#: app/modules/admin/pages/class-analytics-page.php:81
+#: app/modules/admin/pages/class-analytics-page.php:102
+#: app/modules/admin/pages/class-dashboard-page.php:87
+#: app/modules/admin/pages/class-dashboard-page.php:134
+#: app/modules/admin/pages/class-redirects-page.php:110
+#: app/modules/admin/pages/class-shortlinks-page.php:395
+msgid "Hits"
+msgstr "Aufrufe"
+
+#: app/modules/admin/pages/class-analytics-page.php:82
+#: app/modules/admin/pages/class-analytics-page.php:103
+msgid "Unique"
+msgstr "Eindeutig"
+
+#: app/modules/admin/pages/class-analytics-page.php:83
+#: app/modules/admin/pages/class-analytics-page.php:104
+msgid "Last hit"
+msgstr "Letzter Aufruf"
+
+#: app/modules/admin/pages/class-analytics-page.php:84
+#: app/modules/admin/pages/class-analytics-page.php:105
+#: app/modules/admin/pages/class-analytics-page.php:129
+#: app/modules/admin/pages/class-analytics-page.php:139
+#: app/modules/admin/pages/class-redirects-page.php:106
+msgid "Source"
+msgstr "Quelle"
+
+#: app/modules/admin/pages/class-analytics-page.php:85
+#: app/modules/admin/pages/class-analytics-page.php:106
+#: app/modules/admin/pages/class-analytics-page.php:130
+#: app/modules/admin/pages/class-analytics-page.php:144
+msgid "Device"
+msgstr "Gerät"
+
+#: app/modules/admin/pages/class-analytics-page.php:90
+msgid "Top redirects"
+msgstr "Top-Weiterleitungen"
+
+#: app/modules/admin/pages/class-analytics-page.php:101
+msgid "Source path"
+msgstr "Quellpfad"
+
+#: app/modules/admin/pages/class-analytics-page.php:115
+msgid "Recent activity"
+msgstr "Letzte Aktivitäten"
+
+#: app/modules/admin/pages/class-analytics-page.php:126
+msgid "Event"
+msgstr "Ereignis"
+
+#: app/modules/admin/pages/class-analytics-page.php:127
+msgid "Group"
+msgstr "Gruppe"
+
+#: app/modules/admin/pages/class-analytics-page.php:128
+#: app/modules/admin/pages/class-redirects-page.php:107
+#: app/modules/admin/pages/class-shortlinks-page.php:431
+msgid "Target"
+msgstr "Ziel"
+
+#: app/modules/admin/pages/class-analytics-page.php:131
+msgid "Time"
+msgstr "Zeit"
+
+#: app/modules/admin/pages/class-analytics-page.php:136
+msgid "Breakdowns"
+msgstr "Aufschlüsselungen"
+
+#: app/modules/admin/pages/class-analytics-page.php:138
+msgid "Source breakdown"
+msgstr "Aufschlüsselung nach Quelle"
+
+#: app/modules/admin/pages/class-analytics-page.php:139
+#: app/modules/admin/pages/class-analytics-page.php:144
+#: app/modules/admin/pages/class-analytics-page.php:149
+msgid "Events"
+msgstr "Ereignisse"
+
+#: app/modules/admin/pages/class-analytics-page.php:143
+msgid "Device breakdown"
+msgstr "Aufschlüsselung nach Gerät"
+
+#: app/modules/admin/pages/class-analytics-page.php:148
+msgid "Last 14 days"
+msgstr "Letzte 14 Tage"
+
+#: app/modules/admin/pages/class-analytics-page.php:149
+msgid "Day"
+msgstr "Tag"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:55
+msgid "Bio page updated."
+msgstr "Bio-Seite aktualisiert."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:55
+msgid "Bio page saved."
+msgstr "Bio-Seite gespeichert."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:63
+msgid "Bio page deleted."
+msgstr "Bio-Seite gelöscht."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:129
+#: app/modules/admin/pages/class-bio-pages-page.php:168
+#: app/modules/admin/pages/class-bio-pages-page.php:195
+msgid "Bio Page"
+msgstr "Bio-Seite"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:130
+msgid "Set up a single public bio page with links, socials, and QR support."
+msgstr "Richten Sie eine öffentliche Bio-Seite mit Links, sozialen Profilen und QR-Unterstützung ein."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:134
+msgid "Page"
+msgstr "Seite"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:135
+msgid "Total Views"
+msgstr "Aufrufe gesamt"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:168
+msgid "Create one clean public bio page for your profile and important links."
+msgstr "Erstellen Sie eine übersichtliche öffentliche Bio-Seite für Ihr Profil und wichtige Links."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:168
+msgid "Use the tabs below to manage identity details, links, and visual settings."
+msgstr "Verwalten Sie über die Tabs unten Identitätsangaben, Links und visuelle Einstellungen."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:170
+msgid "Open public preview"
+msgstr "Öffentliche Vorschau öffnen"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:180
+#: app/modules/admin/pages/class-dashboard-page.php:62
+msgid "Edit Bio Page"
+msgstr "Bio-Seite bearbeiten"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:180
+msgid "Set Up Bio Page"
+msgstr "Bio-Seite einrichten"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:187
+msgid "Bio page sections"
+msgstr "Bereiche der Bio-Seite"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:188
+#: app/modules/admin/pages/class-settings-page.php:169
+msgid "General"
+msgstr "Allgemein"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:189
+msgid "Buttons & Social"
+msgstr "Buttons & Social Media"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:190
+msgid "Visual Settings"
+msgstr "Visuelle Einstellungen"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:195
+msgid "Page type"
+msgstr "Seitentyp"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:196
+msgid "Title"
+msgstr "Titel"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:198
+msgid "Description"
+msgstr "Beschreibung"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:199
+msgid "Intro text"
+msgstr "Einleitungstext"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:200
+msgid "Image or logo URL"
+msgstr "Bild- oder Logo-URL"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:200
+msgid "Choose image"
+msgstr "Bild auswählen"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:206
+msgid "Buttons"
+msgstr "Buttons"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:207
+msgid "One button per line: Label | URL"
+msgstr "Ein Button pro Zeile: Bezeichnung | URL"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:208
+msgid "Social links"
+msgstr "Social-Media-Links"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:209
+msgid "One social link per line: Platform | URL"
+msgstr "Ein Social-Media-Link pro Zeile: Plattform | URL"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:215
+msgid "Primary color"
+msgstr "Primärfarbe"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:216
+msgid "Button color"
+msgstr "Button-Farbe"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:217
+msgid "Text color"
+msgstr "Textfarbe"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:218
+msgid "Background mode"
+msgstr "Hintergrundmodus"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:218
+msgid "Solid"
+msgstr "Einfarbig"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:218
+msgid "Gradient"
+msgstr "Verlauf"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:219
+msgid "Background color 1"
+msgstr "Hintergrundfarbe 1"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:220
+msgid "Background color 2"
+msgstr "Hintergrundfarbe 2"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:221
+msgid "Font family"
+msgstr "Schriftfamilie"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:226
+msgid "Effect"
+msgstr "Effekt"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:227
+msgid "None"
+msgstr "Keine"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:228
+msgid "Fade"
+msgstr "Einblenden"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:229
+msgid "Side fade"
+msgstr "Seitlich einblenden"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:230
+msgid "Up fade"
+msgstr "Von unten einblenden"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:231
+msgid "Glow"
+msgstr "Leuchten"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:232
+msgid "Heart"
+msgstr "Herz"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:234
+msgid "Custom background CSS (optional)"
+msgstr "Benutzerdefiniertes Hintergrund-CSS (optional)"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:235
+msgid "Title font size"
+msgstr "Schriftgröße des Titels"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:236
+msgid "Description font size"
+msgstr "Schriftgröße der Beschreibung"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:237
+msgid "Intro text font size"
+msgstr "Schriftgröße des Einleitungstexts"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:238
+msgid "Logo width"
+msgstr "Logobreite"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:240
+msgid "Each bio page keeps its own colors, font, and effect. Use solid or gradient background colors, or override them with custom CSS when needed."
+msgstr "Jede Bio-Seite behält ihre eigenen Farben, Schriftart und Effekte. Verwenden Sie einfarbige oder Verlaufs-Hintergrundfarben oder überschreiben Sie diese bei Bedarf mit benutzerdefiniertem CSS."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:244
+msgid "Create one editable bio page with basic link blocks and QR support."
+msgstr "Erstellen Sie eine bearbeitbare Bio-Seite mit einfachen Link-Blöcken und QR-Unterstützung."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:245
+msgid "Update Bio Page"
+msgstr "Bio-Seite aktualisieren"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:245
+msgid "Save Bio Page"
+msgstr "Bio-Seite speichern"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:248
+msgid "Preview"
+msgstr "Vorschau"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:249
+msgid "A live phone-style preview of the saved bio page. Save changes, then refresh the preview if needed."
+msgstr "Eine Live-Vorschau der gespeicherten Bio-Seite im Smartphone-Stil. Speichern Sie die Änderungen und aktualisieren Sie die Vorschau bei Bedarf."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:251
+msgid "Phone mockup"
+msgstr "Smartphone-Mockup"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:253
+msgid "Bio page preview"
+msgstr "Vorschau der Bio-Seite"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:256
+#: app/modules/admin/pages/class-bio-pages-page.php:281
+msgid "Public URL"
+msgstr "Öffentliche URL"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:258
+msgid "Library"
+msgstr "Bibliothek"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:260
+msgid "Bio page not configured yet."
+msgstr "Bio-Seite noch nicht eingerichtet."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:260
+msgid "Set up your bio page from the form on the left."
+msgstr "Richten Sie Ihre Bio-Seite über das Formular links ein."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:268
+#: app/modules/admin/pages/class-dashboard-page.php:88
+#: app/modules/admin/pages/class-redirects-page.php:108
+#: app/modules/admin/pages/class-shortlinks-page.php:203
+#: app/modules/admin/pages/class-shortlinks-page.php:396
+msgid "Type"
+msgstr "Typ"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:269
+msgid "Views"
+msgstr "Aufrufe"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:270
+#: app/modules/admin/pages/class-dashboard-page.php:35
+msgid "Clicks"
+msgstr "Klicks"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:278
+msgid "Bio page destination."
+msgstr "Ziel der Bio-Seite."
+
+#: app/modules/admin/pages/class-bio-pages-page.php:282
+msgid "Visual"
+msgstr "Visuell"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:285
+#: app/modules/admin/pages/class-redirects-page.php:129
+#: app/modules/admin/pages/class-shortlinks-page.php:428
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:288
+msgid "QR PNG"
+msgstr "QR-PNG"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:290
+msgid "Delete this Bio Page?"
+msgstr "Diese Bio-Seite löschen?"
+
+#: app/modules/admin/pages/class-bio-pages-page.php:293
+#: app/modules/admin/pages/class-qr-studio-page.php:161
+#: app/modules/admin/pages/class-redirects-page.php:136
+msgid "Delete"
+msgstr "Löschen"
+
+#: app/modules/admin/pages/class-dashboard-page.php:27
+#: app/modules/admin/support/class-admin-assets.php:132
+#: app/modules/admin/support/class-admin-assets.php:133
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: app/modules/admin/pages/class-dashboard-page.php:28
+msgid "Linkix command center for smart links, QR assets, redirects, and recent platform activity."
+msgstr "Linkix-Kommandozentrale für Smart Links, QR-Assets, Weiterleitungen und aktuelle Plattformaktivitäten."
+
+#: app/modules/admin/pages/class-dashboard-page.php:32
+#: app/modules/admin/pages/class-shortlinks-page.php:141
+#: app/modules/admin/support/class-admin-assets.php:142
+#: app/modules/admin/support/class-admin-assets.php:143
+msgid "Short Links"
+msgstr "Kurzlinks"
+
+#: app/modules/admin/pages/class-dashboard-page.php:34
+msgid "QR Studio Items"
+msgstr "QR-Studio-Elemente"
+
+#: app/modules/admin/pages/class-dashboard-page.php:41
+#: app/modules/admin/support/class-admin-assets.php:121
+msgid "ARN Smart Linkix"
+msgstr "ARN Smart Linkix"
+
+#: app/modules/admin/pages/class-dashboard-page.php:42
+msgid "Advanced QR templates, more Google Fonts, enhanced bio preview devices, deeper customization options, and extended analytics tools are available in the standalone Pro version."
+msgstr "Erweiterte QR-Vorlagen, weitere Google Fonts, zusätzliche Geräte für die Bio-Vorschau, umfassendere Anpassungsoptionen und erweiterte Analysetools sind in der eigenständigen Pro-Version verfügbar."
+
+#: app/modules/admin/pages/class-dashboard-page.php:44
+msgid "Learn More"
+msgstr "Mehr erfahren"
+
+#: app/modules/admin/pages/class-dashboard-page.php:49
+msgid "QR and routing status"
+msgstr "QR- und Routing-Status"
+
+#: app/modules/admin/pages/class-dashboard-page.php:51
+#: app/modules/admin/pages/class-qr-studio-page.php:36
+msgid "Saved custom QR"
+msgstr "Gespeicherte benutzerdefinierte QR-Codes"
+
+#: app/modules/admin/pages/class-dashboard-page.php:52
+msgid "Share-ready assets"
+msgstr "Teilbare Assets"
+
+#: app/modules/admin/pages/class-dashboard-page.php:53
+msgid "Latest QR update"
+msgstr "Letzte QR-Aktualisierung"
+
+#: app/modules/admin/pages/class-dashboard-page.php:54
+msgid "Resolver mode"
+msgstr "Auflösungsmodus"
+
+#: app/modules/admin/pages/class-dashboard-page.php:54
+#: app/modules/admin/pages/class-shortlinks-page.php:157
+#: app/modules/admin/pages/class-shortlinks-page.php:181
+#: app/modules/admin/pages/class-shortlinks-page.php:202
+msgid "Active"
+msgstr "Aktiv"
+
+#: app/modules/admin/pages/class-dashboard-page.php:59
+msgid "Quick actions"
+msgstr "Schnellaktionen"
+
+#: app/modules/admin/pages/class-dashboard-page.php:61
+msgid "Manage Short Links"
+msgstr "Kurzlinks verwalten"
+
+#: app/modules/admin/pages/class-dashboard-page.php:63
+msgid "Run URL Health"
+msgstr "URL-Prüfung ausführen"
+
+#: app/modules/admin/pages/class-dashboard-page.php:64
+#: app/modules/admin/pages/class-dashboard-page.php:112
+msgid "Open QR Studio"
+msgstr "QR Studio öffnen"
+
+#: app/modules/admin/pages/class-dashboard-page.php:66
+msgid "Free-safe shortcuts for the main workflow."
+msgstr "Kostenlose Verknüpfungen für den Hauptarbeitsablauf."
+
+#: app/modules/admin/pages/class-dashboard-page.php:73
+msgid "Latest short links"
+msgstr "Neueste Kurzlinks"
+
+#: app/modules/admin/pages/class-dashboard-page.php:89
+#: app/modules/admin/pages/class-qr-studio-page.php:138
+#: app/modules/admin/pages/class-shortlinks-page.php:404
+msgid "Updated"
+msgstr "Aktualisiert"
+
+#: app/modules/admin/pages/class-dashboard-page.php:95
+#: app/modules/admin/pages/class-shortlinks-page.php:269
+msgid "No short links yet."
+msgstr "Noch keine Kurzlinks."
+
+#: app/modules/admin/pages/class-dashboard-page.php:103
+msgid "QR quick workspace"
+msgstr "QR-Schnellarbeitsbereich"
+
+#: app/modules/admin/pages/class-dashboard-page.php:105
+msgid "Short links ready"
+msgstr "Bereite Kurzlinks"
+
+#: app/modules/admin/pages/class-dashboard-page.php:106
+#: app/modules/admin/pages/class-shortlinks-page.php:161
+msgid "Missing QR"
+msgstr "Fehlender QR-Code"
+
+#: app/modules/admin/pages/class-dashboard-page.php:107
+msgid "Bio page"
+msgstr "Bio-Seite"
+
+#: app/modules/admin/pages/class-dashboard-page.php:107
+msgid "Ready"
+msgstr "Bereit"
+
+#: app/modules/admin/pages/class-dashboard-page.php:107
+msgid "Empty"
+msgstr "Leer"
+
+#: app/modules/admin/pages/class-dashboard-page.php:108
+msgid "Next step"
+msgstr "Nächster Schritt"
+
+#: app/modules/admin/pages/class-dashboard-page.php:108
+msgid "Generate or review assets"
+msgstr "Assets erstellen oder prüfen"
+
+#: app/modules/admin/pages/class-dashboard-page.php:111
+msgid "Generate QR from Short Links"
+msgstr "QR-Code aus Kurzlinks erstellen"
+
+#: app/modules/admin/pages/class-dashboard-page.php:114
+msgid "This fills the right side with a real workflow block instead of leaving the dashboard visually empty."
+msgstr "Dadurch wird die rechte Seite mit einem echten Arbeitsablauf-Block gefüllt, statt das Dashboard optisch leer zu lassen."
+
+#: app/modules/admin/pages/class-dashboard-page.php:118
+msgid "Recent redirects"
+msgstr "Neueste Weiterleitungen"
+
+#: app/modules/admin/pages/class-dashboard-page.php:135
+#: app/modules/admin/pages/class-redirects-page.php:109
+msgid "Origin"
+msgstr "Herkunft"
+
+#: app/modules/admin/pages/class-dashboard-page.php:136
+#: app/modules/admin/pages/class-qr-studio-page.php:137
+#: app/modules/admin/pages/class-redirects-page.php:111
+#: app/modules/admin/pages/class-shortlinks-page.php:403
+msgid "Created"
+msgstr "Erstellt"
+
+#: app/modules/admin/pages/class-dashboard-page.php:142
+msgid "No redirects yet."
+msgstr "Noch keine Weiterleitungen."
+
+#: app/modules/admin/pages/class-qr-studio-page.php:26
+msgid "Create your own QR code"
+msgstr "Eigenen QR-Code erstellen"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:27
+msgid "Create standalone QR assets in one studio, keep them listed, then download or delete them without creating a smartlink record."
+msgstr "Erstellen Sie eigenständige QR-Assets in einem Studio, behalten Sie sie in einer Liste und laden Sie sie herunter oder löschen Sie sie, ohne einen Smartlink-Eintrag anzulegen."
+
+#: app/modules/admin/pages/class-qr-studio-page.php:37
+msgid "PNG assets"
+msgstr "PNG-Assets"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:38
+msgid "Default size"
+msgstr "Standardgröße"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:39
+msgid "Provider"
+msgstr "Anbieter"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:39
+msgid "Pure PHP"
+msgstr "Reines PHP"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:44
+msgid "QR generate"
+msgstr "QR erstellen"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:45
+msgid "QR list"
+msgstr "QR-Liste"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:53
+msgid "QR Studio composer"
+msgstr "QR-Studio-Editor"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:54
+msgid "Build one-off QR codes for URLs or plain text and generate a fixed 512px PNG output."
+msgstr "Erstellen Sie einmalige QR-Codes für URLs oder reinen Text und generieren Sie eine PNG-Ausgabe mit festen 512px."
+
+#: app/modules/admin/pages/class-qr-studio-page.php:56
+msgid "Back to Short Links"
+msgstr "Zurück zu den Kurzlinks"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:63
+msgid "Preview area"
+msgstr "Vorschaubereich"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:64
+msgid "New QR items appear below after saving. Use this panel as a clean one-line workspace instead of a tall stacked layout."
+msgstr "Neue QR-Elemente erscheinen nach dem Speichern unten. Nutzen Sie dieses Panel als übersichtlichen einzeiligen Arbeitsbereich statt eines hohen gestapelten Layouts."
+
+#: app/modules/admin/pages/class-qr-studio-page.php:74
+msgid "Label"
+msgstr "Beschriftung"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:74
+msgid "Summer menu QR"
+msgstr "Sommermenü-QR"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:75
+msgid "QR Size"
+msgstr "QR-Größe"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:76
+msgid "Text for scan"
+msgstr "Text zum Scannen"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:76
+msgid "Scan me"
+msgstr "Scan mich"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:79
+msgid "Content to encode"
+msgstr "Zu codierender Inhalt"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:82
+msgid "Create QR code"
+msgstr "QR-Code erstellen"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:83
+msgid "PNG output is generated at 512px."
+msgstr "Die PNG-Ausgabe wird mit 512px erstellt."
+
+#: app/modules/admin/pages/class-qr-studio-page.php:95
+msgid "Saved custom QR codes"
+msgstr "Gespeicherte benutzerdefinierte QR-Codes"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:96
+msgid "Manage your standalone QR library from one place."
+msgstr "Verwalten Sie Ihre eigenständige QR-Bibliothek an einem Ort."
+
+#: app/modules/admin/pages/class-qr-studio-page.php:120
+msgid "Custom QR preview"
+msgstr "Vorschau des benutzerdefinierten QR-Codes"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:143
+msgid "Copy content"
+msgstr "Inhalt kopieren"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:151
+#: app/modules/admin/pages/class-shortlinks-page.php:435
+msgid "Download PNG"
+msgstr "PNG herunterladen"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:154
+msgid "Scan text"
+msgstr "Scan-Text"
+
+#: app/modules/admin/pages/class-qr-studio-page.php:170
+msgid "No custom QR codes saved yet."
+msgstr "Noch keine benutzerdefinierten QR-Codes gespeichert."
+
+#: app/modules/admin/pages/class-redirects-page.php:49
+msgid "Manage manual redirects from one place."
+msgstr "Verwalten Sie manuelle Weiterleitungen an einem Ort."
+
+#: app/modules/admin/pages/class-redirects-page.php:56
+msgid "Edit Redirect"
+msgstr "Weiterleitung bearbeiten"
+
+#: app/modules/admin/pages/class-redirects-page.php:56
+msgid "Add Redirect"
+msgstr "Weiterleitung hinzufügen"
+
+#: app/modules/admin/pages/class-redirects-page.php:63
+msgid "Source Path"
+msgstr "Quellpfad"
+
+#: app/modules/admin/pages/class-redirects-page.php:66
+#: app/modules/admin/pages/class-shortlinks-page.php:201
+msgid "Target URL"
+msgstr "Ziel-URL"
+
+#: app/modules/admin/pages/class-redirects-page.php:70
+msgid "Redirect Type"
+msgstr "Weiterleitungstyp"
+
+#: app/modules/admin/pages/class-redirects-page.php:72
+msgid "301 Permanent"
+msgstr "301 Dauerhaft"
+
+#: app/modules/admin/pages/class-redirects-page.php:73
+msgid "302 Temporary"
+msgstr "302 Vorübergehend"
+
+#: app/modules/admin/pages/class-redirects-page.php:77
+msgid "Update Redirect"
+msgstr "Weiterleitung aktualisieren"
+
+#: app/modules/admin/pages/class-redirects-page.php:77
+msgid "Save Redirect"
+msgstr "Weiterleitung speichern"
+
+#: app/modules/admin/pages/class-redirects-page.php:79
+msgid "Add New"
+msgstr "Neu hinzufügen"
+
+#: app/modules/admin/pages/class-redirects-page.php:86
+msgid "Redirect Overview"
+msgstr "Weiterleitungsübersicht"
+
+#. translators: %d: total number of redirects.
+#: app/modules/admin/pages/class-redirects-page.php:89
+#, php-format
+msgid "Total redirects: %d"
+msgstr "Weiterleitungen gesamt: %d"
+
+#. translators: %d: number of manually created redirects.
+#: app/modules/admin/pages/class-redirects-page.php:91
+#, php-format
+msgid "Manual redirects: %d"
+msgstr "Manuelle Weiterleitungen: %d"
+
+#. translators: %d: total number of redirect hits.
+#: app/modules/admin/pages/class-redirects-page.php:93
+#, php-format
+msgid "Total hits: %d"
+msgstr "Aufrufe gesamt: %d"
+
+#: app/modules/admin/pages/class-redirects-page.php:99
+msgid "Redirect Records"
+msgstr "Weiterleitungseinträge"
+
+#: app/modules/admin/pages/class-redirects-page.php:100
+msgid "Search source path or target…"
+msgstr "Quellpfad oder Ziel suchen …"
+
+#: app/modules/admin/pages/class-redirects-page.php:102
+msgid "No redirect records found yet."
+msgstr "Noch keine Weiterleitungseinträge gefunden."
+
+#: app/modules/admin/pages/class-redirects-page.php:112
+msgid "Actions"
+msgstr "Aktionen"
+
+#: app/modules/admin/pages/class-redirects-page.php:120
+msgid "Auto"
+msgstr "Automatisch"
+
+#: app/modules/admin/pages/class-redirects-page.php:120
+msgid "Manual"
+msgstr "Manuell"
+
+#: app/modules/admin/pages/class-redirects-page.php:171
+msgid "Redirect deleted."
+msgstr "Weiterleitung gelöscht."
+
+#: app/modules/admin/pages/class-redirects-page.php:185
+msgid "Please provide a valid source path, target URL, and redirect type."
+msgstr "Bitte geben Sie einen gültigen Quellpfad, eine Ziel-URL und einen Weiterleitungstyp an."
+
+#: app/modules/admin/pages/class-redirects-page.php:205
+msgid "Redirect updated."
+msgstr "Weiterleitung aktualisiert."
+
+#: app/modules/admin/pages/class-redirects-page.php:205
+msgid "Redirect saved."
+msgstr "Weiterleitung gespeichert."
+
+#: app/modules/admin/pages/class-settings-page.php:21
+msgid "You are not allowed to save Linkix settings."
+msgstr "Sie sind nicht berechtigt, Linkix-Einstellungen zu speichern."
+
+#: app/modules/admin/pages/class-settings-page.php:25
+#: app/modules/admin/support/class-admin-request.php:42
+msgid "Security check failed."
+msgstr "Sicherheitsprüfung fehlgeschlagen."
+
+#: app/modules/admin/pages/class-settings-page.php:140
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:648
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: app/modules/admin/pages/class-settings-page.php:161
+#: app/modules/admin/support/class-admin-assets.php:214
+#: app/modules/admin/support/class-admin-assets.php:215
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: app/modules/admin/pages/class-settings-page.php:161
+msgid "Configure shortlink behavior, QR defaults, routing rules, analytics collection, language loading, and maintenance preferences."
+msgstr "Konfigurieren Sie Kurzlink-Verhalten, QR-Standards, Routing-Regeln, Analyseerfassung, Sprachladen und Wartungseinstellungen."
+
+#: app/modules/admin/pages/class-settings-page.php:170
+msgid "QR & branding"
+msgstr "QR & Branding"
+
+#: app/modules/admin/pages/class-settings-page.php:172
+#: app/modules/admin/pages/class-settings-page.php:224
+msgid "Language"
+msgstr "Sprache"
+
+#: app/modules/admin/pages/class-settings-page.php:173
+msgid "Maintenance"
+msgstr "Wartung"
+
+#: app/modules/admin/pages/class-settings-page.php:185
+msgid "Shortlink settings"
+msgstr "Shortlink-Einstellungen"
+
+#: app/modules/admin/pages/class-settings-page.php:186
+msgid "Shortlink prefix"
+msgstr "Shortlink-Präfix"
+
+#: app/modules/admin/pages/class-settings-page.php:187
+msgid "After changing the prefix, save settings once so rewrite rules update."
+msgstr "Speichern Sie nach dem Ändern des Präfixes die Einstellungen einmal, damit die Rewrite-Regeln aktualisiert werden."
+
+#: app/modules/admin/pages/class-settings-page.php:189
+msgid "Module control"
+msgstr "Modulsteuerung"
+
+#: app/modules/admin/pages/class-settings-page.php:199
+msgid "QR defaults"
+msgstr "QR-Standardwerte"
+
+#: app/modules/admin/pages/class-settings-page.php:200
+msgid "Enable QR previews and downloads for shortlinks"
+msgstr "QR-Vorschauen und -Downloads für Shortlinks aktivieren"
+
+#: app/modules/admin/pages/class-settings-page.php:201
+msgid "Generate QR output automatically when a shortlink exists"
+msgstr "QR-Ausgabe automatisch erzeugen, wenn ein Shortlink existiert"
+
+#: app/modules/admin/pages/class-settings-page.php:202
+msgid "Default QR size"
+msgstr "Standard-QR-Größe"
+
+#: app/modules/admin/pages/class-settings-page.php:203
+msgid "Default QR format"
+msgstr "Standard-QR-Format"
+
+#: app/modules/admin/pages/class-settings-page.php:204
+msgid "PNG output is generated at 512px. SVG, HTML and card exports are not included in this edition."
+msgstr "PNG-Ausgabe wird mit 512px erzeugt. SVG-, HTML- und Karten-Exporte sind in dieser Edition nicht enthalten."
+
+#: app/modules/admin/pages/class-settings-page.php:206
+msgid "QR branding"
+msgstr "QR-Branding"
+
+#: app/modules/admin/pages/class-settings-page.php:207
+msgid "Foreground color"
+msgstr "Vordergrundfarbe"
+
+#: app/modules/admin/pages/class-settings-page.php:208
+msgid "Background color"
+msgstr "Hintergrundfarbe"
+
+#: app/modules/admin/pages/class-settings-page.php:209
+msgid "Transparent background"
+msgstr "Transparenter Hintergrund"
+
+#: app/modules/admin/pages/class-settings-page.php:214
+msgid "Analytics collection"
+msgstr "Analysedatenerfassung"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Enable analytics module"
+msgstr "Analysemodul aktivieren"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Collect shortlink hits"
+msgstr "Shortlink-Aufrufe erfassen"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Collect redirect hits"
+msgstr "Weiterleitungsaufrufe erfassen"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Collect blocked conflicts"
+msgstr "Blockierte Konflikte erfassen"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Collect unresolved requests"
+msgstr "Nicht aufgelöste Anfragen erfassen"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Store referrer classification"
+msgstr "Referrer-Klassifizierung speichern"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Store device classification"
+msgstr "Geräteklassifizierung speichern"
+
+#: app/modules/admin/pages/class-settings-page.php:215
+msgid "Keep raw event logs"
+msgstr "Rohe Ereignisprotokolle behalten"
+
+#: app/modules/admin/pages/class-settings-page.php:219
+msgid "Retention days"
+msgstr "Aufbewahrungsdauer (Tage)"
+
+#: app/modules/admin/pages/class-settings-page.php:225
+msgid "Text domain"
+msgstr "Textdomain"
+
+#: app/modules/admin/pages/class-settings-page.php:225
+msgid "Translations load automatically from wp-content/languages/plugins (WordPress.org language packs); on WordPress 6.7 or later the plugin's /languages folder is also used."
+msgstr "Übersetzungen werden automatisch aus wp-content/languages/plugins (WordPress.org-Sprachpakete) geladen; ab WordPress 6.7 wird auch der Ordner /languages des Plugins verwendet."
+
+#: app/modules/admin/pages/class-settings-page.php:230
+msgid "Uninstall cleanup"
+msgstr "Bereinigung bei Deinstallation"
+
+#: app/modules/admin/pages/class-settings-page.php:231
+msgid "Enable cleanup on uninstall"
+msgstr "Bereinigung bei Deinstallation aktivieren"
+
+#: app/modules/admin/pages/class-settings-page.php:232
+msgid "Also delete generated QR files"
+msgstr "Auch erzeugte QR-Dateien löschen"
+
+#: app/modules/admin/pages/class-settings-page.php:233
+msgid "Cleanup runs only when the plugin is deleted from WordPress. Normal deactivation keeps all data intact."
+msgstr "Die Bereinigung erfolgt nur, wenn das Plugin aus WordPress gelöscht wird. Bei normaler Deaktivierung bleiben alle Daten erhalten."
+
+#: app/modules/admin/pages/class-settings-page.php:236
+msgid "Save Settings"
+msgstr "Einstellungen speichern"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:53
+msgid "You do not have permission to manage Linkix short links."
+msgstr "Sie haben keine Berechtigung, Linkix-Kurzlinks zu verwalten."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:86
+msgid "Short link updated."
+msgstr "Kurzlink aktualisiert."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:86
+#: app/modules/admin/support/class-admin-assets.php:93
+msgid "Short link created."
+msgstr "Kurzlink erstellt."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:91
+msgid "Short link deleted."
+msgstr "Kurzlink gelöscht."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:142
+msgid "Short links now include a managed QR subsystem with bulk actions, status tracking, maintenance tools, and local pure PHP generation."
+msgstr "Kurzlinks enthalten jetzt ein verwaltetes QR-Subsystem mit Massenaktionen, Statusverfolgung, Wartungswerkzeugen und lokaler Erzeugung in reinem PHP."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:156
+msgid "Total Links"
+msgstr "Links gesamt"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:158
+#: app/modules/admin/pages/class-shortlinks-page.php:182
+#: app/modules/admin/pages/class-shortlinks-page.php:202
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:159
+msgid "Total Hits"
+msgstr "Aufrufe gesamt"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:160
+msgid "Total QR Codes"
+msgstr "QR-Codes gesamt"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:168
+msgid "Shortlink workspace"
+msgstr "Shortlink-Arbeitsbereich"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:169
+msgid "Bulk generate, regenerate, export PNG, and maintain QR assets from one screen."
+msgstr "QR-Assets in einem Bildschirm per Massenaktion erzeugen, neu erzeugen, als PNG exportieren und pflegen."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:170
+msgid "Search all short links"
+msgstr "Alle Kurzlinks durchsuchen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:175
+msgid "Search short links"
+msgstr "Kurzlinks durchsuchen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:176
+msgid "Search slug, target, or object type…"
+msgstr "Slug, Ziel oder Objekttyp suchen …"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:179
+msgid "Filter short links by status"
+msgstr "Kurzlinks nach Status filtern"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:180
+msgid "All statuses"
+msgstr "Alle Status"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:185
+msgid "Open content list"
+msgstr "Inhaltsliste öffnen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:191
+msgid "Edit short link"
+msgstr "Kurzlink bearbeiten"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:191
+#: app/modules/admin/pages/class-shortlinks-page.php:207
+msgid "Add short link"
+msgstr "Kurzlink hinzufügen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:192
+msgid "Create direct short links or adjust an existing slug and target from here."
+msgstr "Erstellen Sie hier direkte Kurzlinks oder passen Sie Slug und Ziel eines vorhandenen Links an."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:200
+msgid "Short slug (optional)"
+msgstr "Kurz-Slug (optional)"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:202
+msgid "Status"
+msgstr "Status"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:207
+msgid "Update short link"
+msgstr "Kurzlink aktualisieren"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:209
+msgid "Add new"
+msgstr "Neu hinzufügen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:212
+msgid "Leave the short slug empty for a random 5-character slug."
+msgstr "Lassen Sie den Kurz-Slug leer, um einen zufälligen 5-stelligen Slug zu erhalten."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:213
+msgid "Smart App bridge rows can be edited here too. Their target should normally point to the related /app/ link."
+msgstr "Smart-App-Bridge-Zeilen können hier ebenfalls bearbeitet werden. Ihr Ziel sollte normalerweise auf den zugehörigen /app/-Link verweisen."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:216
+msgid "Delete this short link?"
+msgstr "Diesen Kurzlink löschen?"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:221
+msgid "Delete short link"
+msgstr "Kurzlink löschen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:227
+msgid "QR maintenance tools"
+msgstr "QR-Wartungswerkzeuge"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:234
+msgid "Select all"
+msgstr "Alle auswählen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:236
+msgid "Bulk QR generate"
+msgstr "QR-Massenerzeugung"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:237
+msgid "Bulk regenerate"
+msgstr "Massen-Neuerzeugung"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:238
+msgid "Bulk PNG export"
+msgstr "PNG-Massenexport"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:240
+msgid "Run bulk action"
+msgstr "Massenaktion ausführen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:248
+msgid "Missing QR scan"
+msgstr "Nach fehlenden QR-Codes suchen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:249
+msgid "Regenerate missing QR"
+msgstr "Fehlende QR-Codes neu erzeugen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:250
+msgid "Cleanup orphan QR files"
+msgstr "Verwaiste QR-Dateien bereinigen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:251
+msgid "Rebuild all QR"
+msgstr "Alle QR-Codes neu erstellen"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:255
+msgid "Pure PHP QR engine is active."
+msgstr "Reine PHP-QR-Engine ist aktiv."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:290
+#: app/modules/admin/pages/class-url-health-page.php:133
+msgid "The last background scan stopped before it finished. Run it again; if it stops again, check that WP-Cron runs on this site."
+msgstr "Der letzte Hintergrund-Scan wurde vor dem Abschluss beendet. Führen Sie ihn erneut aus; falls er wieder abbricht, prüfen Sie, ob WP-Cron auf dieser Website läuft."
+
+#. translators: %d: number of QR files checked so far.
+#: app/modules/admin/pages/class-shortlinks-page.php:296
+#, php-format
+msgid "QR maintenance is running in the background: %d QR files checked so far. Reload this page to see the result."
+msgstr "Die QR-Wartung läuft im Hintergrund: bisher %d QR-Dateien geprüft. Laden Sie diese Seite neu, um das Ergebnis zu sehen."
+
+#. translators: %d: number of short links checked so far.
+#: app/modules/admin/pages/class-shortlinks-page.php:299
+#, php-format
+msgid "QR maintenance is running in the background: %d short links checked so far. Reload this page to see the result."
+msgstr "Die QR-Wartung läuft im Hintergrund: bisher %d Kurzlinks geprüft. Laden Sie diese Seite neu, um das Ergebnis zu sehen."
+
+#. translators: %d: number of regenerated shortlinks.
+#: app/modules/admin/pages/class-shortlinks-page.php:312
+#, php-format
+msgid "Regenerated missing QR assets for %d shortlinks."
+msgstr "Fehlende QR-Dateien für %d Kurzlinks neu generiert."
+
+#. translators: %d: number of removed files.
+#: app/modules/admin/pages/class-shortlinks-page.php:315
+#, php-format
+msgid "Removed %d orphan QR files."
+msgstr "%d verwaiste QR-Dateien entfernt."
+
+#. translators: %d: number of rebuilt shortlinks.
+#: app/modules/admin/pages/class-shortlinks-page.php:318
+#, php-format
+msgid "Rebuilt QR assets for %d shortlinks."
+msgstr "QR-Dateien für %d Kurzlinks neu erstellt."
+
+#. translators: %d: number of shortlinks missing QR assets.
+#: app/modules/admin/pages/class-shortlinks-page.php:321
+#, php-format
+msgid "Missing QR scan completed. %d shortlinks need regeneration."
+msgstr "Suche nach fehlenden QR-Codes abgeschlossen. %d Kurzlinks müssen neu generiert werden."
+
+#. translators: 1: number of QR files checked, 2: date and time the maintenance
+#. finished.
+#: app/modules/admin/pages/class-shortlinks-page.php:325
+#, php-format
+msgid "QR files checked: %1$d. Finished: %2$s."
+msgstr "Geprüfte QR-Dateien: %1$d. Abgeschlossen: %2$s."
+
+#. translators: 1: number of short links checked, 2: date and time the
+#. maintenance finished.
+#: app/modules/admin/pages/class-shortlinks-page.php:328
+#, php-format
+msgid "Short links checked: %1$d. Finished: %2$s."
+msgstr "Geprüfte Kurzlinks: %1$d. Abgeschlossen: %2$s."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:348
+msgid "No target URL stored yet."
+msgstr "Noch keine Ziel-URL gespeichert."
+
+#: app/modules/admin/pages/class-shortlinks-page.php:370
+msgid "Short slug"
+msgstr "Kurz-Slug"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:397
+msgid "Format"
+msgstr "Format"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:398
+msgid "Print Ready"
+msgstr "Druckfertig"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:398
+#: app/modules/admin/pages/class-shortlinks-page.php:399
+msgid "Yes"
+msgstr "Ja"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:398
+#: app/modules/admin/pages/class-shortlinks-page.php:399
+msgid "No"
+msgstr "Nein"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:399
+msgid "QR Exists"
+msgstr "QR vorhanden"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:405
+msgid "Last Generated"
+msgstr "Zuletzt erzeugt"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:415
+msgid "Target:"
+msgstr "Ziel:"
+
+#: app/modules/admin/pages/class-shortlinks-page.php:420
+msgid "Link:"
+msgstr "Link:"
+
+#. translators: %d: number of URLs refreshed so far.
+#: app/modules/admin/pages/class-url-health-page.php:138
+#, php-format
+msgid "URL Health scan is running in the background: %d URLs refreshed so far. Reload this page to see the latest results."
+msgstr "Der URL-Health-Scan läuft im Hintergrund: bisher %d URLs aktualisiert. Laden Sie diese Seite neu, um die neuesten Ergebnisse zu sehen."
+
+#: app/modules/admin/pages/class-url-health-page.php:300
+msgid "Untitled"
+msgstr "Ohne Titel"
+
+#: app/modules/admin/pages/class-url-health-page.php:311
+msgid "Safety"
+msgstr "Sicherheit"
+
+#: app/modules/admin/pages/class-url-health-page.php:329
+msgid "Type / Intent"
+msgstr "Typ / Absicht"
+
+#: app/modules/admin/pages/class-url-health-page.php:332
+msgid "Title Alignment"
+msgstr "Titelübereinstimmung"
+
+#: app/modules/admin/pages/class-url-health-page.php:333
+#: app/modules/admin/pages/class-url-health-page.php:341
+msgid "Conflict Status"
+msgstr "Konfliktstatus"
+
+#: app/modules/admin/pages/class-url-health-page.php:334
+msgid "Depth"
+msgstr "Tiefe"
+
+#: app/modules/admin/pages/class-url-health-page.php:335
+msgid "Issues"
+msgstr "Probleme"
+
+#: app/modules/admin/support/class-admin-assets.php:94
+msgid "Copied to clipboard."
+msgstr "In die Zwischenablage kopiert."
+
+#: app/modules/admin/support/class-admin-assets.php:95
+msgid "Copy failed. Please copy it manually."
+msgstr "Kopieren fehlgeschlagen. Bitte kopieren Sie es manuell."
+
+#: app/modules/admin/support/class-admin-assets.php:96
+msgid "Action failed."
+msgstr "Aktion fehlgeschlagen."
+
+#: app/modules/admin/support/class-admin-assets.php:97
+msgid "Generate a new short link and disable the current active one?"
+msgstr "Einen neuen Kurzlink erzeugen und den aktuell aktiven deaktivieren?"
+
+#: app/modules/admin/support/class-admin-assets.php:98
+msgid "Delete this redirect?"
+msgstr "Diese Weiterleitung löschen?"
+
+#: app/modules/admin/support/class-admin-assets.php:99
+msgid "Changes will be analyzed live."
+msgstr "Änderungen werden live analysiert."
+
+#: app/modules/admin/support/class-admin-assets.php:100
+msgid "Analyzing…"
+msgstr "Wird analysiert …"
+
+#: app/modules/admin/support/class-admin-assets.php:101
+msgid "Unsaved changes"
+msgstr "Ungespeicherte Änderungen"
+
+#: app/modules/admin/support/class-admin-assets.php:102
+msgid "Saved"
+msgstr "Gespeichert"
+
+#: app/modules/admin/support/class-admin-assets.php:103
+msgid "QR preview is ready."
+msgstr "QR-Vorschau ist bereit."
+
+#: app/modules/admin/support/class-admin-assets.php:104
+msgid "Local QR print view is ready."
+msgstr "Lokale QR-Druckansicht ist bereit."
+
+#: app/modules/admin/support/class-admin-assets.php:105
+msgid "Branded QR card export is ready."
+msgstr "Export der gebrandeten QR-Karte ist bereit."
+
+#: app/modules/admin/support/class-admin-assets.php:106
+msgid "Live bio preview could not be updated."
+msgstr "Die Live-Bio-Vorschau konnte nicht aktualisiert werden."
+
+#. Plugin Name of the plugin
+#: app/modules/admin/support/class-admin-assets.php:120
+#: app/modules/admin/views/layout/page-header.php:23 arnsmart-url-manager.php
+msgid "ARN Smart URL Manager"
+msgstr "ARN Smart URL Manager"
+
+#: app/modules/admin/support/class-admin-custom-qr-store.php:95
+msgid "QR engine is not available."
+msgstr "QR-Engine ist nicht verfügbar."
+
+#: app/modules/admin/support/class-admin-custom-qr-store.php:121
+msgid "Custom QR generation failed."
+msgstr "Benutzerdefinierte QR-Erzeugung fehlgeschlagen."
+
+#: app/modules/admin/support/class-admin-layout.php:45
+msgid "Search"
+msgstr "Suchen"
+
+#. translators: %s: number of records.
+#: app/modules/admin/support/class-admin-layout.php:66
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s Eintrag"
+msgstr[1] "%s Einträge"
+
+#: app/modules/admin/support/class-admin-layout.php:68
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+#. translators: 1: current page, 2: number of pages.
+#: app/modules/admin/support/class-admin-layout.php:71
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr "Seite %1$s von %2$s"
+
+#: app/modules/admin/support/class-admin-layout.php:73
+msgid "Next page"
+msgstr "Nächste Seite"
+
+#: app/modules/admin/support/class-admin-request.php:34
+msgid "You are not allowed to perform this action."
+msgstr "Sie sind nicht berechtigt, diese Aktion auszuführen."
+
+#: app/modules/admin/views/layout/page-header.php:17
+msgid "Linkix by ARN Smart"
+msgstr "Linkix by ARN Smart"
+
+#: app/modules/bio-pages/service.php:140
+msgid "Please choose a valid page type."
+msgstr "Bitte wählen Sie einen gültigen Seitentyp."
+
+#: app/modules/bio-pages/service.php:144
+msgid "Please enter a title."
+msgstr "Bitte geben Sie einen Titel ein."
+
+#: app/modules/bio-pages/service.php:148
+msgid "Please enter a valid image or logo URL."
+msgstr "Bitte geben Sie eine gültige Bild- oder Logo-URL ein."
+
+#: app/modules/bio-pages/service.php:153
+msgid "Please add at least intro text, one button, or one social link."
+msgstr "Bitte fügen Sie mindestens einen Einleitungstext, einen Button oder einen Social-Link hinzu."
+
+#: app/modules/redirects/repository.php:42
+msgid "Redirect record not found."
+msgstr "Weiterleitungseintrag nicht gefunden."
+
+#: app/modules/redirects/repository.php:46
+#: app/modules/redirects/repository.php:59
+msgid "A redirect with the same source path already exists."
+msgstr "Eine Weiterleitung mit demselben Quellpfad existiert bereits."
+
+#: app/modules/redirects/repository.php:51
+#: app/modules/redirects/repository.php:62
+msgid "The redirect could not be saved. Shorten the source path or the destination and try again."
+msgstr "Die Weiterleitung konnte nicht gespeichert werden. Kürzen Sie den Quellpfad oder das Ziel und versuchen Sie es erneut."
+
+#: app/modules/shortlinks/qr-engine.php:183
+msgid "QR generation requires GD extension and phpqrcode library."
+msgstr "Die QR-Erzeugung erfordert die GD-Erweiterung und die phpqrcode-Bibliothek."
+
+#: app/modules/shortlinks/qr-engine.php:190
+msgid "Could not write PNG file."
+msgstr "PNG-Datei konnte nicht geschrieben werden."
+
+#: app/modules/shortlinks/service.php:37 app/modules/shortlinks/service.php:60
+msgid "Please enter a valid target URL."
+msgstr "Bitte geben Sie eine gültige Ziel-URL ein."
+
+#: app/modules/shortlinks/service.php:48
+msgid "The short link could not be saved. Use a shorter slug and try again."
+msgstr "Der Kurzlink konnte nicht gespeichert werden. Verwenden Sie einen kürzeren Slug und versuchen Sie es erneut."
+
+#: app/modules/shortlinks/service.php:56
+msgid "Short link not found."
+msgstr "Kurzlink nicht gefunden."
+
+#: app/modules/shortlinks/service.php:72
+msgid "Could not update short link."
+msgstr "Kurzlink konnte nicht aktualisiert werden."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:103
+msgid "Working…"
+msgstr "Wird bearbeitet …"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:104
+msgid "The request failed. Reload the page and try again."
+msgstr "Die Anfrage ist fehlgeschlagen. Laden Sie die Seite neu und versuchen Sie es erneut."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:105
+msgid "Remove the saved key for this provider?"
+msgstr "Den gespeicherten Schlüssel für diesen Anbieter entfernen?"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:106
+msgid "Delete the whole AI usage history of this site?"
+msgstr "Den gesamten KI-Nutzungsverlauf dieser Website löschen?"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:108
+#: includes/arn-free-ai/view-admin.php:22
+msgid "No key yet"
+msgstr "Noch kein Schlüssel"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:109
+#: includes/arn-free-ai/view-admin.php:23
+msgid "Key from wp-config.php"
+msgstr "Schlüssel aus wp-config.php"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:111
+msgid "Pick a model from the list in the Model ID box."
+msgstr "Wählen Sie im Feld „Modell-ID“ ein Modell aus der Liste."
+
+#. translators: 1: milliseconds, 2: provider and model.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:279
+#, php-format
+msgid "Connection works. The AI answered in %1$d ms (%2$s)."
+msgstr "Verbindung funktioniert. Die KI hat in %1$d ms geantwortet (%2$s)."
+
+#. translators: 1: input tokens, 2: output tokens.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:285
+#, php-format
+msgid "Tokens: %1$s in / %2$s out."
+msgstr "Tokens: %1$s Eingabe / %2$s Ausgabe."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:290
+msgid "(estimated)"
+msgstr "(geschätzt)"
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:321
+#: includes/arn-free-ai/class-arn-free-ai.php:245
+msgid "Enter the API key again to use it with a new endpoint."
+msgstr "Geben Sie den API-Schlüssel erneut ein, um ihn mit einem neuen Endpunkt zu verwenden."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:326
+msgid "Enter the API key for this provider first."
+msgstr "Geben Sie zuerst den API-Schlüssel für diesen Anbieter ein."
+
+#. translators: %d: number of models.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:338
+#, php-format
+msgid "%d model found."
+msgid_plural "%d models found."
+msgstr[0] "%d Modell gefunden."
+msgstr[1] "%d Modelle gefunden."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:352
+msgid "Unknown provider."
+msgstr "Unbekannter Anbieter."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:363
+msgid "The saved key could not be removed."
+msgstr "Der gespeicherte Schlüssel konnte nicht entfernt werden."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:366
+msgid "The saved key was removed."
+msgstr "Der gespeicherte Schlüssel wurde entfernt."
+
+#. translators: %s: constant name.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:369
+#, php-format
+msgid "The key in wp-config.php (%s) is still used; remove that line to stop it."
+msgstr "Der Schlüssel in wp-config.php (%s) wird weiterhin verwendet; entfernen Sie diese Zeile, um dies zu beenden."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:388
+msgid "The usage history could not be deleted."
+msgstr "Der Nutzungsverlauf konnte nicht gelöscht werden."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:391
+msgid "The usage history was deleted."
+msgstr "Der Nutzungsverlauf wurde gelöscht."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:592
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:606
+msgid "You do not have permission to do this."
+msgstr "Sie haben keine Berechtigung dazu."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:603
+msgid "The page has expired. Reload it and try again."
+msgstr "Die Seite ist abgelaufen. Laden Sie sie neu und versuchen Sie es erneut."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:618
+msgid "The request contained unexpected values. Reload the page and try again."
+msgstr "Die Anfrage enthielt unerwartete Werte. Laden Sie die Seite neu und versuchen Sie es erneut."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:649
+msgid "The old AI settings of the plugin were removed."
+msgstr "Die alten KI-Einstellungen des Plugins wurden entfernt."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:650
+msgid "All ARN Free AI settings, keys and usage were deleted."
+msgstr "Alle ARN Free AI-Einstellungen, Schlüssel und Nutzungsdaten wurden gelöscht."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:651
+msgid "The settings were changed in another window. Nothing was saved; check the values below and save again."
+msgstr "Die Einstellungen wurden in einem anderen Fenster geändert. Es wurde nichts gespeichert; prüfen Sie die Werte unten und speichern Sie erneut."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:652
+#: includes/arn-free-ai/class-arn-free-ai.php:79
+msgid "The settings are being saved elsewhere. Try again in a moment."
+msgstr "Die Einstellungen werden gerade an anderer Stelle gespeichert. Versuchen Sie es gleich noch einmal."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:653
+msgid "This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing). Nothing was saved. You can put the key in wp-config.php instead."
+msgstr "Dieser Server kann API-Schlüssel nicht verschlüsseln (OpenSSL mit AES-256-GCM fehlt). Es wurde nichts gespeichert. Sie können den Schlüssel stattdessen in wp-config.php eintragen."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:654
+msgid "An API key has an unexpected form (spaces, characters other than letters, digits and symbols, or more than 1024 characters). Nothing was saved."
+msgstr "Ein API-Schlüssel hat ein unerwartetes Format (Leerzeichen, andere Zeichen als Buchstaben, Ziffern und Symbole oder mehr als 1024 Zeichen). Es wurde nichts gespeichert."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:655
+msgid "The form contained unexpected values. Nothing was saved; reload the page and save again."
+msgstr "Das Formular enthielt unerwartete Werte. Es wurde nichts gespeichert; laden Sie die Seite neu und speichern Sie erneut."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:656
+msgid "The compatible provider address must be a public HTTPS address. Nothing was saved."
+msgstr "Die Adresse des kompatiblen Anbieters muss eine öffentliche HTTPS-Adresse sein. Es wurde nichts gespeichert."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:657
+msgid "WordPress AI needs WordPress 7.0 or later. Nothing was saved."
+msgstr "WordPress AI erfordert WordPress 7.0 oder höher. Es wurde nichts gespeichert."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:658
+msgid "Enter the API key again or remove the saved key before changing the compatible provider address. Nothing was saved."
+msgstr "Geben Sie den API-Schlüssel erneut ein oder entfernen Sie den gespeicherten Schlüssel, bevor Sie die Adresse des kompatiblen Anbieters ändern. Es wurde nichts gespeichert."
+
+#. translators: %s: constant name.
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:660
+#, php-format
+msgid "The compatible provider key comes from wp-config.php (%s), so it is sent only to the saved address. To use another address, remove that line from wp-config.php, change the address, then add the key for the new address. Nothing was saved."
+msgstr "Der Schlüssel des kompatiblen Anbieters stammt aus wp-config.php (%s) und wird daher nur an die gespeicherte Adresse gesendet. Um eine andere Adresse zu verwenden, entfernen Sie diese Zeile aus wp-config.php, ändern Sie die Adresse und fügen Sie dann den Schlüssel für die neue Adresse hinzu. Es wurde nichts gespeichert."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:661
+msgid "Tick the confirmation box to delete all ARN Free AI data."
+msgstr "Aktivieren Sie das Bestätigungskästchen, um alle ARN Free AI-Daten zu löschen."
+
+#: includes/arn-free-ai/class-arn-free-ai-admin.php:662
+msgid "The old AI settings could not be removed. Try again, or contact support."
+msgstr "Die alten KI-Einstellungen konnten nicht entfernt werden. Versuchen Sie es erneut oder wenden Sie sich an den Support."
+
+#: includes/arn-free-ai/class-arn-free-ai-media.php:29
+msgid "The image could not be found in the media library."
+msgstr "Das Bild wurde in der Mediathek nicht gefunden."
+
+#: includes/arn-free-ai/class-arn-free-ai-media.php:34
+msgid "Only JPEG, PNG, WebP and GIF images can be sent to the AI."
+msgstr "Nur JPEG-, PNG-, WebP- und GIF-Bilder können an die KI gesendet werden."
+
+#: includes/arn-free-ai/class-arn-free-ai-media.php:79
+msgid "No readable copy of this image up to 4 MB was found, so nothing was sent."
+msgstr "Es wurde keine lesbare Kopie dieses Bildes bis 4 MB gefunden, daher wurde nichts gesendet."
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:48
+msgid "The old AI settings could not be read."
+msgstr "Die alten KI-Einstellungen konnten nicht gelesen werden."
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:164
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:186
+msgid "The migration is already running in another window."
+msgstr "Die Migration läuft bereits in einem anderen Fenster."
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:243
+msgid "An old API key could not be stored safely, so nothing was changed."
+msgstr "Ein alter API-Schlüssel konnte nicht sicher gespeichert werden, daher wurde nichts geändert."
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:323
+msgid "AI usage storage is not ready yet."
+msgstr "Der Speicher für die KI-Nutzung ist noch nicht bereit."
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:333
+msgid "Old AI usage could not be imported."
+msgstr "Die alte KI-Nutzung konnte nicht importiert werden."
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:341
+msgid "The imported AI usage does not match the old totals, so the old data was kept."
+msgstr "Die importierte KI-Nutzung stimmt nicht mit den alten Summen überein, daher wurden die alten Daten beibehalten."
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:400
+msgid "An old API key could not be removed from the plugin settings."
+msgstr "Ein alter API-Schlüssel konnte nicht aus den Plugin-Einstellungen entfernt werden."
+
+#: includes/arn-free-ai/class-arn-free-ai-migration.php:408
+msgid "Old AI usage could not be removed from the plugin settings."
+msgstr "Die alte KI-Nutzung konnte nicht aus den Plugin-Einstellungen entfernt werden."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:79
+msgid "OpenAI-compatible / self-hosted"
+msgstr "OpenAI-kompatibel / selbst gehostet"
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:113
+msgid "Choose an AI provider under Settings → ARN Free AI."
+msgstr "Wählen Sie unter Einstellungen → ARN Free AI einen KI-Anbieter aus."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:149
+#: includes/arn-free-ai/class-arn-free-ai.php:236
+msgid "Choose a provider first."
+msgstr "Wählen Sie zuerst einen Anbieter aus."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:156
+msgid "Enter the full chat-completions address first (it ends with /chat/completions)."
+msgstr "Geben Sie zuerst die vollständige Chat-Completions-Adresse ein (sie endet mit /chat/completions)."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:197
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:564
+msgid "The AI provider could not be reached."
+msgstr "Der KI-Anbieter konnte nicht erreicht werden."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:232
+msgid "The provider returned no chat models for this key."
+msgstr "Der Anbieter hat für diesen Schlüssel keine Chat-Modelle zurückgegeben."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:261
+msgid "The provider address must be a public HTTPS address."
+msgstr "Die Anbieteradresse muss eine öffentliche HTTPS-Adresse sein."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:561
+msgid "The AI provider did not answer in time. Try again, or choose a faster model."
+msgstr "Der KI-Anbieter hat nicht rechtzeitig geantwortet. Versuchen Sie es erneut oder wählen Sie ein schnelleres Modell."
+
+#. translators: %d: how many times the request was sent.
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:622
+#, php-format
+msgid "The AI provider refused the request because of a rate limit or quota (HTTP 429). It was tried %d time. Wait a minute, check the plan or quota in your provider account, or choose another model."
+msgid_plural "The AI provider refused the request because of a rate limit or quota (HTTP 429). It was tried %d times. Wait a minute, check the plan or quota in your provider account, or choose another model."
+msgstr[0] "Der KI-Anbieter hat die Anfrage wegen eines Ratenlimits oder Kontingents abgelehnt (HTTP 429). Es wurde %d Mal versucht. Warten Sie eine Minute, prüfen Sie den Tarif oder das Kontingent in Ihrem Anbieterkonto oder wählen Sie ein anderes Modell."
+msgstr[1] "Der KI-Anbieter hat die Anfrage wegen eines Ratenlimits oder Kontingents abgelehnt (HTTP 429). Es wurde %d Mal versucht. Warten Sie eine Minute, prüfen Sie den Tarif oder das Kontingent in Ihrem Anbieterkonto oder wählen Sie ein anderes Modell."
+
+#. translators: 1: HTTP status code, 2: how many times the request was sent.
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:626
+#, php-format
+msgid "The AI provider is busy right now (HTTP %1$d). It was tried %2$d time. Try again in a few minutes, or choose another model."
+msgid_plural "The AI provider is busy right now (HTTP %1$d). It was tried %2$d times. Try again in a few minutes, or choose another model."
+msgstr[0] "Der KI-Anbieter ist gerade ausgelastet (HTTP %1$d). Es wurde %2$d Mal versucht. Versuchen Sie es in einigen Minuten erneut oder wählen Sie ein anderes Modell."
+msgstr[1] "Der KI-Anbieter ist gerade ausgelastet (HTTP %1$d). Es wurde %2$d Mal versucht. Versuchen Sie es in einigen Minuten erneut oder wählen Sie ein anderes Modell."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:634
+msgid "The model used up its output budget before returning text. Choose a model without long reasoning, or try again."
+msgstr "Das Modell hat sein Ausgabebudget aufgebraucht, bevor es Text zurückgegeben hat. Wählen Sie ein Modell ohne langes Reasoning oder versuchen Sie es erneut."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:636
+msgid "The model refused to answer this request."
+msgstr "Das Modell hat die Beantwortung dieser Anfrage verweigert."
+
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:638
+msgid "The model returned no usable text. Check that this is a chat model your account can use."
+msgstr "Das Modell hat keinen verwendbaren Text zurückgegeben. Prüfen Sie, ob es sich um ein Chat-Modell handelt, das Ihr Konto nutzen kann."
+
+#. translators: 1: HTTP status code, 2: message from the provider.
+#: includes/arn-free-ai/class-arn-free-ai-providers.php:703
+#, php-format
+msgid "The AI provider rejected the request (HTTP %1$d). Check the key, the model and your account. %2$s"
+msgstr "Der KI-Anbieter hat die Anfrage abgelehnt (HTTP %1$d). Prüfen Sie den Schlüssel, das Modell und Ihr Konto. %2$s"
+
+#: includes/arn-free-ai/class-arn-free-ai-usage.php:266
+msgid "The monthly AI limit is reached, so no request was sent. Raise or clear the limit under Settings → ARN Free AI, or wait until next month."
+msgstr "Das monatliche KI-Limit ist erreicht, daher wurde keine Anfrage gesendet. Erhöhen oder entfernen Sie das Limit unter Einstellungen → ARN Free AI oder warten Sie bis zum nächsten Monat."
+
+#: includes/arn-free-ai/class-arn-free-ai-vault.php:41
+msgid "This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing), so the key was not saved."
+msgstr "Dieser Server kann keine API-Schlüssel verschlüsseln (OpenSSL mit AES-256-GCM fehlt), daher wurde der Schlüssel nicht gespeichert."
+
+#: includes/arn-free-ai/class-arn-free-ai-vault.php:47
+msgid "A secure random value could not be created, so the key was not saved."
+msgstr "Es konnte kein sicherer Zufallswert erzeugt werden, daher wurde der Schlüssel nicht gespeichert."
+
+#: includes/arn-free-ai/class-arn-free-ai-vault.php:53
+msgid "The API key could not be encrypted, so it was not saved."
+msgstr "Der API-Schlüssel konnte nicht verschlüsselt werden und wurde daher nicht gespeichert."
+
+#: includes/arn-free-ai/class-arn-free-ai-wordpress.php:32
+msgid "WordPress AI needs WordPress 7.0 or later. Update WordPress, or choose a direct provider under Settings → ARN Free AI."
+msgstr "WordPress AI erfordert WordPress 7.0 oder höher. Aktualisieren Sie WordPress oder wählen Sie unter Einstellungen → ARN Free AI einen direkten Anbieter."
+
+#: includes/arn-free-ai/class-arn-free-ai-wordpress.php:89
+msgid "WordPress AI has no connected provider that can answer this request. Connect one under Settings → Connectors, or choose a direct provider."
+msgstr "WordPress AI hat keinen verbundenen Anbieter, der diese Anfrage beantworten kann. Verbinden Sie einen unter Einstellungen → Connectors oder wählen Sie einen direkten Anbieter."
+
+#: includes/arn-free-ai/class-arn-free-ai-wordpress.php:109
+msgid "WordPress AI could not complete the request."
+msgstr "WordPress AI konnte die Anfrage nicht abschließen."
+
+#: includes/arn-free-ai/class-arn-free-ai-wordpress.php:113
+msgid "WordPress AI returned no text."
+msgstr "WordPress AI hat keinen Text zurückgegeben."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:211
+msgid "This plugin is not registered with ARN Free AI."
+msgstr "Dieses Plugin ist nicht bei ARN Free AI registriert."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:217
+msgid "AI is turned off for this plugin under Settings → ARN Free AI."
+msgstr "KI ist für dieses Plugin unter Einstellungen → ARN Free AI deaktiviert."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:306
+msgid "AI is not set up yet. Choose an engine under Settings → ARN Free AI."
+msgstr "KI ist noch nicht eingerichtet. Wählen Sie unter Einstellungen → ARN Free AI eine Engine aus."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:316
+msgid "AI is not set up yet. Choose a provider under Settings → ARN Free AI."
+msgstr "KI ist noch nicht eingerichtet. Wählen Sie unter Einstellungen → ARN Free AI einen Anbieter aus."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:324
+msgid "The AI provider chosen for images cannot read images. No image was sent. Choose an image provider under Settings → ARN Free AI."
+msgstr "Der für Bilder gewählte KI-Anbieter kann keine Bilder lesen. Es wurde kein Bild gesendet. Wählen Sie unter Einstellungen → ARN Free AI einen Bildanbieter aus."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:331
+msgid "Enter the model ID for the chosen provider under Settings → ARN Free AI."
+msgstr "Geben Sie unter Einstellungen → ARN Free AI die Modell-ID für den gewählten Anbieter ein."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:369
+msgid "The chosen provider has no usable API key. Enter it again under Settings → ARN Free AI."
+msgstr "Der gewählte Anbieter hat keinen verwendbaren API-Schlüssel. Geben Sie ihn unter Einstellungen → ARN Free AI erneut ein."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:374
+msgid "AI usage storage is not ready, so no request was sent. Open Settings → ARN Free AI once to finish the setup."
+msgstr "Der Speicher für die KI-Nutzung ist nicht bereit, daher wurde keine Anfrage gesendet. Öffnen Sie einmal Einstellungen → ARN Free AI, um die Einrichtung abzuschließen."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:412
+msgid "The plugin sent an AI request in an unsupported format."
+msgstr "Das Plugin hat eine KI-Anfrage in einem nicht unterstützten Format gesendet."
+
+#: includes/arn-free-ai/class-arn-free-ai.php:460
+msgid "Only one image can be sent in one AI request."
+msgstr "Pro KI-Anfrage kann nur ein Bild gesendet werden."
+
+#: includes/arn-free-ai/view-admin.php:16
+msgid "Text + Image"
+msgstr "Text + Bild"
+
+#: includes/arn-free-ai/view-admin.php:17
+msgid "Text only"
+msgstr "Nur Text"
+
+#: includes/arn-free-ai/view-admin.php:18
+msgid "Text + Image on some models"
+msgstr "Text + Bild bei einigen Modellen"
+
+#: includes/arn-free-ai/view-admin.php:21
+msgid "Key saved"
+msgstr "Schlüssel gespeichert"
+
+#: includes/arn-free-ai/view-admin.php:24
+msgid "Key cannot be read — enter it again"
+msgstr "Schlüssel kann nicht gelesen werden – bitte erneut eingeben"
+
+#: includes/arn-free-ai/view-admin.php:39
+#: includes/arn-free-ai/view-admin.php:349
+msgid "Connection tests"
+msgstr "Verbindungstests"
+
+#: includes/arn-free-ai/view-admin.php:40
+msgid "Imported from the plugin"
+msgstr "Aus dem Plugin importiert"
+
+#: includes/arn-free-ai/view-admin.php:41
+msgid "Other"
+msgstr "Sonstige"
+
+#: includes/arn-free-ai/view-admin.php:70
+msgid "Requests"
+msgstr "Anfragen"
+
+#: includes/arn-free-ai/view-admin.php:71
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: includes/arn-free-ai/view-admin.php:72
+msgid "Input tokens"
+msgstr "Eingabe-Tokens"
+
+#: includes/arn-free-ai/view-admin.php:73
+msgid "Output tokens"
+msgstr "Ausgabe-Tokens"
+
+#: includes/arn-free-ai/view-admin.php:74
+msgid "Cost"
+msgstr "Kosten"
+
+#: includes/arn-free-ai/view-admin.php:87
+msgid "(part estimated)"
+msgstr "(teilweise geschätzt)"
+
+#: includes/arn-free-ai/view-admin.php:108
+msgid "One AI connection for the ARN Free plugins on this site. Requests go only to the AI provider you choose here, with your own API key. Nothing is sent to ARN."
+msgstr "Eine KI-Verbindung für die ARN-Free-Plugins auf dieser Website. Anfragen gehen nur an den hier gewählten KI-Anbieter, mit Ihrem eigenen API-Schlüssel. Es wird nichts an ARN gesendet."
+
+#: includes/arn-free-ai/view-admin.php:116
+msgid "This server cannot encrypt API keys (OpenSSL with AES-256-GCM is missing), so keys cannot be saved here. Put the key in wp-config.php instead, for example define( 'ARN_FREE_AI_OPENAI_KEY', '…' );"
+msgstr "Dieser Server kann keine API-Schlüssel verschlüsseln (OpenSSL mit AES-256-GCM fehlt), daher können hier keine Schlüssel gespeichert werden. Hinterlegen Sie den Schlüssel stattdessen in der wp-config.php, zum Beispiel define( 'ARN_FREE_AI_OPENAI_KEY', '…' );"
+
+#. translators: 1: plugin name, 2: provider names.
+#: includes/arn-free-ai/view-admin.php:131
+#, php-format
+msgid "%1$s had its own API key for %2$s, but ARN Free AI already had a different key saved, so the saved key was kept. The plugin still stores its old key. If you want to use that key, enter it below and save. Then remove the old settings of the plugin."
+msgstr "%1$s hatte einen eigenen API-Schlüssel für %2$s, aber in ARN Free AI war bereits ein anderer Schlüssel gespeichert, daher wurde der gespeicherte Schlüssel beibehalten. Das Plugin speichert weiterhin seinen alten Schlüssel. Wenn Sie diesen Schlüssel verwenden möchten, geben Sie ihn unten ein und speichern Sie. Entfernen Sie anschließend die alten Einstellungen des Plugins."
+
+#: includes/arn-free-ai/view-admin.php:150
+msgid "Remove the old settings of the plugin"
+msgstr "Alte Einstellungen des Plugins entfernen"
+
+#. translators: %s: plugin name.
+#: includes/arn-free-ai/view-admin.php:158
+#, php-format
+msgid "Moving the old AI settings of %s is not finished yet. It continues when you open another admin page."
+msgstr "Die Übernahme der alten KI-Einstellungen von %s ist noch nicht abgeschlossen. Sie wird fortgesetzt, wenn Sie eine andere Admin-Seite öffnen."
+
+#. translators: 1: old constant name, 2: new constant name.
+#: includes/arn-free-ai/view-admin.php:168
+#, php-format
+msgid "wp-config.php still defines %1$s. ARN Free AI does not read it. Rename it to %2$s, or remove the line and save the key below."
+msgstr "wp-config.php definiert noch %1$s. ARN Free AI liest diese Konstante nicht. Benennen Sie sie in %2$s um oder entfernen Sie die Zeile und speichern Sie den Schlüssel unten."
+
+#: includes/arn-free-ai/view-admin.php:181
+msgid "Connection"
+msgstr "Verbindung"
+
+#: includes/arn-free-ai/view-admin.php:183
+msgid "AI engine"
+msgstr "KI-Engine"
+
+#: includes/arn-free-ai/view-admin.php:186
+msgid "Off — no AI requests are sent"
+msgstr "Aus – es werden keine KI-Anfragen gesendet"
+
+#: includes/arn-free-ai/view-admin.php:190
+msgid "Direct provider — use your own API key with one of the providers below"
+msgstr "Direkter Anbieter – Ihren eigenen API-Schlüssel mit einem der unten stehenden Anbieter verwenden"
+
+#: includes/arn-free-ai/view-admin.php:194
+msgid "WordPress AI — use the provider connected under Settings → Connectors"
+msgstr "WordPress AI – den unter Einstellungen → Connectors verbundenen Anbieter verwenden"
+
+#: includes/arn-free-ai/view-admin.php:196
+msgid "(needs WordPress 7.0 or later)"
+msgstr "(erfordert WordPress 7.0 oder höher)"
+
+#: includes/arn-free-ai/view-admin.php:202
+msgid "WordPress keeps the provider key under Settings → Connectors; ARN Free AI does not ask for it or store it. Usage is counted here from what WordPress reports."
+msgstr "WordPress verwaltet den Anbieterschlüssel unter Einstellungen → Connectors; ARN Free AI fragt ihn weder ab noch speichert es ihn. Die Nutzung wird hier anhand der Angaben von WordPress gezählt."
+
+#: includes/arn-free-ai/view-admin.php:204
+#: includes/arn-free-ai/view-admin.php:289
+msgid "Test connection"
+msgstr "Verbindung testen"
+
+#: includes/arn-free-ai/view-admin.php:211
+msgid "Provider for text"
+msgstr "Anbieter für Text"
+
+#: includes/arn-free-ai/view-admin.php:213
+msgid "Choose a provider"
+msgstr "Anbieter auswählen"
+
+#: includes/arn-free-ai/view-admin.php:220
+msgid "Provider for images"
+msgstr "Anbieter für Bilder"
+
+#: includes/arn-free-ai/view-admin.php:222
+msgid "Same as text"
+msgstr "Wie für Text"
+
+#: includes/arn-free-ai/view-admin.php:229
+msgid "Used by features that look at pictures, such as alt text. Each provider keeps its own key and model."
+msgstr "Wird von Funktionen verwendet, die Bilder auswerten, z. B. Alternativtext. Jeder Anbieter behält seinen eigenen Schlüssel und sein eigenes Modell."
+
+#: includes/arn-free-ai/view-admin.php:247
+msgid "API key"
+msgstr "API-Schlüssel"
+
+#: includes/arn-free-ai/view-admin.php:249
+msgid "Leave empty to keep the saved key."
+msgstr "Leer lassen, um den gespeicherten Schlüssel zu behalten."
+
+#: includes/arn-free-ai/view-admin.php:251
+msgid "Where do I get a key?"
+msgstr "Wo erhalte ich einen Schlüssel?"
+
+#: includes/arn-free-ai/view-admin.php:257
+msgid "Endpoint"
+msgstr "Endpunkt"
+
+#: includes/arn-free-ai/view-admin.php:259
+msgid "The full HTTPS chat-completions address of your service."
+msgstr "Die vollständige HTTPS-Chat-Completions-Adresse Ihres Dienstes."
+
+#: includes/arn-free-ai/view-admin.php:264
+msgid "Model ID"
+msgstr "Modell-ID"
+
+#: includes/arn-free-ai/view-admin.php:267
+msgid "Model names change often: click \"Load models\" to see the ones your key can use."
+msgstr "Modellnamen ändern sich häufig: Klicken Sie auf „Modelle laden“, um die für Ihren Schlüssel verfügbaren Modelle anzuzeigen."
+
+#: includes/arn-free-ai/view-admin.php:272
+msgid "Image model ID (optional)"
+msgstr "Bildmodell-ID (optional)"
+
+#: includes/arn-free-ai/view-admin.php:274
+msgid "Leave empty to use the model above for images too."
+msgstr "Leer lassen, um das obige Modell auch für Bilder zu verwenden."
+
+#: includes/arn-free-ai/view-admin.php:282
+msgid "The image model I entered can read images"
+msgstr "Das eingegebene Bildmodell kann Bilder lesen"
+
+#: includes/arn-free-ai/view-admin.php:288
+msgid "Load models"
+msgstr "Modelle laden"
+
+#: includes/arn-free-ai/view-admin.php:291
+msgid "Remove saved key"
+msgstr "Gespeicherten Schlüssel entfernen"
+
+#: includes/arn-free-ai/view-admin.php:301
+msgid "Prices"
+msgstr "Preise"
+
+#: includes/arn-free-ai/view-admin.php:302
+msgid "Optional. Copy the price of each model from the provider's pricing page (US dollars per 1 million tokens). Without a price, usage shows tokens only. 0 means free."
+msgstr "Optional. Übernehmen Sie den Preis jedes Modells von der Preisseite des Anbieters (US-Dollar pro 1 Million Tokens). Ohne Preis zeigt die Nutzung nur Tokens an. 0 bedeutet kostenlos."
+
+#: includes/arn-free-ai/view-admin.php:307
+msgid "Provider and model"
+msgstr "Anbieter und Modell"
+
+#: includes/arn-free-ai/view-admin.php:308
+msgid "Input $ per 1M tokens"
+msgstr "Eingabe-$ pro 1 Mio. Tokens"
+
+#: includes/arn-free-ai/view-admin.php:309
+msgid "Output $ per 1M tokens"
+msgstr "Ausgabe-$ pro 1 Mio. Tokens"
+
+#: includes/arn-free-ai/view-admin.php:317
+msgid "Input price"
+msgstr "Eingabepreis"
+
+#: includes/arn-free-ai/view-admin.php:318
+msgid "Output price"
+msgstr "Ausgabepreis"
+
+#: includes/arn-free-ai/view-admin.php:324
+msgid "Models appear here after you enter a model ID and save, or after the first requests."
+msgstr "Modelle erscheinen hier, nachdem Sie eine Modell-ID eingegeben und gespeichert haben, oder nach den ersten Anfragen."
+
+#: includes/arn-free-ai/view-admin.php:329
+msgid "Usage and limits"
+msgstr "Nutzung und Limits"
+
+#: includes/arn-free-ai/view-admin.php:330
+msgid "Counted from every request the ARN Free plugins send. Token numbers come from the provider; when it reports none they are estimated from the text length. Cost is an estimate from the prices above; your provider bill is the final word."
+msgstr "Gezählt werden alle Anfragen, die die ARN Free-Plugins senden. Die Token-Zahlen stammen vom Anbieter; meldet er keine, werden sie anhand der Textlänge geschätzt. Die Kosten sind eine Schätzung auf Basis der obigen Preise; maßgeblich ist die Rechnung Ihres Anbieters."
+
+#: includes/arn-free-ai/view-admin.php:332
+msgid "Requests this month"
+msgstr "Anfragen in diesem Monat"
+
+#: includes/arn-free-ai/view-admin.php:333
+msgid "Tokens this month"
+msgstr "Tokens in diesem Monat"
+
+#: includes/arn-free-ai/view-admin.php:334
+msgid "Cost this month"
+msgstr "Kosten in diesem Monat"
+
+#: includes/arn-free-ai/view-admin.php:335
+msgid "Failed this month"
+msgstr "Fehlgeschlagen in diesem Monat"
+
+#: includes/arn-free-ai/view-admin.php:338
+msgid "The monthly limit is reached: AI requests are paused until next month (connection tests still work)."
+msgstr "Das monatliche Limit ist erreicht: KI-Anfragen sind bis zum nächsten Monat pausiert (Verbindungstests funktionieren weiterhin)."
+
+#: includes/arn-free-ai/view-admin.php:346
+msgid "This month by plugin"
+msgstr "Dieser Monat nach Plugin"
+
+#: includes/arn-free-ai/view-admin.php:356
+msgid "This month by feature"
+msgstr "Dieser Monat nach Funktion"
+
+#: includes/arn-free-ai/view-admin.php:362
+msgid "This month by model"
+msgstr "Dieser Monat nach Modell"
+
+#: includes/arn-free-ai/view-admin.php:397
+msgid "Last 12 months"
+msgstr "Letzte 12 Monate"
+
+#: includes/arn-free-ai/view-admin.php:408
+msgid "* Some requests in this row had no price, so the cost covers only part of them."
+msgstr "* Für einige Anfragen in dieser Zeile gab es keinen Preis, daher decken die Kosten nur einen Teil davon ab."
+
+#: includes/arn-free-ai/view-admin.php:410
+msgid "Monthly limit"
+msgstr "Monatliches Limit"
+
+#: includes/arn-free-ai/view-admin.php:411
+msgid "Optional. When either limit is reached, no new AI request is sent until next month; connection tests still work. Requests sent at the same moment can go slightly over. Leave empty for no limit."
+msgstr "Optional. Sobald eines der Limits erreicht ist, wird bis zum nächsten Monat keine neue KI-Anfrage gesendet; Verbindungstests funktionieren weiterhin. Gleichzeitig gesendete Anfragen können das Limit leicht überschreiten. Leer lassen für kein Limit."
+
+#: includes/arn-free-ai/view-admin.php:414
+msgid "Tokens per month"
+msgstr "Tokens pro Monat"
+
+#: includes/arn-free-ai/view-admin.php:418
+msgid "US dollars per month"
+msgstr "US-Dollar pro Monat"
+
+#: includes/arn-free-ai/view-admin.php:423
+msgid "Clear usage history"
+msgstr "Nutzungsverlauf löschen"
+
+#: includes/arn-free-ai/view-admin.php:429
+msgid "Plugins"
+msgstr "Plugins"
+
+#: includes/arn-free-ai/view-admin.php:434
+msgid "Plugin"
+msgstr "Plugin"
+
+#: includes/arn-free-ai/view-admin.php:435
+msgid "Version"
+msgstr "Version"
+
+#: includes/arn-free-ai/view-admin.php:436
+msgid "AI allowed"
+msgstr "KI erlaubt"
+
+#. translators: 1: module version, 2: plugin folder name.
+#: includes/arn-free-ai/view-admin.php:459
+#, php-format
+msgid "ARN Free AI %1$s is running from the \"%2$s\" plugin. When several ARN Free plugins are installed, the newest copy runs."
+msgstr "ARN Free AI %1$s wird aus dem Plugin „%2$s“ ausgeführt. Wenn mehrere ARN Free-Plugins installiert sind, wird die neueste Kopie ausgeführt."
+
+#: includes/arn-free-ai/view-admin.php:464
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+#: includes/arn-free-ai/view-admin.php:468
+msgid "Delete all data"
+msgstr "Alle Daten löschen"
+
+#: includes/arn-free-ai/view-admin.php:475
+msgid "Delete every ARN Free AI setting, saved key and usage row on this site."
+msgstr "Alle ARN Free AI-Einstellungen, gespeicherten Schlüssel und Nutzungseinträge auf dieser Website löschen."
+
+#: includes/arn-free-ai/view-admin.php:478
+msgid "Delete all ARN Free AI data"
+msgstr "Alle ARN Free AI-Daten löschen"
+
+#. Plugin URI of the plugin
+#: arnsmart-url-manager.php
+msgid "https://arnsmart.com/linkix"
+msgstr "https://arnsmart.com/linkix"
+
+#. Description of the plugin
+#: arnsmart-url-manager.php
+msgid "Smart link management for WordPress. Manage short links, redirects, QR codes, URL health, bio pages, and analytics reporting."
+msgstr "Intelligente Linkverwaltung für WordPress. Verwalten Sie Kurzlinks, Weiterleitungen, QR-Codes, URL-Zustand, Bio-Seiten und Analyseberichte."
+
+#. Author of the plugin
+#: arnsmart-url-manager.php
+msgid "ARN Smart"
+msgstr "ARN Smart"
+
+#. Author URI of the plugin
+#: arnsmart-url-manager.php
+msgid "https://arnsmart.com"
+msgstr "https://arnsmart.com"

@@ -4,7 +4,7 @@ Tags: redirect, short links, qr code, link tracking, 301 redirect
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,29 +216,13 @@ If WordPress AI is chosen instead, the test request goes through the provider co
 
 == Upgrade Notice ==
 
-= 1.1.5 =
+= 1.1.6 =
 
-Multisite rewrite rules, pages under the short link and Bio prefixes, non-Latin short links and redirects, Bio links and fonts, QR content, background scans and privacy of the click log fixed; Redirects and Short Links show every record.
+Adds translations for German, Spanish, French, Italian, Japanese, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Arabic.
 
 == Changelog ==
 
-= 1.1.5 =
-* Fixed: network activation writes the short link and Bio rules on every site of a multisite network; deactivation removes them and each site's cleanup event, and a new network site gets its own rules.
-* Fixed: a real page under the short link or Bio prefix (a child page of a page named "s" or "bio") opens instead of answering 404.
-* Fixed: short links with non-Latin slugs open; a short link whose destination is its own address answers 404 instead of looping; editing a short link with an empty Slug keeps its address; destinations keep percent-encoded characters.
-* Fixed: redirect source paths with accents or non-Latin letters are stored percent-encoded, so "café" no longer catches the page /cafe/ and "cafe" is no longer refused as a duplicate; rules saved by ARN Smart Linkix keep working after the site returns here; a redirect that cannot be saved says so.
-* Fixed: visitor destinations are checked without a DNS lookup on every visit, and private addresses or other ports accepted by the screens work.
-* Fixed: Bio buttons and social links with percent-encoded addresses (spaces, non-Latin paths, WhatsApp text) redirect; the intro text and description keep their line breaks; labels keep their backslashes; the live preview shows every button; right-to-left sites draw the page right to left.
-* Fixed: the Bio page font families Inter, Roboto, Open Sans, Lato and Poppins load font files bundled with the plugin, on the page and in the live preview; before, the page was drawn in the visitor's system font. No request goes to a font service.
-* Fixed: QR Studio content keeps its line breaks, backslashes and percent signs.
-* Fixed: URL Health and QR maintenance run with ALTERNATE_WP_CRON, a scan that stopped says so, and a post added or deleted during a scan no longer shifts the others.
-* Fixed: Settings no longer reset the modules, QR size and Bio prefix that ARN Smart Linkix keeps in the same options; changing the short link prefix redraws the QR codes and drops the old prefix's rule.
-* Fixed: Redirects and Short Links page through and search every record, and the totals count all links.
-* Fixed: analytics retention and report ranges use the site's time zone; deleting the plugin with "delete data" also removes the data ARN Smart Linkix left in the same tables and options.
-* Security: the plugin's screens answer 400 to a field sent as a list; only the exact button value runs an action; Delete takes a nonce bound to its row; short link AJAX needs the manage_options capability; notices no longer travel in the address; list values in visitor query strings no longer log PHP warnings.
-* Privacy: the click log and raw analytics store the request and referrer without query strings, the referrer only while "Store referrer classification" is on, and the device type instead of the full user agent.
-* Changed: Settings → Language describes where translations load from.
-* Fixed: after a site returns from ARN Smart Linkix, short link and Bio addresses work without saving the permalinks, rules saved there with a time window, device addresses or rotation go where Linkix sent visitors, a post with a Linkix custom permalink opens at its own address, and a Smart App Link's bridge short link no longer goes to the post with the same ID; deleting a network site removes its Linkix tables (where the plugin is active only on single sites, at the next table check of another site running it or when the plugin is deleted).
-* Fixed: Shared ARN Free AI 1.0.6: the retry message shows the real number of attempts; the screen updates after "Remove saved key" and "Clear usage history"; a key set in wp-config.php is not sent to a changed endpoint; reasoning models get no temperature setting; deleting a network site removes its usage table.
+= 1.1.6 =
+* Added: Translations for German, Spanish, French, Italian, Japanese, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Arabic.
 
 Earlier versions: [changelog.txt](https://plugins.svn.wordpress.org/arnsmart-url-manager/trunk/changelog.txt)
