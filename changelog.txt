@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 1.1.6 =
+* Added: Translations for German, Spanish, French, Italian, Japanese, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Arabic.
+
 = 1.1.5 =
 * Fixed: network activation writes the short link and Bio rules on every site of a multisite network; deactivation removes them and each site's cleanup event, and a new network site gets its own rules.
 * Fixed: a real page under the short link or Bio prefix (a child page of a page named "s" or "bio") opens instead of answering 404.

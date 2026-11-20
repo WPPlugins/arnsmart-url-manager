@@ -5,6 +5,8 @@ class Linkix_Analytics_Collector {
     // One visitor (IP hash) records at most this many 404s per window, so random paths cannot fill the analytics tables.
     private const UNRESOLVED_LIMIT = 30;
     private const UNRESOLVED_WINDOW = 10 * MINUTE_IN_SECONDS;
+    // Random secret of this site for the IP hash, made on first use.
+    private const IP_HASH_KEY_OPTION = 'linkix_analytics_ip_key';
 
     public static function init() {
         add_action('template_redirect', [__CLASS__, 'maybe_log_unresolved'], 99);
@@ -30,7 +32,7 @@ class Linkix_Analytics_Collector {
         $referrer = !empty($settings['collect_referrer_data']) ? Linkix_Security::address_without_query((string) ($args['referrer'] ?? (Linkix_Security::safe_referrer()))) : '';
         $user_agent = !empty($settings['collect_device_data']) ? (string) (Linkix_Security::safe_user_agent()) : '';
         $ip = sanitize_text_field((string) Linkix_Security::server_value('REMOTE_ADDR', ''));
-        $ip_hash = $ip !== '' ? hash('sha256', wp_salt('auth') . '|' . $ip) : '';
+        $ip_hash = $ip !== '' ? hash_hmac('sha256', $ip, self::ip_hash_key()) : '';
         $group_type = (string) ($args['group_type'] ?? 'path');
         $group_key = (string) ($args['group_key'] ?? ($args['path'] ?? ($args['request_uri'] ?? '')));
         if ($group_key === '') $group_key = $event_type;
@@ -68,6 +70,22 @@ class Linkix_Analytics_Collector {
             Linkix_Analytics_Repository::insert_event($event);
         }
         Linkix_Analytics_Repository::update_stat($event);
+    }
+
+    /**
+     * Secret for the visitor IP hash: made once per site and kept in the plugin's own option, not
+     * derived from the WordPress salts. The hash only links a visitor's hits within a day.
+     */
+    private static function ip_hash_key() {
+        $key = (string) get_option(self::IP_HASH_KEY_OPTION, '');
+        if ($key === '') {
+            $key = bin2hex(random_bytes(32));
+            // Another request may have stored its key first; that one is used.
+            if (!add_option(self::IP_HASH_KEY_OPTION, $key, '', 'yes')) {
+                $key = (string) get_option(self::IP_HASH_KEY_OPTION, $key);
+            }
+        }
+        return $key;
     }
 
     /**

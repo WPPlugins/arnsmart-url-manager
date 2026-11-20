@@ -4,7 +4,7 @@ Tags: redirect, short links, qr code, link tracking, 301 redirect
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,17 +94,16 @@ Review your post and page URLs for routing conflicts, duplicate risks, readabili
 * **Module control:** switch Short Links, Redirects, URL Health, Analytics, QR Studio and Bio Pages on or off; a module that is off leaves the menu.
 * **Settings tabs:** General (short link prefix and modules), QR & branding, Analytics, Language and Maintenance (uninstall cleanup).
 
-= 🤝 WordPress, Multisite and ARN Free AI =
+= 🤝 WordPress and Multisite =
 
 * **WordPress Multisite:** network activation sets up every site; each site keeps its own links, redirects and analytics (see FAQ).
 * **Translations:** text domain `arnsmart-url-manager`; translations load from WordPress.org language packs.
-* **ARN Free AI:** includes **Settings → ARN Free AI**, the shared screen where ARN Free plugins that use AI get their provider, your own API key, model and usage limits. URL Manager itself sends no AI requests.
 
 = 🔒 Privacy, performance and your data =
 
 * No external tracking or cookies; analytics are stored locally in your WordPress database.
-* No stored IP addresses: unique clicks use a salted hash in the raw event log. Requests and referrers are stored without query strings (the referrer only while "Store referrer classification" is on), with the device type instead of the full user agent.
-* No API connections of its own; only the optional "Test connection" and "Load models" buttons of Settings > ARN Free AI contact an AI provider, when clicked (see External services).
+* No stored IP addresses: unique clicks use a keyed hash (with a random key of your site) in the raw event log. Requests and referrers are stored without query strings (the referrer only while "Store referrer classification" is on), with the device type instead of the full user agent.
+* No API connections: the plugin contacts no outside service.
 * Light on visitor requests: table checks and QR drawing never run on visitor requests, background jobs run in short WP-Cron steps, and /favicon.ico and /robots.txt skip the redirect lookup.
 * Deactivation keeps all data; it is removed only when "Enable cleanup on uninstall" is on and the plugin is deleted.
 
@@ -156,11 +155,11 @@ Yes. Network activation sets up every site, each site keeps its own links, redir
 
 = What happens to my data when I delete the plugin? =
 
-Nothing is removed by default. With "Enable cleanup on uninstall" on (Settings, Maintenance tab), the plugin's own data is removed (generated QR files only if "Also delete generated QR files" is on too); on a network every site follows its own choice, and sites where ARN Smart Linkix (Pro) is active are left untouched. The shared ARN Free AI settings, saved API keys and usage history of the cleaned sites are removed too, but only when no other installed ARN Free plugin (active or not) still uses them. Deactivation never removes data.
+Nothing is removed by default. With "Enable cleanup on uninstall" on (Settings, Maintenance tab), the plugin's own data is removed (generated QR files only if "Also delete generated QR files" is on too); on a network every site follows its own choice, and sites where ARN Smart Linkix (Pro) is active are left untouched. Deactivation never removes data.
 
 = Does it send data to external services or AI? =
 
-No. Links, redirects, QR codes and analytics work entirely on your own site, and the plugin sends no site content to an AI provider and contacts no ARN server. Only the optional "Test connection" and "Load models" buttons of the shared Settings > ARN Free AI screen contact the AI provider an administrator chose, when clicked; see External services.
+No. Links, redirects, QR codes and analytics work entirely on your own site, and the plugin sends no site content to an AI provider and contacts no ARN server.
 
 = Does this plugin modify my existing WordPress URLs? =
 
@@ -201,28 +200,16 @@ ARN Smart URL Manager does not send any site content to an AI provider and does 
 
 **Bio page fonts.** The Bio page font families Inter, Roboto, Open Sans, Lato and Poppins are bundled with the plugin (assets/fonts) and load from your own site; no request goes to Google Fonts or any other font service. The fonts are licensed under the SIL Open Font License 1.1; each family's license and copyright notice is next to its files.
 
-**ARN Free AI (Settings > ARN Free AI).** The plugin bundles ARN Free AI, the shared AI settings screen of ARN Free plugins. Only when a site administrator chooses a provider on that screen and clicks "Test connection" (one short fixed test prompt, no site content) or "Load models" (the provider's model list) is a request sent, with the administrator's own API key, to that provider only, at that moment. The API key is stored encrypted in the WordPress database. No data is sent to any other provider.
-
-- OpenAI: https://openai.com/policies/terms-of-use , https://openai.com/policies/privacy-policy
-- Anthropic (Claude): https://www.anthropic.com/legal/commercial-terms , https://www.anthropic.com/legal/privacy
-- Google Gemini: https://ai.google.dev/gemini-api/terms , https://policies.google.com/privacy
-- DeepSeek: https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html , https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
-- Moonshot AI (Kimi): https://platform.kimi.ai/docs/agreement/modeluse , https://platform.kimi.ai/docs/agreement/userprivacy
-- xAI (Grok): https://x.ai/legal/terms-of-service , https://x.ai/legal/privacy-policy
-- Mistral AI: https://legal.mistral.ai/terms , https://legal.mistral.ai/terms/privacy-policy
-- OpenAI-compatible endpoint: requests go to the address the administrator enters; that service's own terms apply.
-
-If WordPress AI is chosen instead, the test request goes through the provider connected in WordPress (Settings > Connectors) under that provider's terms.
-
 == Upgrade Notice ==
 
-= 1.1.6 =
+= 1.1.7 =
 
-Adds translations for German, Spanish, French, Italian, Japanese, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Arabic.
+Removes the bundled ARN Free AI settings screen; this plugin never sent AI requests.
 
 == Changelog ==
 
-= 1.1.6 =
-* Added: Translations for German, Spanish, French, Italian, Japanese, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Arabic.
+= 1.1.7 =
+* Changed: the visitor hash in the raw analytics log uses a random key of the site instead of the WordPress salts; unique counts restart once after the update.
+* Removed: the bundled ARN Free AI settings screen (Settings → ARN Free AI); this plugin never sent AI requests.
 
 Earlier versions: [changelog.txt](https://plugins.svn.wordpress.org/arnsmart-url-manager/trunk/changelog.txt)

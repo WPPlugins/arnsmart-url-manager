@@ -9,7 +9,7 @@
  * Domain Path: /languages
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 1.1.6
+ * Version: 1.1.7
  * Requires at least: 6.0
  * Requires PHP: 7.4
  *
@@ -26,26 +26,13 @@ $linkix_same_plugin = defined('LINKIX_FILE') && realpath((string) LINKIX_FILE) =
 // its files failed verification) it leaves the Linkix constants to this plugin, which keeps the
 // site's links working.
 if (defined('LINKIX_FILE') && !$linkix_same_plugin) return;
-if (!defined('LINKIX_VERSION')) define('LINKIX_VERSION', '1.1.6');
+if (!defined('LINKIX_VERSION')) define('LINKIX_VERSION', '1.1.7');
 if (!defined('LINKIX_FILE')) define('LINKIX_FILE', __FILE__);
 if (!defined('LINKIX_PATH')) define('LINKIX_PATH', plugin_dir_path(__FILE__));
 if (!defined('LINKIX_URL')) define('LINKIX_URL', plugin_dir_url(__FILE__));
 
 require_once LINKIX_PATH . 'app/core/bootstrap.php';
 Linkix_Bootstrap::load_files();
-
-// ARN Free AI: the shared, licence-free AI settings screen of ARN Free plugins (Settings → ARN Free AI).
-// Linkix itself sends no AI requests, so it registers no features. Registered only when this package
-// defined the Linkix constants, that is when the Free runtime is the one running.
-if (LINKIX_FILE === __FILE__) {
-    require_once LINKIX_PATH . 'includes/arn-free-ai/loader.php';
-    arn_free_ai_register('linkix', [
-        'label'        => 'ARN Smart URL Manager',
-        'version'      => LINKIX_VERSION,
-        'features'     => [],
-        'capabilities' => [],
-    ]);
-}
 
 register_activation_hook(__FILE__, ['Linkix_Activator', 'activate']);
 // WordPress creates the new site's tables at priority 10; Linkix installs into them afterwards.

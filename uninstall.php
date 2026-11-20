@@ -11,7 +11,8 @@ $linkix_start_blog_id = get_current_blog_id();
  * A site where ARN Smart Linkix (Pro) is active keeps everything: Pro uses the same
  * tables, options and scheduled events.
  *
- * Returns whether the site chose to delete its data.
+ * The settings of the shared AI screen that versions up to 1.1.6 bundled are left alone:
+ * they belong to the ARN Free plugins that use AI.
  */
 $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
     global $wpdb;
@@ -68,6 +69,7 @@ $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
             'linkix_qr_registry',
             'linkix_custom_qr_items',
             'linkix_analytics_settings',
+            'linkix_analytics_ip_key',
             'linkix_url_health_last_scan',
             'linkix_bio_settings',
             'linkix_bio_pages',
@@ -122,12 +124,9 @@ $linkix_uninstall_site = static function () use ($linkix_start_blog_id) {
     } elseif ($linkix_had_rewrites) {
         delete_option('rewrite_rules');
     }
-
-    return $linkix_cleanup;
 };
 
-// Sites that chose to delete their data, and every site of the network.
-$linkix_cleaned_site_ids = [];
+// Every site of the network.
 $linkix_all_site_ids = [];
 
 if (is_multisite()) {
@@ -138,15 +137,13 @@ if (is_multisite()) {
         foreach ($linkix_site_ids as $linkix_site_id) {
             $linkix_all_site_ids[] = (int) $linkix_site_id;
             switch_to_blog((int) $linkix_site_id);
-            if ($linkix_uninstall_site()) {
-                $linkix_cleaned_site_ids[] = (int) $linkix_site_id;
-            }
+            $linkix_uninstall_site();
             restore_current_blog();
         }
         $linkix_offset += count($linkix_site_ids);
     } while (100 === count($linkix_site_ids));
-} elseif ($linkix_uninstall_site()) {
-    $linkix_cleaned_site_ids[] = get_current_blog_id();
+} else {
+    $linkix_uninstall_site();
 }
 
 // Tables of network sites deleted before this plugin added the Linkix tables to the ones WordPress
@@ -177,11 +174,4 @@ if (is_multisite()) {
             $wpdb->query("DROP TABLE IF EXISTS `{$linkix_table}`");
         }
     }
-}
-
-// Shared ARN Free AI settings and usage of those sites. arn_free_ai_uninstall() visits the sites
-// itself, so it runs once, and removes nothing while another installed plugin bundles ARN Free AI.
-if ($linkix_cleaned_site_ids) {
-    require_once __DIR__ . '/includes/arn-free-ai/uninstall.php';
-    arn_free_ai_uninstall(__DIR__, $linkix_cleaned_site_ids);
 }
