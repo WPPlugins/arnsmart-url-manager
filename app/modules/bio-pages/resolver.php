@@ -175,21 +175,9 @@ Choose where you want to go next.',
         language_attributes();
         echo '><head><meta charset="' . esc_attr(get_bloginfo('charset')) . '"><meta name="viewport" content="width=device-width, initial-scale=1">';
         echo '<title>' . esc_html((string)$row['title']) . '</title>';
-        if ($ajax_mode) {
-            $css_file = LINKIX_PATH . 'assets/css/bio-public.css';
-            $css = file_exists($css_file) ? (string) file_get_contents($css_file) : '';
-            // Bio page is a standalone HTML document (not inside WP's <head>).
-            // wp_add_inline_style() cannot be used because wp_print_styles() is only
-            // available during the normal WP request cycle, not inside an AJAX handler
-            // that streams a full HTML document. The $css value is read from a
-            // plugin-controlled file; $inline_css holds the @font-face rules of the fixed
-            // bundled-font table (URLs through esc_url_raw(plugins_url())) followed by the
-            // :root variables built from sanitize_hex_color() / sanitize_text_field() values.
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS-only content; built from sanitized values, a fixed font table and a read-only plugin asset file.
-            echo '<style>' . $css . $inline_css . '</style>';
-        } else {
-            wp_print_styles($style_handle);
-        }
+        // The page is a standalone HTML document, also in the admin preview (admin-ajax, shown in an
+        // iframe): WordPress prints the stylesheet and its inline variables in its own <head>.
+        wp_print_styles($style_handle);
         echo '</head><body class="lx-bio-effect-' . esc_attr($effect) . '"><div class="lx-bio-page">';
         if ($effect === 'heart') {
             echo '<span class="lx-heart">♥</span><span class="lx-heart">♥</span><span class="lx-heart">♥</span><span class="lx-heart">♥</span><span class="lx-heart">♥</span>';

@@ -3,8 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-/** @var string $title */
-/** @var string $description */
+/** @var array $context Values passed by Linkix_Admin_View::display(): title, description. */
 ?>
 <div class="wrap linkix-wrap linkix-ui">
     <div class="linkix-hero">
@@ -21,9 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
             <div class="linkix-hero-copy">
                 <span class="linkix-hero-kicker"><?php echo esc_html__('ARN Smart URL Manager', 'arnsmart-url-manager'); ?></span>
-                <h1><?php echo esc_html($title); ?></h1>
-                <?php if (!empty($description)) : ?>
-                    <p><?php echo esc_html($description); ?></p>
+                <h1><?php echo esc_html((string) ($context['title'] ?? '')); ?></h1>
+                <?php if (!empty($context['description'])) : ?>
+                    <p><?php echo esc_html((string) $context['description']); ?></p>
                 <?php endif; ?>
             </div>
         </div>

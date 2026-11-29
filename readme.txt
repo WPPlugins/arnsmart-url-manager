@@ -4,7 +4,7 @@ Tags: redirect, short links, qr code, link tracking, 301 redirect
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -202,14 +202,14 @@ ARN Smart URL Manager does not send any site content to an AI provider and does 
 
 == Upgrade Notice ==
 
-= 1.1.7 =
+= 1.1.8 =
 
-Removes the bundled ARN Free AI settings screen; this plugin never sent AI requests.
+Code clean-up of the Bio page preview and the admin page header; no change in how they look.
 
 == Changelog ==
 
-= 1.1.7 =
-* Changed: the visitor hash in the raw analytics log uses a random key of the site instead of the WordPress salts; unique counts restart once after the update.
-* Removed: the bundled ARN Free AI settings screen (Settings → ARN Free AI); this plugin never sent AI requests.
+= 1.1.8 =
+* Changed: the Bio page preview in the editor loads its stylesheet through WordPress, as the published Bio page does, instead of an inline style block.
+* Changed: the admin page header template is included directly instead of being buffered and printed again.
 
 Earlier versions: [changelog.txt](https://plugins.svn.wordpress.org/arnsmart-url-manager/trunk/changelog.txt)

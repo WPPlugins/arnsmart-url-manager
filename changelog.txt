@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.7 =
+* Changed: the visitor hash in the raw analytics log uses a random key of the site instead of the WordPress salts; unique counts restart once after the update.
+* Removed: the bundled ARN Free AI settings screen (Settings → ARN Free AI); this plugin never sent AI requests.
+
 = 1.1.6 =
 * Added: Translations for German, Spanish, French, Italian, Japanese, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Arabic.
 
